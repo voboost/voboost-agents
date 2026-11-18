@@ -1,0 +1,46 @@
+{
+    "id": "phone",
+    "startupPriority": "applications",
+    "category": "interface",
+    "status": "stable",
+    "order": 4,
+    "class": "ru.voboost.agents.phone.PhoneAgent",
+    "target": [
+        "com.qinggan.bluetoothphone",
+        "com.android.bluetooth",
+        "com.qinggan.systempolicy"
+    ],
+    "activation": {
+        "type": "checkbox",
+        "default": false
+    },
+    "title": {
+        "en": "Bluetooth contacts",
+        "ru": "Контакты Bluetooth",
+        "zh": "蓝牙联系人"
+    },
+    "description": {
+        "en": "Keeps complete phone numbers and spaces between first and last names.",
+        "ru": "Сохраняет полные номера телефонов и пробелы между именем и фамилией.",
+        "zh": "保留完整电话号码以及名字与姓氏之间的空格。"
+    },
+    "applicability": {
+        "chip": [
+            "8155"
+        ],
+        "vehicle": [
+            "free"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china"
+        ]
+    }
+}

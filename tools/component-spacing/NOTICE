@@ -1,0 +1,19 @@
+Voboost component spacing reference snapshots
+
+Upstream repository: https://github.com/voboost/voboost-components
+License: Apache License, Version 2.0; the adjacent LICENSE is an unmodified copy of the upstream root LICENSE.
+
+Scope: the eight files listed below under sources/ are verbatim source snapshots, retained as build-time reference inputs. They are not compiled as component Views or packaged as source files in the runtime agent DEX. The generator extracts spacing declarations into ComponentSpacing; this note does not assert a license classification for that generated accessor. The agents repository root license remains unchanged.
+
+Identity: provenance.json records the reviewed working-tree bytes. These snapshots are not asserted to come from an unmodified upstream commit. No additional upstream NOTICE or copyright attribution was found in the source repository inventory or these eight source files; no copyright owner or year is invented here.
+
+Snapshot | Upstream source path | SHA-256
+--- | --- | ---
+sources/section.java.txt | src/main/java/ru/voboost/components/section/Section.java | 44d4d785a08899d3ebb6ea04718daa254dd35495aaa1d6082859aaa48ebb48d5
+sources/section_theme.java.txt | src/main/java/ru/voboost/components/section/SectionTheme.java | 403faef029207c1b15dd14bdb735a449ac15e3bfb02bdb608899be95b911c83e
+sources/panel_theme.java.txt | src/main/java/ru/voboost/components/panel/PanelTheme.java | 84b2c7511b183b4758c756866271007c6fd1af645d09d3799543689da2ae4af1
+sources/radio_theme.java.txt | src/main/java/ru/voboost/components/radio/RadioTheme.java | 1f07b4d9129ece53a0362974c0c08443fbfe8ab17fe7533540042a058233453a
+sources/checkbox_theme.java.txt | src/main/java/ru/voboost/components/checkbox/CheckboxTheme.java | 46b3072822dae3f19e7f827c31383b37ad3e5044b6ea0341c0ff5297839dad12
+sources/button_theme.java.txt | src/main/java/ru/voboost/components/button/ButtonTheme.java | 8aa5ced35c0578d89613960d6d03a5c32a54beb3b2ee8e70c93e1e1ec6568056
+sources/button.java.txt | src/main/java/ru/voboost/components/button/Button.java | 5ef7f29ddda65deabc943b8aeab771290c4663a67bffdc0a0efcccf3001f68d6
+sources/radio_demo.java.txt | src/demo-pixel/java/ru/voboost/components/demo/pixel/MainActivity.java | 4421b50a83321a89cfaf37b03526c516be6966b46db50b9c5fcec44fa71c272d

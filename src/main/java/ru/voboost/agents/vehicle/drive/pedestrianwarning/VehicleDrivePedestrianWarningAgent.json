@@ -1,0 +1,91 @@
+{
+    "id": "vehicle-drive-pedestrian-warning",
+    "startupPriority": "vehicle",
+    "native": {
+        "source": "VehicleDrivePedestrianWarningNative.rs",
+        "applicability": {
+            "chip": [
+                "8155"
+            ],
+            "vehicle": [
+                "free"
+            ]
+        }
+    },
+    "category": "vehicle",
+    "status": "stable",
+    "order": 24,
+    "class": "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningAgent",
+    "target": [
+        "com.qinggan.app.vehiclesetting",
+        "com.qinggan.app.launcher",
+        "com.qinggan.canbus.service"
+    ],
+    "activation": {
+        "type": "checkbox",
+        "default": true
+    },
+    "title": {
+        "en": "Disable pedestrian warning sound",
+        "ru": "Отключить звук предупреждения пешеходов",
+        "zh": "关闭行人提示音"
+    },
+    "description": {
+        "en": "Turn off the low-speed “flying saucer” sound in the vehicle settings. Voboost will keep it off after you restart the vehicle.",
+        "ru": "Выключите звук «летающей тарелки» в настройках машины. Voboost сохранит ваш выбор при следующем запуске. Этот звук слышен при движении на низкой скорости.",
+        "zh": "在车辆设置中关闭低速行驶时的“飞碟”提示音。Voboost 会在下次启动车辆时保持关闭。"
+    },
+    "applicability": {
+        "chip": [
+            "8155"
+        ],
+        "vehicle": [
+            "free"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china",
+            "global"
+        ]
+    },
+    "options": [
+        {
+            "key": "intent",
+            "type": "enum",
+            "default": "observe",
+            "values": [
+                {
+                    "value": "observe",
+                    "title": {
+                        "en": "Keep saved choice",
+                        "ru": "Сохранённый выбор",
+                        "zh": "保留已存选择"
+                    }
+                },
+                {
+                    "value": "on",
+                    "title": {
+                        "en": "Keep sound disabled",
+                        "ru": "Сохранять выключенный звук",
+                        "zh": "保持提示音关闭"
+                    }
+                },
+                {
+                    "value": "off",
+                    "title": {
+                        "en": "Allow sound",
+                        "ru": "Разрешить звук",
+                        "zh": "允许提示音"
+                    }
+                }
+            ]
+        }
+    ]
+}

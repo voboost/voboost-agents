@@ -1,0 +1,54 @@
+1,2c1,2
+< Processing '/Users/vitaly/voboost/voboost-agents/plans/2026-09-26/artifacts-task-055/extract-rc1-primary/classes.dex'...
+< Opened '/Users/vitaly/voboost/voboost-agents/plans/2026-09-26/artifacts-task-055/extract-rc1-primary/classes.dex', DEX version '038'
+---
+> Processing '/Users/vitaly/voboost/voboost-agents/plans/2026-09-26/artifacts-task-055/extract-rc1-second/classes.dex'...
+> Opened '/Users/vitaly/voboost/voboost-agents/plans/2026-09-26/artifacts-task-055/extract-rc1-second/classes.dex', DEX version '038'
+106913c106913
+<       value         : "com.qinggan.app.qgime"
+---
+>       value         : "com.qinggan.app.qgime.second"
+106918c106918
+<       value         : "release"
+---
+>       value         : "second"
+815622c815622
+<       registers     : 3
+---
+>       registers     : 2
+815625c815625
+<       insns size    : 35 16-bit code units
+---
+>       insns size    : 33 16-bit code units
+815627c815627
+< 5420 ee0b                             |0000: iget-object v0, v2, Lcom/qinggan/app/qgime/QingganIME;.mSkbContainer:Lcom/qinggan/app/qgime/SkbContainer; // field@0bee
+---
+> 5410 ee0b                             |0000: iget-object v0, v1, Lcom/qinggan/app/qgime/QingganIME;.mSkbContainer:Lcom/qinggan/app/qgime/SkbContainer; // field@0bee
+815632c815632
+< 5420 ee0b                             |000a: iget-object v0, v2, Lcom/qinggan/app/qgime/QingganIME;.mSkbContainer:Lcom/qinggan/app/qgime/SkbContainer; // field@0bee
+---
+> 5410 ee0b                             |000a: iget-object v0, v1, Lcom/qinggan/app/qgime/QingganIME;.mSkbContainer:Lcom/qinggan/app/qgime/SkbContainer; // field@0bee
+815639,815643c815639,815644
+< 1a01 6975                             |0017: const-string v1, "com.qinggan.app.qgime" // string@7569
+< 7120 b803 1000                        |0019: invoke-static {v0, v1}, Landroid/text/TextUtils;.equals:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z // method@03b8
+< 0a00                                  |001c: move-result v0
+< 3800 0400                             |001d: if-eqz v0, 0021 // +0004
+< 1210                                  |001f: const/4 v0, #int 1 // #1
+---
+> 7120 b803 0000                        |0017: invoke-static {v0, v0}, Landroid/text/TextUtils;.equals:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z // method@03b8
+> 0a00                                  |001a: move-result v0
+> 3800 0400                             |001b: if-eqz v0, 001f // +0004
+> 1210                                  |001d: const/4 v0, #int 1 // #1
+> 0f00                                  |001e: return v0
+> 1200                                  |001f: const/4 v0, #int 0 // #0
+815645,815646d815645
+< 1200                                  |0021: const/4 v0, #int 0 // #0
+< 0f00                                  |0022: return v0
+815651c815650
+<         0x0019 line=3710
+---
+>         0x0017 line=3710
+815653c815652
+<         0x0000 - 0x0023 reg=2 this Lcom/qinggan/app/qgime/QingganIME;
+---
+>         0x0000 - 0x0021 reg=1 this Lcom/qinggan/app/qgime/QingganIME;

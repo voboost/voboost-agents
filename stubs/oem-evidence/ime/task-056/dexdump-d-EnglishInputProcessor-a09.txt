@@ -1,0 +1,153 @@
+  Class descriptor  : 'Lcom/qinggan/app/qgime/EnglishInputProcessor;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lcom/qinggan/app/qgime/EnglishInputProcessor;)
+      name          : 'mLastKeyCode'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+  Direct methods    -
+    #0              : (in Lcom/qinggan/app/qgime/EnglishInputProcessor;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 1
+      insns size    : 7 16-bit code units
+                                      |[com.qinggan.app.qgime.EnglishInputProcessor.<init>:()V
+7010 478d 0100                        |0000: invoke-direct {v1}, Ljava/lang/Object;.<init>:()V // method@8d47
+1200                                  |0003: const/4 v0, #int 0 // #0
+5910 da09                             |0004: iput v0, v1, Lcom/qinggan/app/qgime/EnglishInputProcessor;.mLastKeyCode:I // field@09da
+0e00                                  |0006: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=25
+        0x0004 line=27
+      locals        :
+        0x0000 - 0x0007 reg=1 this Lcom/qinggan/app/qgime/EnglishInputProcessor;
+
+  Virtual methods   -
+    #0              : (in Lcom/qinggan/app/qgime/EnglishInputProcessor;)
+      name          : 'processKey'
+      type          : '(Landroid/view/inputmethod/InputConnection;Landroid/view/KeyEvent;ZZ)Z'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 8
+      ins           : 5
+      outs          : 3
+      insns size    : 161 16-bit code units
+                                      |[com.qinggan.app.qgime.EnglishInputProcessor.processKey:(Landroid/view/inputmethod/InputConnection;Landroid/view/KeyEvent;ZZ)Z
+1200                                  |0000: const/4 v0, #int 0 // #0
+3804 9f00                             |0001: if-eqz v4, 00a0 // +009f
+3905 0400                             |0003: if-nez v5, 0007 // +0004
+2900 9b00                             |0005: goto/16 00a0 // +009b
+6e10 ff03 0500                        |0007: invoke-virtual {v5}, Landroid/view/KeyEvent;.getKeyCode:()I // method@03ff
+0a05                                  |000a: move-result v5
+1221                                  |000b: const/4 v1, #int 2 // #2
+7230 c004 1400                        |000c: invoke-interface {v4, v1, v0}, Landroid/view/inputmethod/InputConnection;.getTextBeforeCursor:(II)Ljava/lang/CharSequence; // method@04c0
+1301 1d00                             |000f: const/16 v1, #int 29 // #1d
+1302 6100                             |0011: const/16 v2, #int 97 // #61
+3415 0f00                             |0013: if-lt v5, v1, 0022 // +000f
+1301 3600                             |0015: const/16 v1, #int 54 // #36
+3615 0b00                             |0017: if-gt v5, v1, 0022 // +000b
+d801 05e3                             |0019: add-int/lit8 v1, v5, #int -29 // #e3
+b021                                  |001b: add-int/2addr v1, v2
+3806 3600                             |001c: if-eqz v6, 0052 // +0036
+d801 0141                             |001e: add-int/lit8 v1, v1, #int 65 // #41
+b121                                  |0020: sub-int/2addr v1, v2
+2831                                  |0021: goto 0052 // +0031
+1276                                  |0022: const/4 v6, #int 7 // #7
+3465 0b00                             |0023: if-lt v5, v6, 002e // +000b
+1306 1000                             |0025: const/16 v6, #int 16 // #10
+3665 0700                             |0027: if-gt v5, v6, 002e // +0007
+d806 05f9                             |0029: add-int/lit8 v6, v5, #int -7 // #f9
+d801 0630                             |002b: add-int/lit8 v1, v6, #int 48 // #30
+2825                                  |002d: goto 0052 // +0025
+1306 3700                             |002e: const/16 v6, #int 55 // #37
+3365 0500                             |0030: if-ne v5, v6, 0035 // +0005
+1301 2c00                             |0032: const/16 v1, #int 44 // #2c
+281e                                  |0034: goto 0052 // +001e
+1306 3800                             |0035: const/16 v6, #int 56 // #38
+3365 0500                             |0037: if-ne v5, v6, 003c // +0005
+1301 2e00                             |0039: const/16 v1, #int 46 // #2e
+2817                                  |003b: goto 0052 // +0017
+1306 4b00                             |003c: const/16 v6, #int 75 // #4b
+3365 0500                             |003e: if-ne v5, v6, 0043 // +0005
+1301 2700                             |0040: const/16 v1, #int 39 // #27
+2810                                  |0042: goto 0052 // +0010
+1306 4d00                             |0043: const/16 v6, #int 77 // #4d
+3365 0500                             |0045: if-ne v5, v6, 004a // +0005
+1301 4000                             |0047: const/16 v1, #int 64 // #40
+2809                                  |0049: goto 0052 // +0009
+1306 4c00                             |004a: const/16 v6, #int 76 // #4c
+3365 0500                             |004c: if-ne v5, v6, 0051 // +0005
+1301 2f00                             |004e: const/16 v1, #int 47 // #2f
+2802                                  |0050: goto 0052 // +0002
+0101                                  |0051: move v1, v0
+1216                                  |0052: const/4 v6, #int 1 // #1
+3901 2900                             |0053: if-nez v1, 007c // +0029
+5935 da09                             |0055: iput v5, v3, Lcom/qinggan/app/qgime/EnglishInputProcessor;.mLastKeyCode:I // field@09da
+1201                                  |0057: const/4 v1, #int 0 // #0
+1302 4300                             |0058: const/16 v2, #int 67 // #43
+3352 0800                             |005a: if-ne v2, v5, 0062 // +0008
+3807 1300                             |005c: if-eqz v7, 006f // +0013
+7230 be04 6400                        |005e: invoke-interface {v4, v6, v0}, Landroid/view/inputmethod/InputConnection;.deleteSurroundingText:(II)Z // method@04be
+280e                                  |0061: goto 006f // +000e
+1301 4200                             |0062: const/16 v1, #int 66 // #42
+3351 0500                             |0064: if-ne v1, v5, 0069 // +0005
+1a01 0200                             |0066: const-string v1, "\n" // string@0002
+2807                                  |0068: goto 006f // +0007
+1301 3e00                             |0069: const/16 v1, #int 62 // #3e
+3351 1000                             |006b: if-ne v1, v5, 007b // +0010
+1a01 0d00                             |006d: const-string v1, " " // string@000d
+3801 0b00                             |006f: if-eqz v1, 007a // +000b
+3807 0900                             |0071: if-eqz v7, 007a // +0009
+6e10 7e8d 0100                        |0073: invoke-virtual {v1}, Ljava/lang/String;.length:()I // method@8d7e
+0a05                                  |0076: move-result v5
+7230 bd04 1405                        |0077: invoke-interface {v4, v1, v5}, Landroid/view/inputmethod/InputConnection;.commitText:(Ljava/lang/CharSequence;I)Z // method@04bd
+0f06                                  |007a: return v6
+0f00                                  |007b: return v0
+3907 0300                             |007c: if-nez v7, 007f // +0003
+0f06                                  |007e: return v6
+5237 da09                             |007f: iget v7, v3, Lcom/qinggan/app/qgime/EnglishInputProcessor;.mLastKeyCode:I // field@09da
+1300 3b00                             |0081: const/16 v0, #int 59 // #3b
+3270 0400                             |0083: if-eq v0, v7, 0087 // +0004
+3370 0c00                             |0085: if-ne v0, v7, 0091 // +000c
+3421 0a00                             |0087: if-lt v1, v2, 0091 // +000a
+1307 7a00                             |0089: const/16 v7, #int 122 // #7a
+3671 0600                             |008b: if-gt v1, v7, 0091 // +0006
+d801 019f                             |008d: add-int/lit8 v1, v1, #int -97 // #9f
+d801 0141                             |008f: add-int/lit8 v1, v1, #int 65 // #41
+8e17                                  |0091: int-to-char v7, v1
+7110 8d8d 0700                        |0092: invoke-static {v7}, Ljava/lang/String;.valueOf:(C)Ljava/lang/String; // method@8d8d
+0c07                                  |0095: move-result-object v7
+6e10 7e8d 0700                        |0096: invoke-virtual {v7}, Ljava/lang/String;.length:()I // method@8d7e
+0a00                                  |0099: move-result v0
+7230 bd04 7400                        |009a: invoke-interface {v4, v7, v0}, Landroid/view/inputmethod/InputConnection;.commitText:(Ljava/lang/CharSequence;I)Z // method@04bd
+5935 da09                             |009d: iput v5, v3, Lcom/qinggan/app/qgime/EnglishInputProcessor;.mLastKeyCode:I // field@09da
+0f06                                  |009f: return v6
+0f00                                  |00a0: return v0
+      catches       : (none)
+      positions     :
+        0x0007 line=33
+        0x000c line=36
+        0x0055 line=59
+        0x005e line=64
+        0x0073 line=75
+        0x007f line=83
+        0x0092 line=90
+        0x0096 line=91
+        0x009d line=92
+      locals        :
+        0x0000 - 0x00a1 reg=3 this Lcom/qinggan/app/qgime/EnglishInputProcessor;
+        0x0000 - 0x00a1 reg=4 (null) Landroid/view/inputmethod/InputConnection;
+        0x0000 - 0x00a1 reg=5 (null) Landroid/view/KeyEvent;
+        0x0000 - 0x00a1 reg=6 (null) Z
+        0x0000 - 0x00a1 reg=7 (null) Z
+
+  source_file_idx   : 8121 (EnglishInputProcessor.java)
+

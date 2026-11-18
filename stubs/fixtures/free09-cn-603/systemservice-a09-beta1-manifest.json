@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "sliceId": "systemservice-free09-cn-603-a09-beta1",
+  "profile": "free09-cn-603",
+  "application": "SystemService (systemservice process; the Voboost vehicle-drive agents' host)",
+  "binaryIdentity": {
+    "apkSha256": "2a62d362cf27bc85a713a0785f5ec426c31a52b19b42c6ce54e55f3e71de5655",
+    "apkSizeBytes": 4838946,
+    "package": "com.qinggan.systemservice",
+    "hostProcess": "com.qinggan.systemservice",
+    "remoteProcess": "com.qinggan.systemservice:remote",
+    "sdkVersion": 17,
+    "targetSdkVersion": null,
+    "targetSdkVersionNote": "absent in the release manifest (no android:targetSdkVersion attribute); platform default applies on the Android 9 / API28 head unit",
+    "hostAndroidApi": 28,
+    "firmware": "voyah-free-09-chinese-20260106-6.0.3",
+    "retainedApkLocation": "voyah-source-images/voyah-free-09-chinese-20260106-6.0.3/extracted-system/system/priv-app/SystemService-release/SystemService-release.apk",
+    "originRecord": "voyah-source/decompiled/SystemService-release-2a62d362cf27-free-09-chinese-20260106-6.0.3/APK_ORIGIN.md",
+    "verifiedBy": "stage 028 OEM contract audit (bytecode) + stage 030 re-hash of the retained original on this host"
+  },
+  "provenContract": {
+    "setVehicleState": "fire-and-forget wrapper: returns LOCAL 0 when the binder call does not throw; returns -1 when the transport is disconnected or the binder call throws (RemoteException caught by the wrapper); NO ACK channel exists at the manager boundary",
+    "getVehicleState": "readback of the last VEHICLE-APPLIED value; never reflects a just-written request until the vehicle confirms it",
+    "slots": {
+      "IVI_SOC_MODESET": 957,
+      "HUM_VSP_FUNCTION_SW": 665,
+      "DRIVING_MODE_SET": 2
+    }
+  },
+  "pedestrianSemanticsSource": {
+    "decompiledProject": "VehicleSetting-61ad44db4672-free-09-chinese-20260106-6.0.3",
+    "sameFirmware": "voyah-free-09-chinese-20260106-6.0.3",
+    "evidence": [
+      "FragmentSafetyMaintenanceBindingImpl.java:1483 HintSwitch.setHintSwitchValue(fragmentSafeHumVsp, DFVehicleState.HUM_VSP_FUNCTION_SW, 2, 1) -> onValue=2, offValue=1",
+      "FragmentSafetyMaintenanceBindingImpl.java:667 z55 = getHumVsp() == 2 -> UI checked iff CAN readback == 2",
+      "HintSwitch.java:116 writes checked ? onValue(2) : offValue(1)"
+    ],
+    "verdict": "HUM_VSP_FUNCTION_SW 1=disabled, 2=enabled (source-derived, stage 029)",
+    "ciIndependence": "no external corpus access needed for the offline CI verify: the semantics are pinned by this manifest together with the deferred-readback contract tests; the VehicleSetting binary parity re-hash remains a later optional step (256 526 696 bytes object, not yet downloaded)"
+  },
+  "declaredAdaptations": [
+    "OEM CanBusManager/VehicleState/DFVehicleState/CanBusListener under stubs/systemservice/src/main are source-derived from the retained SystemService release (stage 028 audit documented the exact mapped members); the manager keeps the OEM registration/write/read surface",
+    "TEST-ONLY: stubs/test-support AgentA09DeferredVehicleStore attaches at the existing VehicleStateStore seam — put records the request, get returns the last VEHICLE-APPLIED value until the test delivers the feedback, modelling the proven OEM non-atomic write/readback split; it is compiled only into test classpaths (FIX04 ownership gate: shared-root Agent* prefix)",
+    "TEST-ONLY: stubs/test-support AgentA09TestKit.DeterministicScheduler injects through AgentFixtureContexts.createDeterministic at the existing createFixture scheduler seam (AgentScheduler made non-final ONLY to allow this subclass; production construction/behavior unchanged); all retry cycles become test-ticked events",
+    "PRODUCTION UNCHANGED: both agents keep public startAsync/stop semantics; the request and the applied readback remain separate observables by OEM contract"
+  ],
+  "status": "beta1-host-ci"
+}

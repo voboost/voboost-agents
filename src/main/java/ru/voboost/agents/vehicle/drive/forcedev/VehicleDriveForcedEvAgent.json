@@ -1,0 +1,87 @@
+{
+    "id": "vehicle-drive-forced-ev",
+    "startupPriority": "vehicle",
+    "native": {
+        "source": "VehicleDriveForcedEvNative.rs",
+        "applicability": {
+            "vehicle": [
+                "free"
+            ]
+        }
+    },
+    "category": "vehicle",
+    "status": "stable",
+    "order": 23,
+    "class": "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgent",
+    "target": [
+        "com.qinggan.app.vehiclesetting",
+        "com.qinggan.app.launcher",
+        "com.qinggan.canbus.service"
+    ],
+    "activation": {
+        "type": "checkbox",
+        "default": true
+    },
+    "title": {
+        "en": "Forced EV mode",
+        "ru": "Принудительное электро",
+        "zh": "强制纯电模式"
+    },
+    "description": {
+        "en": "In Forced EV mode, the vehicle will not start the combustion engine until the battery charge drops to 10% or the vehicle accelerates sharply. Voboost remembers your choice and restores it when the vehicle starts and when you return to electric mode. If you turn this mode off, Voboost will not turn it back on.",
+        "ru": "Машина не включает ДВС, пока заряд батареи не снизится до 10% или скорость резко не увеличится. Запоминает ваш выбор и восстанавливает режим при запуске машины и возврате в электрорежим. Если выключить режим вручную, он останется выключенным.",
+        "zh": "在强制纯电模式下，车辆不会启动发动机，直到电池电量降至 10% 或车辆急加速。Voboost 会记住您的选择，并在车辆启动及重新切换到纯电模式时恢复该选择。如果您关闭此模式，Voboost 不会再次开启它。"
+    },
+    "applicability": {
+        "chip": [
+            "8155"
+        ],
+        "vehicle": [
+            "free"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "hybrid"
+        ],
+        "market": [
+            "china",
+            "global"
+        ]
+    },
+    "options": [
+        {
+            "key": "intent",
+            "type": "enum",
+            "default": "observe",
+            "values": [
+                {
+                    "value": "observe",
+                    "title": {
+                        "en": "Observe existing choice",
+                        "ru": "Сохранённый выбор",
+                        "zh": "保留已存选择"
+                    }
+                },
+                {
+                    "value": "on",
+                    "title": {
+                        "en": "Forced EV on",
+                        "ru": "ForcedEV включён",
+                        "zh": "强制纯电开启"
+                    }
+                },
+                {
+                    "value": "off",
+                    "title": {
+                        "en": "Forced EV off",
+                        "ru": "ForcedEV выключен",
+                        "zh": "强制纯电关闭"
+                    }
+                }
+            ]
+        }
+    ]
+}

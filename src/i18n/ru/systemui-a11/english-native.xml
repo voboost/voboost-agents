@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="abc_font_family_body_1_material">sans-serif</string><string name="abc_font_family_body_2_material">sans-serif-medium</string><string name="board_temp_volume_prompt">The temperature of host is high. Voice output and touch function are restricted.</string><string name="status_pm25_level_0">Excellent %s</string><string name="volume_media_adjust_to">Media volume  </string></resources>

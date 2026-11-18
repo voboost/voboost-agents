@@ -1,0 +1,20 @@
+3c3
+< AndroidManifest.xml 86a541e6
+---
+> AndroidManifest.xml 1677a59b
+5c5
+< classes.dex cbf42624
+---
+> classes.dex 468d6460
+222,224c222,224
+< META-INF/CERT.RSA fe14dc81
+< META-INF/CERT.SF e1a9702e
+< META-INF/MANIFEST.MF 43c40b35
+---
+> META-INF/CERT.RSA 437f8e6a
+> META-INF/CERT.SF d9ca9813
+> META-INF/MANIFEST.MF d411d028
+624c624
+< resources.arsc 50f65caf
+---
+> resources.arsc ff489d92

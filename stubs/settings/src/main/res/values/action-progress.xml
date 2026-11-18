@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Symbolic theme-binding seam; not a claim about OEM palette values. -->
+    <color name="color_loading">#ffffffff</color>
+</resources>

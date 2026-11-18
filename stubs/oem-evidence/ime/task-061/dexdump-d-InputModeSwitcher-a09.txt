@@ -1,0 +1,2353 @@
+  Class descriptor  : 'Lcom/qinggan/app/qgime/InputModeSwitcher;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+    #0              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_CASE'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 15728640
+    #1              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_CASE_FIRST'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 3145728
+    #2              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_CASE_LOWER'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 1048576
+    #3              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_CASE_UPPER'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 2097152
+    #4              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_LANGUAGE'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 251658240
+    #5              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_LANGUAGE_CN'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 16777216
+    #6              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_LANGUAGE_EN'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 33554432
+    #7              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_LANGUAGE_HANDWRITE'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 67108864
+    #8              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_LANGUAGE_HW'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 50331648
+    #9              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_LANGUAGE_IVOKA'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 83886080
+    #10              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_SKB_LAYOUT'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 983040
+    #11              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_SKB_LAYOUT_HANDWRITE'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 458752
+    #12              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_SKB_LAYOUT_IVOKA'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 524288
+    #13              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_SKB_LAYOUT_NUM'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 393216
+    #14              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_SKB_LAYOUT_PHONE'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 327680
+    #15              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_SKB_LAYOUT_PLATE_NUMBER'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 655360
+    #16              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_SKB_LAYOUT_PLATE_PROVINCE'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 589824
+    #17              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_SKB_LAYOUT_QWERTY'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 65536
+    #18              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_SKB_LAYOUT_SMILEY'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 262144
+    #19              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_SKB_LAYOUT_SYMBOL1'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 131072
+    #20              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MASK_SKB_LAYOUT_SYMBOL2'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 196608
+    #21              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MAX_TOGGLE_STATES'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 15
+    #22              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_HKB_CHINESE'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 16777216
+    #23              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_HKB_ENGLISH'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 33554432
+    #24              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_CHINESE'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 16842752
+    #25              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_ENGLISH_FIRST'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 36765696
+    #26              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_ENGLISH_LOWER'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 34668544
+    #27              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_ENGLISH_UPPER'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 35717120
+    #28              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_HANDWRITE'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 17235968
+    #29              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_IVOKA'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 17301504
+    #30              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_NUM'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 393216
+    #31              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_NUMBER'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 655360
+    #32              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_PHONE_NUM'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 327680
+    #33              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_PHONE_SYM'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 2424832
+    #34              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_PROVINCES'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 589824
+    #35              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_SMILEY'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 17039360
+    #36              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_SYMBOL1_CN'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 16908288
+    #37              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_SYMBOL1_EN'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 33685504
+    #38              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_SYMBOL1_HW'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 50462720
+    #39              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_SYMBOL2_CN'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 16973824
+    #40              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_SYMBOL2_EN'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 33751040
+    #41              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_SKB_SYMBOL2_HW'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 50528256
+    #42              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'MODE_UNSET'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : 0
+    #43              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'TAG'
+      type          : 'Ljava/lang/String;'
+      access        : 0x000a (PRIVATE STATIC)
+      value         : "PinyinIME InputModeSwitcher"
+    #44              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'TYPE_CLASS_PLATE'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : 5
+    #45              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'USERDEF_KEYCODE_CLEARINPUT_7'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : -7
+    #46              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'USERDEF_KEYCODE_HW_LANGUAGE_9'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : -9
+    #47              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'USERDEF_KEYCODE_HW_SETTING_8'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : -8
+    #48              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'USERDEF_KEYCODE_IVOKA_10'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : -10
+    #49              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'USERDEF_KEYCODE_LANG_2'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : -2
+    #50              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'USERDEF_KEYCODE_MORE_SYM_5'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : -5
+    #51              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'USERDEF_KEYCODE_PHONE_SYM_4'
+      type          : 'I'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+      value         : -4
+    #52              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'USERDEF_KEYCODE_PLATE'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : -11
+    #53              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'USERDEF_KEYCODE_SHIFT_1'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : -1
+    #54              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'USERDEF_KEYCODE_SMILEY_6'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : -6
+    #55              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'USERDEF_KEYCODE_SYM_3'
+      type          : 'I'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : -3
+    #56              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'onlyPassword'
+      type          : 'Z'
+      access        : 0x0009 (PUBLIC STATIC)
+      value         : false
+    #57              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'voiceDisturbMode'
+      type          : 'Z'
+      access        : 0x0009 (PUBLIC STATIC)
+  Instance fields   -
+    #0              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'AIRTRIP_PACKAGE_NAME'
+      type          : 'Ljava/lang/String;'
+      access        : 0x0002 (PRIVATE)
+    #1              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'canSwitchKB'
+      type          : 'Z'
+      access        : 0x0002 (PRIVATE)
+    #2              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'currentPackage'
+      type          : 'Ljava/lang/String;'
+      access        : 0x0002 (PRIVATE)
+    #3              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'isFirstTxt'
+      type          : 'Z'
+      access        : 0x0002 (PRIVATE)
+    #4              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'lastCnInputMode'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #5              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mEditorInfo'
+      type          : 'Landroid/view/inputmethod/EditorInfo;'
+      access        : 0x0002 (PRIVATE)
+    #6              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mEnterKeyNormal'
+      type          : 'Z'
+      access        : 0x0002 (PRIVATE)
+    #7              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mImeService'
+      type          : 'Lcom/qinggan/app/qgime/QingganIME;'
+      access        : 0x0002 (PRIVATE)
+    #8              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mInputIcon'
+      type          : 'I'
+      access        : 0x0000 ()
+    #9              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mInputMode'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #10              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mPreviousInputMode'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #11              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mRecentLauageInputMode'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #12              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mShortMessageField'
+      type          : 'Z'
+      access        : 0x0002 (PRIVATE)
+    #13              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleRowCn'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #14              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleRowEmailAddress'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #15              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleRowEn'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #16              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleRowUri'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #17              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStateCn'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #18              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStateCnCand'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #19              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStateDone'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #20              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStateEnFirst'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #21              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStateEnLower'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #22              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStateEnSym1'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #23              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStateEnSym2'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #24              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStateEnUpper'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #25              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStateGo'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #26              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStateNext'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #27              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStatePhoneSym'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #28              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStateSearch'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #29              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStateSend'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #30              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStateSmiley'
+      type          : 'I'
+      access        : 0x0002 (PRIVATE)
+    #31              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'mToggleStates'
+      type          : 'Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;'
+      access        : 0x0002 (PRIVATE)
+    #32              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'qgSettingsListener'
+      type          : 'Lcom/qinggan/provider/QGSettingsListener;'
+      access        : 0x0002 (PRIVATE)
+    #33              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'settings'
+      type          : 'Lcom/qinggan/app/qgime/Settings;'
+      access        : 0x0002 (PRIVATE)
+    #34              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'uiHandle'
+      type          : 'Landroid/os/Handler;'
+      access        : 0x0002 (PRIVATE)
+  Direct methods    -
+    #0              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : '<clinit>'
+      type          : '()V'
+      access        : 0x10008 (STATIC CONSTRUCTOR)
+      code          -
+      registers     : 0
+      ins           : 0
+      outs          : 0
+      insns size    : 1 16-bit code units
+131fa8:                                        |[131fa8] com.qinggan.app.qgime.InputModeSwitcher.<clinit>:()V
+131fb8: 0e00                                   |0000: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #1              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10002 (PRIVATE CONSTRUCTOR)
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 4
+      insns size    : 335 16-bit code units
+131fbc:                                        |[131fbc] com.qinggan.app.qgime.InputModeSwitcher.<init>:()V
+131fcc: 7010 478d 0400                         |0000: invoke-direct {v4}, Ljava/lang/Object;.<init>:()V // method@8d47
+131fd2: 1200                                   |0003: const/4 v0, #int 0 // #0
+131fd4: 5940 770a                              |0004: iput v0, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131fd8: 1501 0101                              |0006: const/high16 v1, #int 16842752 // #101
+131fdc: 5941 780a                              |0008: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mPreviousInputMode:I // field@0a78
+131fe0: 5941 790a                              |000a: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mRecentLauageInputMode:I // field@0a79
+131fe4: 2201 3903                              |000c: new-instance v1, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // type@0339
+131fe8: 7020 2317 4100                         |000e: invoke-direct {v1, v4}, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.<init>:(Lcom/qinggan/app/qgime/InputModeSwitcher;)V // method@1723
+131fee: 5b41 8d0a                              |0011: iput-object v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+131ff2: 1211                                   |0013: const/4 v1, #int 1 // #1
+131ff4: 5c41 740a                              |0014: iput-boolean v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mEnterKeyNormal:Z // field@0a74
+131ff8: 1402 9d00 077f                         |0016: const v2, #float 1.79449e+38 // #7f07009d
+131ffe: 5942 760a                              |0019: iput v2, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputIcon:I // field@0a76
+132002: 1a02 0000                              |001b: const-string v2, "" // string@0000
+132006: 5b42 700a                              |001d: iput-object v2, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.currentPackage:Ljava/lang/String; // field@0a70
+13200a: 1a02 be72                              |001f: const-string v2, "com.qinggan.airtrip" // string@72be
+13200e: 5b42 360a                              |0021: iput-object v2, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.AIRTRIP_PACKAGE_NAME:Ljava/lang/String; // field@0a36
+132012: 5c41 6f0a                              |0023: iput-boolean v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.canSwitchKB:Z // field@0a6f
+132016: 5c40 710a                              |0025: iput-boolean v0, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.isFirstTxt:Z // field@0a71
+13201a: 5940 720a                              |0027: iput v0, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.lastCnInputMode:I // field@0a72
+13201e: 2200 3603                              |0029: new-instance v0, Lcom/qinggan/app/qgime/InputModeSwitcher$1; // type@0336
+132022: 7020 1b17 4000                         |002b: invoke-direct {v0, v4}, Lcom/qinggan/app/qgime/InputModeSwitcher$1;.<init>:(Lcom/qinggan/app/qgime/InputModeSwitcher;)V // method@171b
+132028: 5b40 8f0a                              |002e: iput-object v0, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.qgSettingsListener:Lcom/qinggan/provider/QGSettingsListener; // field@0a8f
+13202c: 2200 3703                              |0030: new-instance v0, Lcom/qinggan/app/qgime/InputModeSwitcher$2; // type@0337
+132030: 7020 1e17 4000                         |0032: invoke-direct {v0, v4}, Lcom/qinggan/app/qgime/InputModeSwitcher$2;.<init>:(Lcom/qinggan/app/qgime/InputModeSwitcher;)V // method@171e
+132036: 5b40 910a                              |0035: iput-object v0, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.uiHandle:Landroid/os/Handler; // field@0a91
+13203a: 6200 bd0a                              |0037: sget-object v0, Lcom/qinggan/app/qgime/MyApp;.AppInstance:Lcom/qinggan/app/qgime/MyApp; // field@0abd
+13203e: 6e10 9817 0000                         |0039: invoke-virtual {v0}, Lcom/qinggan/app/qgime/MyApp;.getResources:()Landroid/content/res/Resources; // method@1798
+132044: 0c00                                   |003c: move-result-object v0
+132046: 1401 2700 0d7f                         |003d: const v1, #float 1.87422e+38 // #7f0d0027
+13204c: 6e20 1201 1000                         |0040: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+132052: 0c01                                   |0043: move-result-object v1
+132054: 7110 278d 0100                         |0044: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+13205a: 0a01                                   |0047: move-result v1
+13205c: 5941 7f0a                              |0048: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateCn:I // field@0a7f
+132060: 1401 2800 0d7f                         |004a: const v1, #float 1.87422e+38 // #7f0d0028
+132066: 6e20 1201 1000                         |004d: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+13206c: 0c01                                   |0050: move-result-object v1
+13206e: 7110 278d 0100                         |0051: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+132074: 0a01                                   |0054: move-result v1
+132076: 5941 800a                              |0055: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateCnCand:I // field@0a80
+13207a: 1401 2a00 0d7f                         |0057: const v1, #float 1.87422e+38 // #7f0d002a
+132080: 6e20 1201 1000                         |005a: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+132086: 0c01                                   |005d: move-result-object v1
+132088: 7110 278d 0100                         |005e: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+13208e: 0a01                                   |0061: move-result v1
+132090: 5941 830a                              |0062: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateEnLower:I // field@0a83
+132094: 1401 2c00 0d7f                         |0064: const v1, #float 1.87422e+38 // #7f0d002c
+13209a: 6e20 1201 1000                         |0067: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+1320a0: 0c01                                   |006a: move-result-object v1
+1320a2: 7110 278d 0100                         |006b: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+1320a8: 0a01                                   |006e: move-result v1
+1320aa: 5941 860a                              |006f: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateEnUpper:I // field@0a86
+1320ae: 1401 2900 0d7f                         |0071: const v1, #float 1.87422e+38 // #7f0d0029
+1320b4: 6e20 1201 1000                         |0074: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+1320ba: 0c01                                   |0077: move-result-object v1
+1320bc: 7110 278d 0100                         |0078: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+1320c2: 0a01                                   |007b: move-result v1
+1320c4: 5941 820a                              |007c: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateEnFirst:I // field@0a82
+1320c8: 1401 2b00 0d7f                         |007e: const v1, #float 1.87422e+38 // #7f0d002b
+1320ce: 6e20 1201 1000                         |0081: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+1320d4: 0c01                                   |0084: move-result-object v1
+1320d6: 7110 278d 0100                         |0085: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+1320dc: 0a01                                   |0088: move-result v1
+1320de: 5941 840a                              |0089: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateEnSym1:I // field@0a84
+1320e2: 1401 3200 0d7f                         |008b: const v1, #float 1.87422e+38 // #7f0d0032
+1320e8: 6e20 1201 1000                         |008e: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+1320ee: 0c01                                   |0091: move-result-object v1
+1320f0: 7110 278d 0100                         |0092: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+1320f6: 0a01                                   |0095: move-result v1
+1320f8: 5941 850a                              |0096: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateEnSym2:I // field@0a85
+1320fc: 1401 3800 0d7f                         |0098: const v1, #float 1.87422e+38 // #7f0d0038
+132102: 6e20 1201 1000                         |009b: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+132108: 0c01                                   |009e: move-result-object v1
+13210a: 7110 278d 0100                         |009f: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+132110: 0a01                                   |00a2: move-result v1
+132112: 5941 8c0a                              |00a3: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateSmiley:I // field@0a8c
+132116: 1401 3300 0d7f                         |00a5: const v1, #float 1.87422e+38 // #7f0d0033
+13211c: 6e20 1201 1000                         |00a8: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+132122: 0c01                                   |00ab: move-result-object v1
+132124: 7110 278d 0100                         |00ac: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+13212a: 0a01                                   |00af: move-result v1
+13212c: 5941 890a                              |00b0: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStatePhoneSym:I // field@0a89
+132130: 1401 2e00 0d7f                         |00b2: const v1, #float 1.87422e+38 // #7f0d002e
+132136: 6e20 1201 1000                         |00b5: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+13213c: 0c01                                   |00b8: move-result-object v1
+13213e: 7110 278d 0100                         |00b9: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+132144: 0a01                                   |00bc: move-result v1
+132146: 5941 870a                              |00bd: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateGo:I // field@0a87
+13214a: 1401 3000 0d7f                         |00bf: const v1, #float 1.87422e+38 // #7f0d0030
+132150: 6e20 1201 1000                         |00c2: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+132156: 0c01                                   |00c5: move-result-object v1
+132158: 7110 278d 0100                         |00c6: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+13215e: 0a01                                   |00c9: move-result v1
+132160: 5941 8a0a                              |00ca: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateSearch:I // field@0a8a
+132164: 1401 3100 0d7f                         |00cc: const v1, #float 1.87422e+38 // #7f0d0031
+13216a: 6e20 1201 1000                         |00cf: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+132170: 0c01                                   |00d2: move-result-object v1
+132172: 7110 278d 0100                         |00d3: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+132178: 0a01                                   |00d6: move-result v1
+13217a: 5941 8b0a                              |00d7: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateSend:I // field@0a8b
+13217e: 1401 2f00 0d7f                         |00d9: const v1, #float 1.87422e+38 // #7f0d002f
+132184: 6e20 1201 1000                         |00dc: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+13218a: 0c01                                   |00df: move-result-object v1
+13218c: 7110 278d 0100                         |00e0: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+132192: 0a01                                   |00e3: move-result v1
+132194: 5941 880a                              |00e4: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateNext:I // field@0a88
+132198: 1401 2d00 0d7f                         |00e6: const v1, #float 1.87422e+38 // #7f0d002d
+13219e: 6e20 1201 1000                         |00e9: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+1321a4: 0c01                                   |00ec: move-result-object v1
+1321a6: 7110 278d 0100                         |00ed: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+1321ac: 0a01                                   |00f0: move-result v1
+1321ae: 5941 810a                              |00f1: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateDone:I // field@0a81
+1321b2: 1401 3400 0d7f                         |00f3: const v1, #float 1.87422e+38 // #7f0d0034
+1321b8: 6e20 1201 1000                         |00f6: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+1321be: 0c01                                   |00f9: move-result-object v1
+1321c0: 7110 278d 0100                         |00fa: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+1321c6: 0a01                                   |00fd: move-result v1
+1321c8: 5941 7b0a                              |00fe: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleRowCn:I // field@0a7b
+1321cc: 1401 3600 0d7f                         |0100: const v1, #float 1.87422e+38 // #7f0d0036
+1321d2: 6e20 1201 1000                         |0103: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+1321d8: 0c01                                   |0106: move-result-object v1
+1321da: 7110 278d 0100                         |0107: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+1321e0: 0a01                                   |010a: move-result v1
+1321e2: 5941 7d0a                              |010b: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleRowEn:I // field@0a7d
+1321e6: 1401 3700 0d7f                         |010d: const v1, #float 1.87422e+38 // #7f0d0037
+1321ec: 6e20 1201 1000                         |0110: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+1321f2: 0c01                                   |0113: move-result-object v1
+1321f4: 7110 278d 0100                         |0114: invoke-static {v1}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+1321fa: 0a01                                   |0117: move-result v1
+1321fc: 5941 7e0a                              |0118: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleRowUri:I // field@0a7e
+132200: 1401 3500 0d7f                         |011a: const v1, #float 1.87422e+38 // #7f0d0035
+132206: 6e20 1201 1000                         |011d: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getString:(I)Ljava/lang/String; // method@0112
+13220c: 0c00                                   |0120: move-result-object v0
+13220e: 7110 278d 0000                         |0121: invoke-static {v0}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@8d27
+132214: 0a00                                   |0124: move-result v0
+132216: 5940 7c0a                              |0125: iput v0, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleRowEmailAddress:I // field@0a7c
+13221a: 7010 4417 0400                         |0127: invoke-direct {v4}, Lcom/qinggan/app/qgime/InputModeSwitcher;.updateDisturbMode:()V // method@1744
+132220: 6200 bd0a                              |012a: sget-object v0, Lcom/qinggan/app/qgime/MyApp;.AppInstance:Lcom/qinggan/app/qgime/MyApp; // field@0abd
+132224: 6e10 9717 0000                         |012c: invoke-virtual {v0}, Lcom/qinggan/app/qgime/MyApp;.getContentResolver:()Landroid/content/ContentResolver; // method@1797
+13222a: 0c00                                   |012f: move-result-object v0
+13222c: 5441 8f0a                              |0130: iget-object v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.qgSettingsListener:Lcom/qinggan/provider/QGSettingsListener; // field@0a8f
+132230: 1202                                   |0132: const/4 v2, #int 0 // #0
+132232: 1a03 b677                              |0133: const-string v3, "disturb_mode" // string@77b6
+132236: 7140 9c70 2013                         |0135: invoke-static {v0, v2, v3, v1}, Lcom/qinggan/provider/QGSettings$Secure;.registerSettingsListenerForKey:(Landroid/content/ContentResolver;Landroid/os/Handler;Ljava/lang/String;Lcom/qinggan/provider/QGSettingsListener;)V // method@709c
+13223c: 6200 bd0a                              |0138: sget-object v0, Lcom/qinggan/app/qgime/MyApp;.AppInstance:Lcom/qinggan/app/qgime/MyApp; // field@0abd
+132240: 6e10 9617 0000                         |013a: invoke-virtual {v0}, Lcom/qinggan/app/qgime/MyApp;.getApplicationContext:()Landroid/content/Context; // method@1796
+132246: 0c00                                   |013d: move-result-object v0
+132248: 7110 8403 0000                         |013e: invoke-static {v0}, Landroid/preference/PreferenceManager;.getDefaultSharedPreferences:(Landroid/content/Context;)Landroid/content/SharedPreferences; // method@0384
+13224e: 0c00                                   |0141: move-result-object v0
+132250: 7110 4219 0000                         |0142: invoke-static {v0}, Lcom/qinggan/app/qgime/Settings;.getInstance:(Landroid/content/SharedPreferences;)Lcom/qinggan/app/qgime/Settings; // method@1942
+132256: 0c00                                   |0145: move-result-object v0
+132258: 5b40 900a                              |0146: iput-object v0, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.settings:Lcom/qinggan/app/qgime/Settings; // field@0a90
+13225c: 6e10 4419 0000                         |0148: invoke-virtual {v0}, Lcom/qinggan/app/qgime/Settings;.getLastCnInputMethod:()I // method@1944
+132262: 0a00                                   |014b: move-result v0
+132264: 5940 720a                              |014c: iput v0, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.lastCnInputMode:I // field@0a72
+132268: 0e00                                   |014e: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=506
+        0x0004 line=312
+        0x0008 line=321
+        0x000a line=326
+        0x000c line=336
+        0x0014 line=346
+        0x0019 line=351
+        0x001d line=482
+        0x0021 line=484
+        0x0023 line=487
+        0x0025 line=489
+        0x0027 line=493
+        0x0029 line=557
+        0x0030 line=1247
+        0x0037 line=508
+        0x0040 line=509
+        0x004d line=511
+        0x0051 line=510
+        0x005a line=513
+        0x005e line=512
+        0x0067 line=515
+        0x006b line=514
+        0x0074 line=517
+        0x0078 line=516
+        0x0081 line=519
+        0x0085 line=518
+        0x008e line=521
+        0x0092 line=520
+        0x009b line=523
+        0x009f line=522
+        0x00a8 line=525
+        0x00ac line=524
+        0x00b5 line=528
+        0x00c2 line=530
+        0x00c6 line=529
+        0x00cf line=532
+        0x00d3 line=531
+        0x00dc line=534
+        0x00e0 line=533
+        0x00e9 line=536
+        0x00ed line=535
+        0x00f6 line=538
+        0x0103 line=539
+        0x0110 line=540
+        0x011d line=542
+        0x0121 line=541
+        0x0127 line=543
+        0x012a line=544
+        0x0138 line=546
+        0x013a line=547
+        0x0142 line=546
+        0x0148 line=548
+      locals        :
+        0x0000 - 0x014f reg=4 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #2              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : '<init>'
+      type          : '(Lcom/qinggan/app/qgime/InputModeSwitcher$1;)V'
+      access        : 0x11000 (SYNTHETIC CONSTRUCTOR)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 1
+      insns size    : 4 16-bit code units
+13226c:                                        |[13226c] com.qinggan.app.qgime.InputModeSwitcher.<init>:(Lcom/qinggan/app/qgime/InputModeSwitcher$1;)V
+13227c: 7010 2517 0000                         |0000: invoke-direct {v0}, Lcom/qinggan/app/qgime/InputModeSwitcher;.<init>:()V // method@1725
+132282: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=37
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+        0x0000 - 0x0004 reg=1 (null) Lcom/qinggan/app/qgime/InputModeSwitcher$1;
+
+    #3              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'access$200'
+      type          : '(Lcom/qinggan/app/qgime/InputModeSwitcher;)V'
+      access        : 0x1008 (STATIC SYNTHETIC)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+132284:                                        |[132284] com.qinggan.app.qgime.InputModeSwitcher.access$200:(Lcom/qinggan/app/qgime/InputModeSwitcher;)V
+132294: 7010 4417 0000                         |0000: invoke-direct {v0}, Lcom/qinggan/app/qgime/InputModeSwitcher;.updateDisturbMode:()V // method@1744
+13229a: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=37
+      locals        :
+        0x0000 - 0x0004 reg=0 (null) Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #4              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'access$300'
+      type          : '(Lcom/qinggan/app/qgime/InputModeSwitcher;)Lcom/qinggan/app/qgime/QingganIME;'
+      access        : 0x1008 (STATIC SYNTHETIC)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 0
+      insns size    : 3 16-bit code units
+1315c4:                                        |[1315c4] com.qinggan.app.qgime.InputModeSwitcher.access$300:(Lcom/qinggan/app/qgime/InputModeSwitcher;)Lcom/qinggan/app/qgime/QingganIME;
+1315d4: 5400 750a                              |0000: iget-object v0, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mImeService:Lcom/qinggan/app/qgime/QingganIME; // field@0a75
+1315d8: 1100                                   |0002: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=37
+      locals        :
+        0x0000 - 0x0003 reg=0 (null) Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #5              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'access$400'
+      type          : '()Ljava/lang/String;'
+      access        : 0x1008 (STATIC SYNTHETIC)
+      code          -
+      registers     : 1
+      ins           : 0
+      outs          : 0
+      insns size    : 3 16-bit code units
+131f90:                                        |[131f90] com.qinggan.app.qgime.InputModeSwitcher.access$400:()Ljava/lang/String;
+131fa0: 6200 620a                              |0000: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131fa4: 1100                                   |0002: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=37
+      locals        :
+
+    #6              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'access$502'
+      type          : '(Lcom/qinggan/app/qgime/InputModeSwitcher;Z)Z'
+      access        : 0x1008 (STATIC SYNTHETIC)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 0
+      insns size    : 3 16-bit code units
+13136c:                                        |[13136c] com.qinggan.app.qgime.InputModeSwitcher.access$502:(Lcom/qinggan/app/qgime/InputModeSwitcher;Z)Z
+13137c: 5c01 6f0a                              |0000: iput-boolean v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.canSwitchKB:Z // field@0a6f
+131380: 0f01                                   |0002: return v1
+      catches       : (none)
+      positions     :
+        0x0000 line=37
+      locals        :
+        0x0000 - 0x0003 reg=0 (null) Lcom/qinggan/app/qgime/InputModeSwitcher;
+        0x0000 - 0x0003 reg=1 (null) Z
+
+    #7              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'getInstance'
+      type          : '()Lcom/qinggan/app/qgime/InputModeSwitcher;'
+      access        : 0x0009 (PUBLIC STATIC)
+      code          -
+      registers     : 1
+      ins           : 0
+      outs          : 0
+      insns size    : 5 16-bit code units
+131590:                                        |[131590] com.qinggan.app.qgime.InputModeSwitcher.getInstance:()Lcom/qinggan/app/qgime/InputModeSwitcher;
+1315a0: 7100 2217 0000                         |0000: invoke-static {}, Lcom/qinggan/app/qgime/InputModeSwitcher$Holder;.access$000:()Lcom/qinggan/app/qgime/InputModeSwitcher; // method@1722
+1315a6: 0c00                                   |0003: move-result-object v0
+1315a8: 1100                                   |0004: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=497
+      locals        :
+
+    #8              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'prepareToggleStates'
+      type          : '(Z)V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 15
+      ins           : 2
+      outs          : 2
+      insns size    : 400 16-bit code units
+13229c:                                        |[13229c] com.qinggan.app.qgime.InputModeSwitcher.prepareToggleStates:(Z)V
+1322ac: 6200 620a                              |0000: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+1322b0: 2201 8d11                              |0002: new-instance v1, Ljava/lang/StringBuilder; // type@118d
+1322b4: 7010 a28d 0100                         |0004: invoke-direct {v1}, Ljava/lang/StringBuilder;.<init>:()V // method@8da2
+1322ba: 1a02 b8a2                              |0007: const-string v2, "prepareToggleStates " // string@a2b8
+1322be: 6e20 ab8d 2100                         |0009: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@8dab
+1322c4: 6e20 ac8d e100                         |000c: invoke-virtual {v1, v14}, Ljava/lang/StringBuilder;.append:(Z)Ljava/lang/StringBuilder; // method@8dac
+1322ca: 6e10 b18d 0100                         |000f: invoke-virtual {v1}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@8db1
+1322d0: 0c01                                   |0012: move-result-object v1
+1322d2: 7120 d003 1000                         |0013: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1322d8: 1210                                   |0016: const/4 v0, #int 1 // #1
+1322da: 5cd0 740a                              |0017: iput-boolean v0, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mEnterKeyNormal:Z // field@0a74
+1322de: 390e 0300                              |0019: if-nez v14, 001c // +0003
+1322e2: 0e00                                   |001b: return-void
+1322e4: 54de 8d0a                              |001c: iget-object v14, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+1322e8: 1201                                   |001e: const/4 v1, #int 0 // #0
+1322ea: 5ce1 320a                              |001f: iput-boolean v1, v14, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mQwerty:Z // field@0a32
+1322ee: 54de 8d0a                              |0021: iget-object v14, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+1322f2: 59e1 310a                              |0023: iput v1, v14, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mKeyStatesNum:I // field@0a31
+1322f6: 54de 8d0a                              |0025: iget-object v14, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+1322fa: 54ee 300a                              |0027: iget-object v14, v14, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mKeyStates:[I // field@0a30
+1322fe: 52d2 770a                              |0029: iget v2, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+132302: 1503 000f                              |002b: const/high16 v3, #int 251658240 // #f00
+132306: b523                                   |002d: and-int/2addr v3, v2
+132308: 1504 0f00                              |002e: const/high16 v4, #int 983040 // #f
+13230c: b524                                   |0030: and-int/2addr v4, v2
+13230e: 1505 f000                              |0031: const/high16 v5, #int 15728640 // #f0
+132312: b552                                   |0033: and-int/2addr v2, v5
+132314: 54d5 730a                              |0034: iget-object v5, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mEditorInfo:Landroid/view/inputmethod/EditorInfo; // field@0a73
+132318: 5255 b900                              |0036: iget v5, v5, Landroid/view/inputmethod/EditorInfo;.inputType:I // field@00b9
+13231c: d555 f00f                              |0038: and-int/lit16 v5, v5, #int 4080 // #0ff0
+132320: 1506 0500                              |003a: const/high16 v6, #int 327680 // #5
+132324: 1227                                   |003c: const/4 v7, #int 2 // #2
+132326: 1508 2000                              |003d: const/high16 v8, #int 2097152 // #20
+13232a: 1509 0200                              |003f: const/high16 v9, #int 131072 // #2
+13232e: 3246 b400                              |0041: if-eq v6, v4, 00f5 // +00b4
+132332: 1506 0100                              |0043: const/high16 v6, #int 65536 // #1
+132336: 150a 0002                              |0045: const/high16 v10, #int 33554432 // #200
+13233a: 150b 0001                              |0047: const/high16 v11, #int 16777216 // #100
+13233e: 333b 2300                              |0049: if-ne v11, v3, 006c // +0023
+132342: 3346 7d00                              |004b: if-ne v6, v4, 00c8 // +007d
+132346: 54d2 8d0a                              |004d: iget-object v2, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+13234a: 5c20 320a                              |004f: iput-boolean v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mQwerty:Z // field@0a32
+13234e: 54d2 8d0a                              |0051: iget-object v2, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+132352: 5c21 330a                              |0053: iput-boolean v1, v2, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mQwertyUpperCase:Z // field@0a33
+132356: 6202 620a                              |0055: sget-object v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+13235a: 1a04 8194                              |0057: const-string v4, "mQwertyUpperCase = false" // string@9481
+13235e: 7120 d003 4200                         |0059: invoke-static {v2, v4}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+132364: 52d2 7f0a                              |005c: iget v2, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateCn:I // field@0a7f
+132368: 4b02 0e01                              |005e: aput v2, v14, v1
+13236c: 55d2 7a0a                              |0060: iget-boolean v2, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mShortMessageField:Z // field@0a7a
+132370: 3802 0800                              |0062: if-eqz v2, 006a // +0008
+132374: 52d2 8c0a                              |0064: iget v2, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateSmiley:I // field@0a8c
+132378: 4b02 0e00                              |0066: aput v2, v14, v0
+13237c: 0172                                   |0068: move v2, v7
+13237e: 2860                                   |0069: goto 00c9 // +0060
+132380: 0102                                   |006a: move v2, v0
+132382: 285e                                   |006b: goto 00c9 // +005e
+132384: 150c 0300                              |006c: const/high16 v12, #int 196608 // #3
+132388: 333a 4800                              |006e: if-ne v10, v3, 00b6 // +0048
+13238c: 3346 3800                              |0070: if-ne v6, v4, 00a8 // +0038
+132390: 54d4 8d0a                              |0072: iget-object v4, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+132394: 5c40 320a                              |0074: iput-boolean v0, v4, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mQwerty:Z // field@0a32
+132398: 54d4 8d0a                              |0076: iget-object v4, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+13239c: 5c41 330a                              |0078: iput-boolean v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mQwertyUpperCase:Z // field@0a33
+1323a0: 6204 620a                              |007a: sget-object v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+1323a4: 1a06 8394                              |007c: const-string v6, "mQwertyUpperCase111 = false" // string@9483
+1323a8: 7120 d003 6400                         |007e: invoke-static {v4, v6}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1323ae: 52d4 830a                              |0081: iget v4, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateEnLower:I // field@0a83
+1323b2: 4b04 0e01                              |0083: aput v4, v14, v1
+1323b6: 1504 3000                              |0085: const/high16 v4, #int 3145728 // #30
+1323ba: 1a06 8294                              |0087: const-string v6, "mQwertyUpperCase = true" // string@9482
+1323be: 3324 0f00                              |0089: if-ne v4, v2, 0098 // +000f
+1323c2: 54d4 8d0a                              |008b: iget-object v4, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+1323c6: 5c40 330a                              |008d: iput-boolean v0, v4, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mQwertyUpperCase:Z // field@0a33
+1323ca: 52d4 820a                              |008f: iget v4, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateEnFirst:I // field@0a82
+1323ce: 4b04 0e01                              |0091: aput v4, v14, v1
+1323d2: 6204 620a                              |0093: sget-object v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+1323d6: 7120 d003 6400                         |0095: invoke-static {v4, v6}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1323dc: 3328 d2ff                              |0098: if-ne v8, v2, 006a // -002e
+1323e0: 54d2 8d0a                              |009a: iget-object v2, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+1323e4: 5c20 330a                              |009c: iput-boolean v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mQwertyUpperCase:Z // field@0a33
+1323e8: 52d2 860a                              |009e: iget v2, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateEnUpper:I // field@0a86
+1323ec: 4b02 0e01                              |00a0: aput v2, v14, v1
+1323f0: 6202 620a                              |00a2: sget-object v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+1323f4: 7120 d003 6200                         |00a4: invoke-static {v2, v6}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1323fa: 28c3                                   |00a7: goto 006a // -003d
+1323fc: 3349 0700                              |00a8: if-ne v9, v4, 00af // +0007
+132400: 52d2 840a                              |00aa: iget v2, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateEnSym1:I // field@0a84
+132404: 4b02 0e01                              |00ac: aput v2, v14, v1
+132408: 28bc                                   |00ae: goto 006a // -0044
+13240a: 334c 1900                              |00af: if-ne v12, v4, 00c8 // +0019
+13240e: 52d2 840a                              |00b1: iget v2, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateEnSym1:I // field@0a84
+132412: 4b02 0e01                              |00b3: aput v2, v14, v1
+132416: 28b5                                   |00b5: goto 006a // -004b
+132418: 1502 0003                              |00b6: const/high16 v2, #int 50331648 // #300
+13241c: 3332 1000                              |00b8: if-ne v2, v3, 00c8 // +0010
+132420: 3349 0700                              |00ba: if-ne v9, v4, 00c1 // +0007
+132424: 52d2 850a                              |00bc: iget v2, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateEnSym2:I // field@0a85
+132428: 4b02 0e01                              |00be: aput v2, v14, v1
+13242c: 28aa                                   |00c0: goto 006a // -0056
+13242e: 334c 0700                              |00c1: if-ne v12, v4, 00c8 // +0007
+132432: 52d2 850a                              |00c3: iget v2, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateEnSym2:I // field@0a85
+132436: 4b02 0e01                              |00c5: aput v2, v14, v1
+13243a: 28a3                                   |00c7: goto 006a // -005d
+13243c: 0112                                   |00c8: move v2, v1
+13243e: 54d4 8d0a                              |00c9: iget-object v4, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+132442: 5941 340a                              |00cb: iput v1, v4, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mRowIdToEnable:I // field@0a34
+132446: 1304 2000                              |00cd: const/16 v4, #int 32 // #20
+13244a: 3345 0900                              |00cf: if-ne v5, v4, 00d8 // +0009
+13244e: 54d3 8d0a                              |00d1: iget-object v3, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+132452: 52d4 7c0a                              |00d3: iget v4, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleRowEmailAddress:I // field@0a7c
+132456: 5934 340a                              |00d5: iput v4, v3, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mRowIdToEnable:I // field@0a34
+13245a: 2827                                   |00d7: goto 00fe // +0027
+13245c: 1304 1000                              |00d8: const/16 v4, #int 16 // #10
+132460: 3345 0900                              |00da: if-ne v5, v4, 00e3 // +0009
+132464: 54d3 8d0a                              |00dc: iget-object v3, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+132468: 52d4 7e0a                              |00de: iget v4, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleRowUri:I // field@0a7e
+13246c: 5934 340a                              |00e0: iput v4, v3, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mRowIdToEnable:I // field@0a34
+132470: 281c                                   |00e2: goto 00fe // +001c
+132472: 333b 0900                              |00e3: if-ne v11, v3, 00ec // +0009
+132476: 54d3 8d0a                              |00e5: iget-object v3, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+13247a: 52d4 7b0a                              |00e7: iget v4, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleRowCn:I // field@0a7b
+13247e: 5934 340a                              |00e9: iput v4, v3, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mRowIdToEnable:I // field@0a34
+132482: 2813                                   |00eb: goto 00fe // +0013
+132484: 333a 1200                              |00ec: if-ne v10, v3, 00fe // +0012
+132488: 54d3 8d0a                              |00ee: iget-object v3, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+13248c: 52d4 7d0a                              |00f0: iget v4, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleRowEn:I // field@0a7d
+132490: 5934 340a                              |00f2: iput v4, v3, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mRowIdToEnable:I // field@0a34
+132494: 280a                                   |00f4: goto 00fe // +000a
+132496: 3328 0800                              |00f5: if-ne v8, v2, 00fd // +0008
+13249a: 52d2 890a                              |00f7: iget v2, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStatePhoneSym:I // field@0a89
+13249e: 4b02 0e01                              |00f9: aput v2, v14, v1
+1324a2: 0102                                   |00fb: move v2, v0
+1324a4: 2802                                   |00fc: goto 00fe // +0002
+1324a6: 0112                                   |00fd: move v2, v1
+1324a8: 54d3 730a                              |00fe: iget-object v3, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mEditorInfo:Landroid/view/inputmethod/EditorInfo; // field@0a73
+1324ac: 5233 b800                              |0100: iget v3, v3, Landroid/view/inputmethod/EditorInfo;.imeOptions:I // field@00b8
+1324b0: 1404 ff00 0040                         |0102: const v4, #float 2.00006 // #400000ff
+1324b6: b543                                   |0105: and-int/2addr v3, v4
+1324b8: 3373 1200                              |0106: if-ne v3, v7, 0118 // +0012
+1324bc: 6203 620a                              |0108: sget-object v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+1324c0: 1a04 2926                              |010a: const-string v4, "IME_ACTION_GO" // string@2629
+1324c4: 7120 d003 4300                         |010c: invoke-static {v3, v4}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1324ca: 52d3 870a                              |010f: iget v3, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateGo:I // field@0a87
+1324ce: 4b03 0e02                              |0111: aput v3, v14, v2
+1324d2: b002                                   |0113: add-int/2addr v2, v0
+1324d4: 5cd1 740a                              |0114: iput-boolean v1, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mEnterKeyNormal:Z // field@0a74
+1324d8: 2900 7500                              |0116: goto/16 018b // +0075
+1324dc: 1234                                   |0118: const/4 v4, #int 3 // #3
+1324de: 3343 1100                              |0119: if-ne v3, v4, 012a // +0011
+1324e2: 6203 620a                              |011b: sget-object v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+1324e6: 1a04 2b26                              |011d: const-string v4, "IME_ACTION_SEARCH" // string@262b
+1324ea: 7120 d003 4300                         |011f: invoke-static {v3, v4}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1324f0: 52d3 8a0a                              |0122: iget v3, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateSearch:I // field@0a8a
+1324f4: 4b03 0e02                              |0124: aput v3, v14, v2
+1324f8: b002                                   |0126: add-int/2addr v2, v0
+1324fa: 5cd1 740a                              |0127: iput-boolean v1, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mEnterKeyNormal:Z // field@0a74
+1324fe: 2862                                   |0129: goto 018b // +0062
+132500: 1244                                   |012a: const/4 v4, #int 4 // #4
+132502: 3343 1100                              |012b: if-ne v3, v4, 013c // +0011
+132506: 6203 620a                              |012d: sget-object v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+13250a: 1a04 2c26                              |012f: const-string v4, "IME_ACTION_SEND" // string@262c
+13250e: 7120 d003 4300                         |0131: invoke-static {v3, v4}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+132514: 52d3 8b0a                              |0134: iget v3, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateSend:I // field@0a8b
+132518: 4b03 0e02                              |0136: aput v3, v14, v2
+13251c: b002                                   |0138: add-int/2addr v2, v0
+13251e: 5cd1 740a                              |0139: iput-boolean v1, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mEnterKeyNormal:Z // field@0a74
+132522: 2850                                   |013b: goto 018b // +0050
+132524: 1254                                   |013c: const/4 v4, #int 5 // #5
+132526: 3343 1c00                              |013d: if-ne v3, v4, 0159 // +001c
+13252a: 54d0 730a                              |013f: iget-object v0, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mEditorInfo:Landroid/view/inputmethod/EditorInfo; // field@0a73
+13252e: 5200 b900                              |0141: iget v0, v0, Landroid/view/inputmethod/EditorInfo;.inputType:I // field@00b9
+132532: 1403 00f0 ff00                         |0143: const v3, #float 2.35041e-38 // #00fff000
+132538: b530                                   |0146: and-int/2addr v0, v3
+13253a: 3290 4400                              |0147: if-eq v0, v9, 018b // +0044
+13253e: 6200 620a                              |0149: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+132542: 1a03 2a26                              |014b: const-string v3, "IME_ACTION_NEXT" // string@262a
+132546: 7120 d003 3000                         |014d: invoke-static {v0, v3}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+13254c: 52d0 880a                              |0150: iget v0, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateNext:I // field@0a88
+132550: 4b00 0e02                              |0152: aput v0, v14, v2
+132554: d802 0201                              |0154: add-int/lit8 v2, v2, #int 1 // #01
+132558: 5cd1 740a                              |0156: iput-boolean v1, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mEnterKeyNormal:Z // field@0a74
+13255c: 2833                                   |0158: goto 018b // +0033
+13255e: 1264                                   |0159: const/4 v4, #int 6 // #6
+132560: 3243 2300                              |015a: if-eq v3, v4, 017d // +0023
+132564: 3903 0300                              |015c: if-nez v3, 015f // +0003
+132568: 281f                                   |015e: goto 017d // +001f
+13256a: 6204 620a                              |015f: sget-object v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+13256e: 2205 8d11                              |0161: new-instance v5, Ljava/lang/StringBuilder; // type@118d
+132572: 7010 a28d 0500                         |0163: invoke-direct {v5}, Ljava/lang/StringBuilder;.<init>:()V // method@8da2
+132578: 1a06 f16a                              |0166: const-string v6, "action = " // string@6af1
+13257c: 6e20 ab8d 6500                         |0168: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@8dab
+132582: 6e20 a88d 3500                         |016b: invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@8da8
+132588: 6e10 b18d 0500                         |016e: invoke-virtual {v5}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@8db1
+13258e: 0c03                                   |0171: move-result-object v3
+132590: 7120 d003 3400                         |0172: invoke-static {v4, v3}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+132596: 52d3 810a                              |0175: iget v3, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateDone:I // field@0a81
+13259a: 4b03 0e02                              |0177: aput v3, v14, v2
+13259e: b002                                   |0179: add-int/2addr v2, v0
+1325a0: 5cd1 740a                              |017a: iput-boolean v1, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mEnterKeyNormal:Z // field@0a74
+1325a4: 280f                                   |017c: goto 018b // +000f
+1325a6: 6203 620a                              |017d: sget-object v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+1325aa: 1a04 2826                              |017f: const-string v4, "IME_ACTION_DONE" // string@2628
+1325ae: 7120 d003 4300                         |0181: invoke-static {v3, v4}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1325b4: 52d3 810a                              |0184: iget v3, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateDone:I // field@0a81
+1325b8: 4b03 0e02                              |0186: aput v3, v14, v2
+1325bc: b002                                   |0188: add-int/2addr v2, v0
+1325be: 5cd1 740a                              |0189: iput-boolean v1, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mEnterKeyNormal:Z // field@0a74
+1325c2: 54de 8d0a                              |018b: iget-object v14, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+1325c6: 59e2 310a                              |018d: iput v2, v14, Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;.mKeyStatesNum:I // field@0a31
+1325ca: 0e00                                   |018f: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=1122
+        0x0017 line=1123
+        0x001c line=1126
+        0x0021 line=1127
+        0x0025 line=1129
+        0x0029 line=1132
+        0x0034 line=1135
+        0x004d line=1142
+        0x0051 line=1143
+        0x0055 line=1144
+        0x005c line=1145
+        0x0060 line=1147
+        0x0064 line=1148
+        0x0072 line=1154
+        0x0076 line=1155
+        0x007a line=1156
+        0x0081 line=1157
+        0x008b line=1160
+        0x008f line=1161
+        0x0093 line=1162
+        0x009a line=1165
+        0x009e line=1166
+        0x00a2 line=1167
+        0x00aa line=1171
+        0x00b1 line=1174
+        0x00bc line=1180
+        0x00c3 line=1183
+        0x00c9 line=1190
+        0x00d1 line=1192
+        0x00dc line=1194
+        0x00e5 line=1196
+        0x00ee line=1198
+        0x00f7 line=1202
+        0x00fe line=1208
+        0x0108 line=1211
+        0x010f line=1212
+        0x0114 line=1214
+        0x011b line=1216
+        0x0122 line=1217
+        0x0127 line=1219
+        0x012d line=1221
+        0x0134 line=1222
+        0x0139 line=1224
+        0x013f line=1226
+        0x0149 line=1228
+        0x0150 line=1229
+        0x0156 line=1231
+        0x015f line=1239
+        0x0175 line=1240
+        0x017a line=1242
+        0x017d line=1234
+        0x0184 line=1235
+        0x0189 line=1237
+        0x018b line=1244
+      locals        :
+        0x0000 - 0x0190 reg=13 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+        0x0000 - 0x0190 reg=14 (null) Z
+
+    #9              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'saveInputMode'
+      type          : '(I)V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 2
+      insns size    : 80 16-bit code units
+1325cc:                                        |[1325cc] com.qinggan.app.qgime.InputModeSwitcher.saveInputMode:(I)V
+1325dc: 6200 620a                              |0000: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+1325e0: 2201 8d11                              |0002: new-instance v1, Ljava/lang/StringBuilder; // type@118d
+1325e4: 7010 a28d 0100                         |0004: invoke-direct {v1}, Ljava/lang/StringBuilder;.<init>:()V // method@8da2
+1325ea: 1a02 24a8                              |0007: const-string v2, "saveInputMode " // string@a824
+1325ee: 6e20 ab8d 2100                         |0009: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@8dab
+1325f4: 6e20 a88d 4100                         |000c: invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@8da8
+1325fa: 6e10 b18d 0100                         |000f: invoke-virtual {v1}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@8db1
+132600: 0c01                                   |0012: move-result-object v1
+132602: 7120 d003 1000                         |0013: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+132608: 5230 770a                              |0016: iget v0, v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+13260c: 5930 780a                              |0018: iput v0, v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.mPreviousInputMode:I // field@0a78
+132610: 5934 770a                              |001a: iput v4, v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+132614: 1500 0f00                              |001c: const/high16 v0, #int 983040 // #f
+132618: b504                                   |001e: and-int/2addr v4, v0
+13261a: 1500 0100                              |001f: const/high16 v0, #int 65536 // #1
+13261e: 3240 0400                              |0021: if-eq v0, v4, 0025 // +0004
+132622: 3904 0600                              |0023: if-nez v4, 0029 // +0006
+132626: 5234 770a                              |0025: iget v4, v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+13262a: 5934 790a                              |0027: iput v4, v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.mRecentLauageInputMode:I // field@0a79
+13262e: 1404 9d00 077f                         |0029: const v4, #float 1.79449e+38 // #7f07009d
+132634: 5934 760a                              |002c: iput v4, v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputIcon:I // field@0a76
+132638: 6e10 3417 0300                         |002e: invoke-virtual {v3}, Lcom/qinggan/app/qgime/InputModeSwitcher;.isEnglishWithHkb:()Z // method@1734
+13263e: 0a00                                   |0031: move-result v0
+132640: 3800 0800                              |0032: if-eqz v0, 003a // +0008
+132644: 1404 9c00 077f                         |0034: const v4, #float 1.79449e+38 // #7f07009c
+13264a: 5934 760a                              |0037: iput v4, v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputIcon:I // field@0a76
+13264e: 2809                                   |0039: goto 0042 // +0009
+132650: 6e10 3117 0300                         |003a: invoke-virtual {v3}, Lcom/qinggan/app/qgime/InputModeSwitcher;.isChineseTextWithHkb:()Z // method@1731
+132656: 0a00                                   |003d: move-result v0
+132658: 3800 0400                              |003e: if-eqz v0, 0042 // +0004
+13265c: 5934 760a                              |0040: iput v4, v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputIcon:I // field@0a76
+132660: 7100 6b16 0000                         |0042: invoke-static {}, Lcom/qinggan/app/qgime/Environment;.getInstance:()Lcom/qinggan/app/qgime/Environment; // method@166b
+132666: 0c04                                   |0045: move-result-object v4
+132668: 6e10 7516 0400                         |0046: invoke-virtual {v4}, Lcom/qinggan/app/qgime/Environment;.hasHardKeyboard:()Z // method@1675
+13266e: 0a04                                   |0049: move-result v4
+132670: 3904 0500                              |004a: if-nez v4, 004f // +0005
+132674: 1204                                   |004c: const/4 v4, #int 0 // #0
+132676: 5934 760a                              |004d: iput v4, v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputIcon:I // field@0a76
+13267a: 0e00                                   |004f: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=1100
+        0x0016 line=1101
+        0x001a line=1102
+        0x0025 line=1106
+        0x002c line=1109
+        0x002e line=1110
+        0x0037 line=1111
+        0x003a line=1112
+        0x0040 line=1113
+        0x0042 line=1116
+        0x004d line=1117
+      locals        :
+        0x0000 - 0x0050 reg=3 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+        0x0000 - 0x0050 reg=4 (null) I
+
+    #10              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'saveLastCnInputMode'
+      type          : '(I)V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 2
+      insns size    : 8 16-bit code units
+13267c:                                        |[13267c] com.qinggan.app.qgime.InputModeSwitcher.saveLastCnInputMode:(I)V
+13268c: 5912 720a                              |0000: iput v2, v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.lastCnInputMode:I // field@0a72
+132690: 5410 900a                              |0002: iget-object v0, v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.settings:Lcom/qinggan/app/qgime/Settings; // field@0a90
+132694: 6e20 4919 2000                         |0004: invoke-virtual {v0, v2}, Lcom/qinggan/app/qgime/Settings;.saveLastCnInputMethod:(I)V // method@1949
+13269a: 0e00                                   |0007: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=653
+        0x0002 line=654
+      locals        :
+        0x0000 - 0x0008 reg=1 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+        0x0000 - 0x0008 reg=2 (null) I
+
+    #11              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'updateDisturbMode'
+      type          : '()V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 3
+      insns size    : 27 16-bit code units
+1326b4:                                        |[1326b4] com.qinggan.app.qgime.InputModeSwitcher.updateDisturbMode:()V
+1326c4: 6200 bd0a                              |0000: sget-object v0, Lcom/qinggan/app/qgime/MyApp;.AppInstance:Lcom/qinggan/app/qgime/MyApp; // field@0abd
+1326c8: 6e10 9717 0000                         |0002: invoke-virtual {v0}, Lcom/qinggan/app/qgime/MyApp;.getContentResolver:()Landroid/content/ContentResolver; // method@1797
+1326ce: 0c00                                   |0005: move-result-object v0
+1326d0: 1a01 b677                              |0006: const-string v1, "disturb_mode" // string@77b6
+1326d4: 1202                                   |0008: const/4 v2, #int 0 // #0
+1326d6: 7130 9270 1002                         |0009: invoke-static {v0, v1, v2}, Lcom/qinggan/provider/QGSettings$Secure;.getInt:(Landroid/content/ContentResolver;Ljava/lang/String;I)I // method@7092
+1326dc: 0a00                                   |000c: move-result v0
+1326de: dd01 0001                              |000d: and-int/lit8 v1, v0, #int 1 // #01
+1326e2: 1213                                   |000f: const/4 v3, #int 1 // #1
+1326e4: 3331 0800                              |0010: if-ne v1, v3, 0018 // +0008
+1326e8: 1301 2000                              |0012: const/16 v1, #int 32 // #20
+1326ec: b510                                   |0014: and-int/2addr v0, v1
+1326ee: 3310 0300                              |0015: if-ne v0, v1, 0018 // +0003
+1326f2: 0132                                   |0017: move v2, v3
+1326f4: 6a02 920a                              |0018: sput-boolean v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.voiceDisturbMode:Z // field@0a92
+1326f8: 0e00                                   |001a: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=552
+        0x0018 line=553
+      locals        :
+        0x0000 - 0x001b reg=4 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+  Virtual methods   -
+    #0              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'getInputMode'
+      type          : '()I'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 0
+      insns size    : 3 16-bit code units
+1315dc:                                        |[1315dc] com.qinggan.app.qgime.InputModeSwitcher.getInputMode:()I
+1315ec: 5210 770a                              |0000: iget v0, v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+1315f0: 0f00                                   |0002: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=572
+      locals        :
+        0x0000 - 0x0003 reg=1 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #1              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'getSkbLayout'
+      type          : '()I'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 2
+      insns size    : 176 16-bit code units
+1315f4:                                        |[1315f4] com.qinggan.app.qgime.InputModeSwitcher.getSkbLayout:()I
+131604: 5240 770a                              |0000: iget v0, v4, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131608: 1501 0f00                              |0002: const/high16 v1, #int 983040 // #f
+13160c: b510                                   |0004: and-int/2addr v0, v1
+13160e: 6201 620a                              |0005: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131612: 2202 8d11                              |0007: new-instance v2, Ljava/lang/StringBuilder; // type@118d
+131616: 7010 a28d 0200                         |0009: invoke-direct {v2}, Ljava/lang/StringBuilder;.<init>:()V // method@8da2
+13161c: 1a03 6d86                              |000c: const-string v3, "getSkbLayout layout is " // string@866d
+131620: 6e20 ab8d 3200                         |000e: invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@8dab
+131626: 6e20 a88d 0200                         |0011: invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@8da8
+13162c: 6e10 b18d 0200                         |0014: invoke-virtual {v2}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@8db1
+131632: 0c02                                   |0017: move-result-object v2
+131634: 7120 d003 2100                         |0018: invoke-static {v1, v2}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+13163a: 1501 0100                              |001b: const/high16 v1, #int 65536 // #1
+13163e: 3210 8800                              |001d: if-eq v0, v1, 00a5 // +0088
+131642: 1501 0200                              |001f: const/high16 v1, #int 131072 // #2
+131646: 3210 7900                              |0021: if-eq v0, v1, 009a // +0079
+13164a: 1501 0300                              |0023: const/high16 v1, #int 196608 // #3
+13164e: 3210 6a00                              |0025: if-eq v0, v1, 008f // +006a
+131652: 1501 0400                              |0027: const/high16 v1, #int 262144 // #4
+131656: 3210 5b00                              |0029: if-eq v0, v1, 0084 // +005b
+13165a: 1501 0500                              |002b: const/high16 v1, #int 327680 // #5
+13165e: 1402 0400 107f                         |002d: const v2, #float 1.91409e+38 // #7f100004
+131664: 3210 4c00                              |0030: if-eq v0, v1, 007c // +004c
+131668: 1501 0600                              |0032: const/high16 v1, #int 393216 // #6
+13166c: 3210 4000                              |0034: if-eq v0, v1, 0074 // +0040
+131670: 1501 0700                              |0036: const/high16 v1, #int 458752 // #7
+131674: 3210 3100                              |0038: if-eq v0, v1, 0069 // +0031
+131678: 1501 0800                              |003a: const/high16 v1, #int 524288 // #8
+13167c: 3210 2200                              |003c: if-eq v0, v1, 005e // +0022
+131680: 1501 0900                              |003e: const/high16 v1, #int 589824 // #9
+131684: 3210 1300                              |0040: if-eq v0, v1, 0053 // +0013
+131688: 1501 0a00                              |0042: const/high16 v1, #int 655360 // #a
+13168c: 3210 0400                              |0044: if-eq v0, v1, 0048 // +0004
+131690: 1200                                   |0046: const/4 v0, #int 0 // #0
+131692: 0f00                                   |0047: return v0
+131694: 6200 620a                              |0048: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131698: 1a01 7040                              |004a: const-string v1, "MASK_SKB_LAYOUT_PLATE_NUMBER" // string@4070
+13169c: 7120 d003 1000                         |004c: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1316a2: 1400 0600 107f                         |004f: const v0, #float 1.91409e+38 // #7f100006
+1316a8: 0f00                                   |0052: return v0
+1316aa: 6200 620a                              |0053: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+1316ae: 1a01 7140                              |0055: const-string v1, "MASK_SKB_LAYOUT_PLATE_PROVINCE" // string@4071
+1316b2: 7120 d003 1000                         |0057: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1316b8: 1400 0700 107f                         |005a: const v0, #float 1.91409e+38 // #7f100007
+1316be: 0f00                                   |005d: return v0
+1316c0: 6200 620a                              |005e: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+1316c4: 1a01 6d40                              |0060: const-string v1, "MASK_SKB_LAYOUT_IVOKA" // string@406d
+1316c8: 7120 d003 1000                         |0062: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1316ce: 1400 0300 107f                         |0065: const v0, #float 1.91409e+38 // #7f100003
+1316d4: 0f00                                   |0068: return v0
+1316d6: 6200 620a                              |0069: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+1316da: 1a01 6c40                              |006b: const-string v1, "MASK_SKB_LAYOUT_HANDWRITE" // string@406c
+1316de: 7120 d003 1000                         |006d: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1316e4: 1400 0200 107f                         |0070: const v0, #float 1.91409e+38 // #7f100002
+1316ea: 0f00                                   |0073: return v0
+1316ec: 6200 620a                              |0074: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+1316f0: 1a01 6e40                              |0076: const-string v1, "MASK_SKB_LAYOUT_NUM" // string@406e
+1316f4: 7120 d003 1000                         |0078: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1316fa: 0f02                                   |007b: return v2
+1316fc: 6200 620a                              |007c: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131700: 1a01 6f40                              |007e: const-string v1, "MASK_SKB_LAYOUT_PHONE" // string@406f
+131704: 7120 d003 1000                         |0080: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+13170a: 0f02                                   |0083: return v2
+13170c: 6200 620a                              |0084: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131710: 1a01 7340                              |0086: const-string v1, "MASK_SKB_LAYOUT_SMILEY" // string@4073
+131714: 7120 d003 1000                         |0088: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+13171a: 1400 0900 107f                         |008b: const v0, #float 1.91409e+38 // #7f100009
+131720: 0f00                                   |008e: return v0
+131722: 6200 620a                              |008f: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131726: 1a01 7540                              |0091: const-string v1, "MASK_SKB_LAYOUT_SYMBOL2" // string@4075
+13172a: 7120 d003 1000                         |0093: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131730: 1400 0b00 107f                         |0096: const v0, #float 1.91409e+38 // #7f10000b
+131736: 0f00                                   |0099: return v0
+131738: 6200 620a                              |009a: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+13173c: 1a01 7440                              |009c: const-string v1, "MASK_SKB_LAYOUT_SYMBOL1" // string@4074
+131740: 7120 d003 1000                         |009e: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131746: 1400 0a00 107f                         |00a1: const v0, #float 1.91409e+38 // #7f10000a
+13174c: 0f00                                   |00a4: return v0
+13174e: 6200 620a                              |00a5: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131752: 1a01 7240                              |00a7: const-string v1, "MASK_SKB_LAYOUT_QWERTY" // string@4072
+131756: 7120 d003 1000                         |00a9: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+13175c: 1400 0800 107f                         |00ac: const v0, #float 1.91409e+38 // #7f100008
+131762: 0f00                                   |00af: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=589
+        0x0005 line=590
+        0x0048 line=632
+        0x0053 line=628
+        0x005e line=624
+        0x0069 line=620
+        0x0074 line=616
+        0x007c line=612
+        0x0084 line=608
+        0x008f line=604
+        0x009a line=600
+        0x00a5 line=596
+      locals        :
+        0x0000 - 0x00b0 reg=4 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #2              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'getToggleStates'
+      type          : '()Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 0
+      insns size    : 3 16-bit code units
+1315ac:                                        |[1315ac] com.qinggan.app.qgime.InputModeSwitcher.getToggleStates:()Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;
+1315bc: 5410 8d0a                              |0000: iget-object v0, v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStates:Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates; // field@0a8d
+1315c0: 1100                                   |0002: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=576
+      locals        :
+        0x0000 - 0x0003 reg=1 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #3              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'getTooggleStateForCnCand'
+      type          : '()I'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 0
+      insns size    : 3 16-bit code units
+131764:                                        |[131764] com.qinggan.app.qgime.InputModeSwitcher.getTooggleStateForCnCand:()I
+131774: 5210 800a                              |0000: iget v0, v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.mToggleStateCnCand:I // field@0a80
+131778: 0f00                                   |0002: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1024
+      locals        :
+        0x0000 - 0x0003 reg=1 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #4              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'isChineseText'
+      type          : '()Z'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 0
+      insns size    : 24 16-bit code units
+131384:                                        |[131384] com.qinggan.app.qgime.InputModeSwitcher.isChineseText:()Z
+131394: 5220 770a                              |0000: iget v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131398: 1501 0f00                              |0002: const/high16 v1, #int 983040 // #f
+13139c: b510                                   |0004: and-int/2addr v0, v1
+13139e: 1501 0100                              |0005: const/high16 v1, #int 65536 // #1
+1313a2: 3201 0400                              |0007: if-eq v1, v0, 000b // +0004
+1313a6: 3900 0d00                              |0009: if-nez v0, 0016 // +000d
+1313aa: 5220 770a                              |000b: iget v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+1313ae: 1501 000f                              |000d: const/high16 v1, #int 251658240 // #f00
+1313b2: b510                                   |000f: and-int/2addr v0, v1
+1313b4: 1501 0001                              |0010: const/high16 v1, #int 16777216 // #100
+1313b8: 3301 0400                              |0012: if-ne v1, v0, 0016 // +0004
+1313bc: 1210                                   |0014: const/4 v0, #int 1 // #1
+1313be: 0f00                                   |0015: return v0
+1313c0: 1200                                   |0016: const/4 v0, #int 0 // #0
+1313c2: 0f00                                   |0017: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1043
+        0x000b line=1045
+      locals        :
+        0x0000 - 0x0018 reg=2 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #5              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'isChineseTextWithHkb'
+      type          : '()Z'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 0
+      insns size    : 18 16-bit code units
+1313c4:                                        |[1313c4] com.qinggan.app.qgime.InputModeSwitcher.isChineseTextWithHkb:()Z
+1313d4: 5220 770a                              |0000: iget v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+1313d8: 1501 0f00                              |0002: const/high16 v1, #int 983040 // #f
+1313dc: b501                                   |0004: and-int/2addr v1, v0
+1313de: 3901 0b00                              |0005: if-nez v1, 0010 // +000b
+1313e2: 1501 000f                              |0007: const/high16 v1, #int 251658240 // #f00
+1313e6: b510                                   |0009: and-int/2addr v0, v1
+1313e8: 1501 0001                              |000a: const/high16 v1, #int 16777216 // #100
+1313ec: 3301 0400                              |000c: if-ne v1, v0, 0010 // +0004
+1313f0: 1210                                   |000e: const/4 v0, #int 1 // #1
+1313f2: 0f00                                   |000f: return v0
+1313f4: 1200                                   |0010: const/4 v0, #int 0 // #0
+1313f6: 0f00                                   |0011: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1052
+      locals        :
+        0x0000 - 0x0012 reg=2 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #6              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'isChineseTextWithSkb'
+      type          : '()Z'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 4
+      ins           : 1
+      outs          : 0
+      insns size    : 20 16-bit code units
+1313f8:                                        |[1313f8] com.qinggan.app.qgime.InputModeSwitcher.isChineseTextWithSkb:()Z
+131408: 5230 770a                              |0000: iget v0, v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+13140c: 1501 0f00                              |0002: const/high16 v1, #int 983040 // #f
+131410: b501                                   |0004: and-int/2addr v1, v0
+131412: 1502 0100                              |0005: const/high16 v2, #int 65536 // #1
+131416: 3312 0b00                              |0007: if-ne v2, v1, 0012 // +000b
+13141a: 1501 000f                              |0009: const/high16 v1, #int 251658240 // #f00
+13141e: b510                                   |000b: and-int/2addr v0, v1
+131420: 1501 0001                              |000c: const/high16 v1, #int 16777216 // #100
+131424: 3301 0400                              |000e: if-ne v1, v0, 0012 // +0004
+131428: 1210                                   |0010: const/4 v0, #int 1 // #1
+13142a: 0f00                                   |0011: return v0
+13142c: 1200                                   |0012: const/4 v0, #int 0 // #0
+13142e: 0f00                                   |0013: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1061
+      locals        :
+        0x0000 - 0x0014 reg=3 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #7              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'isEnglishUpperCaseWithSkb'
+      type          : '()Z'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 0
+      insns size    : 19 16-bit code units
+131430:                                        |[131430] com.qinggan.app.qgime.InputModeSwitcher.isEnglishUpperCaseWithSkb:()Z
+131440: 5220 770a                              |0000: iget v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131444: 1501 2102                              |0002: const/high16 v1, #int 35717120 // #221
+131448: 3201 0d00                              |0004: if-eq v1, v0, 0011 // +000d
+13144c: 1501 3102                              |0006: const/high16 v1, #int 36765696 // #231
+131450: 3201 0900                              |0008: if-eq v1, v0, 0011 // +0009
+131454: 1501 0a00                              |000a: const/high16 v1, #int 655360 // #a
+131458: 3301 0300                              |000c: if-ne v1, v0, 000f // +0003
+13145c: 2803                                   |000e: goto 0011 // +0003
+13145e: 1200                                   |000f: const/4 v0, #int 0 // #0
+131460: 2802                                   |0010: goto 0012 // +0002
+131462: 1210                                   |0011: const/4 v0, #int 1 // #1
+131464: 0f00                                   |0012: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1038
+      locals        :
+        0x0000 - 0x0013 reg=2 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #8              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'isEnglishWithHkb'
+      type          : '()Z'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 0
+      insns size    : 10 16-bit code units
+131468:                                        |[131468] com.qinggan.app.qgime.InputModeSwitcher.isEnglishWithHkb:()Z
+131478: 5220 770a                              |0000: iget v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+13147c: 1501 0002                              |0002: const/high16 v1, #int 33554432 // #200
+131480: 3301 0400                              |0004: if-ne v1, v0, 0008 // +0004
+131484: 1210                                   |0006: const/4 v0, #int 1 // #1
+131486: 2802                                   |0007: goto 0009 // +0002
+131488: 1200                                   |0008: const/4 v0, #int 0 // #0
+13148a: 0f00                                   |0009: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1028
+      locals        :
+        0x0000 - 0x000a reg=2 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #9              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'isEnglishWithSkb'
+      type          : '()Z'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 0
+      insns size    : 23 16-bit code units
+13148c:                                        |[13148c] com.qinggan.app.qgime.InputModeSwitcher.isEnglishWithSkb:()Z
+13149c: 5220 770a                              |0000: iget v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+1314a0: 1501 1102                              |0002: const/high16 v1, #int 34668544 // #211
+1314a4: 3201 1100                              |0004: if-eq v1, v0, 0015 // +0011
+1314a8: 1501 2102                              |0006: const/high16 v1, #int 35717120 // #221
+1314ac: 3201 0d00                              |0008: if-eq v1, v0, 0015 // +000d
+1314b0: 1501 3102                              |000a: const/high16 v1, #int 36765696 // #231
+1314b4: 3201 0900                              |000c: if-eq v1, v0, 0015 // +0009
+1314b8: 1501 0a00                              |000e: const/high16 v1, #int 655360 // #a
+1314bc: 3301 0300                              |0010: if-ne v1, v0, 0013 // +0003
+1314c0: 2803                                   |0012: goto 0015 // +0003
+1314c2: 1200                                   |0013: const/4 v0, #int 0 // #0
+1314c4: 2802                                   |0014: goto 0016 // +0002
+1314c6: 1210                                   |0015: const/4 v0, #int 1 // #1
+1314c8: 0f00                                   |0016: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1032
+      locals        :
+        0x0000 - 0x0017 reg=2 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #10              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'isEnterNoramlState'
+      type          : '()Z'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 0
+      insns size    : 3 16-bit code units
+1314cc:                                        |[1314cc] com.qinggan.app.qgime.InputModeSwitcher.isEnterNoramlState:()Z
+1314dc: 5510 740a                              |0000: iget-boolean v0, v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.mEnterKeyNormal:Z // field@0a74
+1314e0: 0f00                                   |0002: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1087
+      locals        :
+        0x0000 - 0x0003 reg=1 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #11              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'isHandWriteWithSkb'
+      type          : '()Z'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 0
+      insns size    : 13 16-bit code units
+1314e4:                                        |[1314e4] com.qinggan.app.qgime.InputModeSwitcher.isHandWriteWithSkb:()Z
+1314f4: 5220 770a                              |0000: iget v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+1314f8: 1501 0f00                              |0002: const/high16 v1, #int 983040 // #f
+1314fc: b510                                   |0004: and-int/2addr v0, v1
+1314fe: 1501 0700                              |0005: const/high16 v1, #int 458752 // #7
+131502: 3301 0400                              |0007: if-ne v1, v0, 000b // +0004
+131506: 1210                                   |0009: const/4 v0, #int 1 // #1
+131508: 0f00                                   |000a: return v0
+13150a: 1200                                   |000b: const/4 v0, #int 0 // #0
+13150c: 0f00                                   |000c: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1070
+      locals        :
+        0x0000 - 0x000d reg=2 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #12              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'isQwertyFirstMode'
+      type          : '()Z'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 0
+      insns size    : 10 16-bit code units
+131510:                                        |[131510] com.qinggan.app.qgime.InputModeSwitcher.isQwertyFirstMode:()Z
+131520: 5220 770a                              |0000: iget v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131524: 1501 3102                              |0002: const/high16 v1, #int 36765696 // #231
+131528: 3310 0400                              |0004: if-ne v0, v1, 0008 // +0004
+13152c: 1210                                   |0006: const/4 v0, #int 1 // #1
+13152e: 0f00                                   |0007: return v0
+131530: 1200                                   |0008: const/4 v0, #int 0 // #0
+131532: 0f00                                   |0009: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=580
+      locals        :
+        0x0000 - 0x000a reg=2 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #13              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'isSymbolWithSkb'
+      type          : '()Z'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 0
+      insns size    : 18 16-bit code units
+131534:                                        |[131534] com.qinggan.app.qgime.InputModeSwitcher.isSymbolWithSkb:()Z
+131544: 5220 770a                              |0000: iget v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131548: 1501 0f00                              |0002: const/high16 v1, #int 983040 // #f
+13154c: b510                                   |0004: and-int/2addr v0, v1
+13154e: 1501 0200                              |0005: const/high16 v1, #int 131072 // #2
+131552: 3201 0900                              |0007: if-eq v1, v0, 0010 // +0009
+131556: 1501 0300                              |0009: const/high16 v1, #int 196608 // #3
+13155a: 3301 0300                              |000b: if-ne v1, v0, 000e // +0003
+13155e: 2803                                   |000d: goto 0010 // +0003
+131560: 1200                                   |000e: const/4 v0, #int 0 // #0
+131562: 0f00                                   |000f: return v0
+131564: 1210                                   |0010: const/4 v0, #int 1 // #1
+131566: 0f00                                   |0011: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1078
+      locals        :
+        0x0000 - 0x0012 reg=2 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #14              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'requestBackToPreviousSkb'
+      type          : '()I'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 4
+      ins           : 1
+      outs          : 2
+      insns size    : 26 16-bit code units
+13177c:                                        |[13177c] com.qinggan.app.qgime.InputModeSwitcher.requestBackToPreviousSkb:()I
+13178c: 5230 770a                              |0000: iget v0, v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131790: 1501 0f00                              |0002: const/high16 v1, #int 983040 // #f
+131794: b510                                   |0004: and-int/2addr v0, v1
+131796: 5232 780a                              |0005: iget v2, v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.mPreviousInputMode:I // field@0a78
+13179a: b521                                   |0007: and-int/2addr v1, v2
+13179c: 3800 1000                              |0008: if-eqz v0, 0018 // +0010
+1317a0: 3801 0e00                              |000a: if-eqz v1, 0018 // +000e
+1317a4: 5932 770a                              |000c: iput v2, v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+1317a8: 7020 3e17 2300                         |000e: invoke-direct {v3, v2}, Lcom/qinggan/app/qgime/InputModeSwitcher;.saveInputMode:(I)V // method@173e
+1317ae: 1210                                   |0011: const/4 v0, #int 1 // #1
+1317b0: 7020 3a17 0300                         |0012: invoke-direct {v3, v0}, Lcom/qinggan/app/qgime/InputModeSwitcher;.prepareToggleStates:(Z)V // method@173a
+1317b6: 5230 760a                              |0015: iget v0, v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputIcon:I // field@0a76
+1317ba: 0f00                                   |0017: return v0
+1317bc: 1200                                   |0018: const/4 v0, #int 0 // #0
+1317be: 0f00                                   |0019: return v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1012
+        0x0005 line=1013
+        0x000c line=1015
+        0x000e line=1016
+        0x0012 line=1017
+        0x0015 line=1018
+      locals        :
+        0x0000 - 0x001a reg=3 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #15              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'requestInputWithHkb'
+      type          : '(Landroid/view/inputmethod/EditorInfo;)I'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 7
+      ins           : 2
+      outs          : 2
+      insns size    : 74 16-bit code units
+1317c0:                                        |[1317c0] com.qinggan.app.qgime.InputModeSwitcher.requestInputWithHkb:(Landroid/view/inputmethod/EditorInfo;)I
+1317d0: 1200                                   |0000: const/4 v0, #int 0 // #0
+1317d2: 5c50 7a0a                              |0001: iput-boolean v0, v5, Lcom/qinggan/app/qgime/InputModeSwitcher;.mShortMessageField:Z // field@0a7a
+1317d6: 5261 b900                              |0003: iget v1, v6, Landroid/view/inputmethod/EditorInfo;.inputType:I // field@00b9
+1317da: dd01 010f                              |0005: and-int/lit8 v1, v1, #int 15 // #0f
+1317de: 1212                                   |0007: const/4 v2, #int 1 // #1
+1317e0: 3221 0c00                              |0008: if-eq v1, v2, 0014 // +000c
+1317e4: 1223                                   |000a: const/4 v3, #int 2 // #2
+1317e6: 3231 2500                              |000b: if-eq v1, v3, 0030 // +0025
+1317ea: 1233                                   |000d: const/4 v3, #int 3 // #3
+1317ec: 3231 2200                              |000e: if-eq v1, v3, 0030 // +0022
+1317f0: 1243                                   |0010: const/4 v3, #int 4 // #4
+1317f2: 3231 1f00                              |0011: if-eq v1, v3, 0030 // +001f
+1317f6: 281c                                   |0013: goto 002f // +001c
+1317f8: 5261 b900                              |0014: iget v1, v6, Landroid/view/inputmethod/EditorInfo;.inputType:I // field@00b9
+1317fc: d511 f00f                              |0016: and-int/lit16 v1, v1, #int 4080 // #0ff0
+131800: 1303 2000                              |0018: const/16 v3, #int 32 // #20
+131804: 3231 1600                              |001a: if-eq v1, v3, 0030 // +0016
+131808: 1303 8000                              |001c: const/16 v3, #int 128 // #80
+13180c: 3231 1200                              |001e: if-eq v1, v3, 0030 // +0012
+131810: 1303 9000                              |0020: const/16 v3, #int 144 // #90
+131814: 3231 0e00                              |0022: if-eq v1, v3, 0030 // +000e
+131818: 1303 1000                              |0024: const/16 v3, #int 16 // #10
+13181c: 3331 0300                              |0026: if-ne v1, v3, 0029 // +0003
+131820: 2808                                   |0028: goto 0030 // +0008
+131822: 1303 4000                              |0029: const/16 v3, #int 64 // #40
+131826: 3331 0400                              |002b: if-ne v1, v3, 002f // +0004
+13182a: 5c52 7a0a                              |002d: iput-boolean v2, v5, Lcom/qinggan/app/qgime/InputModeSwitcher;.mShortMessageField:Z // field@0a7a
+13182e: 0102                                   |002f: move v2, v0
+131830: 1501 0002                              |0030: const/high16 v1, #int 33554432 // #200
+131834: 1503 0001                              |0032: const/high16 v3, #int 16777216 // #100
+131838: 3802 0300                              |0034: if-eqz v2, 0037 // +0003
+13183c: 2809                                   |0036: goto 003f // +0009
+13183e: 5252 790a                              |0037: iget v2, v5, Lcom/qinggan/app/qgime/InputModeSwitcher;.mRecentLauageInputMode:I // field@0a79
+131842: 1504 000f                              |0039: const/high16 v4, #int 251658240 // #f00
+131846: b542                                   |003b: and-int/2addr v2, v4
+131848: 3332 0300                              |003c: if-ne v2, v3, 003f // +0003
+13184c: 0131                                   |003e: move v1, v3
+13184e: 5b56 730a                              |003f: iput-object v6, v5, Lcom/qinggan/app/qgime/InputModeSwitcher;.mEditorInfo:Landroid/view/inputmethod/EditorInfo; // field@0a73
+131852: 7020 3e17 1500                         |0041: invoke-direct {v5, v1}, Lcom/qinggan/app/qgime/InputModeSwitcher;.saveInputMode:(I)V // method@173e
+131858: 7020 3a17 0500                         |0044: invoke-direct {v5, v0}, Lcom/qinggan/app/qgime/InputModeSwitcher;.prepareToggleStates:(Z)V // method@173a
+13185e: 5256 760a                              |0047: iget v6, v5, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputIcon:I // field@0a76
+131862: 0f06                                   |0049: return v6
+      catches       : (none)
+      positions     :
+        0x0001 line=844
+        0x0003 line=848
+        0x0014 line=855
+        0x002d line=862
+        0x0037 line=877
+        0x003f line=883
+        0x0041 line=884
+        0x0044 line=885
+        0x0047 line=886
+      locals        :
+        0x0000 - 0x004a reg=5 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+        0x0000 - 0x004a reg=6 (null) Landroid/view/inputmethod/EditorInfo;
+
+    #16              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'requestInputWithSkb'
+      type          : '(Landroid/view/inputmethod/EditorInfo;)I'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 15
+      ins           : 2
+      outs          : 2
+      insns size    : 347 16-bit code units
+131864:                                        |[131864] com.qinggan.app.qgime.InputModeSwitcher.requestInputWithSkb:(Landroid/view/inputmethod/EditorInfo;)I
+131874: 1200                                   |0000: const/4 v0, #int 0 // #0
+131876: 5cd0 7a0a                              |0001: iput-boolean v0, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mShortMessageField:Z // field@0a7a
+13187a: 6201 620a                              |0003: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+13187e: 2202 8d11                              |0005: new-instance v2, Ljava/lang/StringBuilder; // type@118d
+131882: 7010 a28d 0200                         |0007: invoke-direct {v2}, Ljava/lang/StringBuilder;.<init>:()V // method@8da2
+131888: 1a03 a91f                              |000a: const-string v3, "EditorInfo.inputType " // string@1fa9
+13188c: 6e20 ab8d 3200                         |000c: invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@8dab
+131892: 52e3 b900                              |000f: iget v3, v14, Landroid/view/inputmethod/EditorInfo;.inputType:I // field@00b9
+131896: 6e20 a88d 3200                         |0011: invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@8da8
+13189c: 6e10 b18d 0200                         |0014: invoke-virtual {v2}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@8db1
+1318a2: 0c02                                   |0017: move-result-object v2
+1318a4: 7120 d003 2100                         |0018: invoke-static {v1, v2}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1318aa: 6201 620a                              |001b: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+1318ae: 2202 8d11                              |001d: new-instance v2, Ljava/lang/StringBuilder; // type@118d
+1318b2: 7010 a28d 0200                         |001f: invoke-direct {v2}, Ljava/lang/StringBuilder;.<init>:()V // method@8da2
+1318b8: 1a03 a81f                              |0022: const-string v3, "EditorInfo.TYPE is " // string@1fa8
+1318bc: 6e20 ab8d 3200                         |0024: invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@8dab
+1318c2: 52e3 b900                              |0027: iget v3, v14, Landroid/view/inputmethod/EditorInfo;.inputType:I // field@00b9
+1318c6: dd03 030f                              |0029: and-int/lit8 v3, v3, #int 15 // #0f
+1318ca: 6e20 a88d 3200                         |002b: invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@8da8
+1318d0: 6e10 b18d 0200                         |002e: invoke-virtual {v2}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@8db1
+1318d6: 0c02                                   |0031: move-result-object v2
+1318d8: 7120 d003 2100                         |0032: invoke-static {v1, v2}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1318de: 52e1 b900                              |0035: iget v1, v14, Landroid/view/inputmethod/EditorInfo;.inputType:I // field@00b9
+1318e2: dd01 010f                              |0037: and-int/lit8 v1, v1, #int 15 // #0f
+1318e6: 1502 0701                              |0039: const/high16 v2, #int 17235968 // #107
+1318ea: 1503 0f00                              |003b: const/high16 v3, #int 983040 // #f
+1318ee: 1504 0900                              |003d: const/high16 v4, #int 589824 // #9
+1318f2: 1505 0202                              |003f: const/high16 v5, #int 33685504 // #202
+1318f6: 1506 000f                              |0041: const/high16 v6, #int 251658240 // #f00
+1318fa: 1507 0600                              |0043: const/high16 v7, #int 393216 // #6
+1318fe: 1508 0101                              |0045: const/high16 v8, #int 16842752 // #101
+131902: 1509 1102                              |0047: const/high16 v9, #int 34668544 // #211
+131906: 121a                                   |0049: const/4 v10, #int 1 // #1
+131908: 3801 4500                              |004a: if-eqz v1, 008f // +0045
+13190c: 32a1 4300                              |004c: if-eq v1, v10, 008f // +0043
+131910: 122b                                   |004e: const/4 v11, #int 2 // #2
+131912: 32b1 3400                              |004f: if-eq v1, v11, 0083 // +0034
+131916: 123b                                   |0051: const/4 v11, #int 3 // #3
+131918: 32b1 2e00                              |0052: if-eq v1, v11, 0080 // +002e
+13191c: 1247                                   |0054: const/4 v7, #int 4 // #4
+13191e: 3271 2600                              |0055: if-eq v1, v7, 007b // +0026
+131922: 1250                                   |0057: const/4 v0, #int 5 // #5
+131924: 3201 1800                              |0058: if-eq v1, v0, 0070 // +0018
+131928: 6200 620a                              |005a: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+13192c: 1a01 5000                              |005c: const-string v1, " EditorInfo.default " // string@0050
+131930: 7120 d003 1000                         |005e: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131936: 52d4 770a                              |0061: iget v4, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+13193a: 9500 0403                              |0063: and-int v0, v4, v3
+13193e: 3900 cd00                              |0065: if-nez v0, 0132 // +00cd
+131942: 9500 0406                              |0067: and-int v0, v4, v6
+131946: 1501 0001                              |0069: const/high16 v1, #int 16777216 // #100
+13194a: 3310 c600                              |006b: if-ne v0, v1, 0131 // +00c6
+13194e: 0184                                   |006d: move v4, v8
+131950: 2900 c400                              |006e: goto/16 0132 // +00c4
+131954: 6a0a 8e0a                              |0070: sput-boolean v10, Lcom/qinggan/app/qgime/InputModeSwitcher;.onlyPassword:Z // field@0a8e
+131958: 6200 620a                              |0072: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+13195c: 1a01 c45c                              |0074: const-string v1, "TYPE_CLASS_PLATE" // string@5cc4
+131960: 7120 d003 1000                         |0076: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131966: 2900 b900                              |0079: goto/16 0132 // +00b9
+13196a: 6a00 8e0a                              |007b: sput-boolean v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.onlyPassword:Z // field@0a8e
+13196e: 0154                                   |007d: move v4, v5
+131970: 2900 b400                              |007e: goto/16 0132 // +00b4
+131974: 6a0a 8e0a                              |0080: sput-boolean v10, Lcom/qinggan/app/qgime/InputModeSwitcher;.onlyPassword:Z // field@0a8e
+131978: 280a                                   |0082: goto 008c // +000a
+13197a: 6a0a 8e0a                              |0083: sput-boolean v10, Lcom/qinggan/app/qgime/InputModeSwitcher;.onlyPassword:Z // field@0a8e
+13197e: 6200 620a                              |0085: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131982: 1a01 c35c                              |0087: const-string v1, "TYPE_CLASS_NUMBER" // string@5cc3
+131986: 7120 d003 1000                         |0089: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+13198c: 0174                                   |008c: move v4, v7
+13198e: 2900 a500                              |008d: goto/16 0132 // +00a5
+131992: 6201 620a                              |008f: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131996: 1a0b 4e00                              |0091: const-string v11, " EditorInfo.TYPE_CLASS_TEXT " // string@004e
+13199a: 7120 d003 b100                         |0093: invoke-static {v1, v11}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+1319a0: 52e1 b900                              |0096: iget v1, v14, Landroid/view/inputmethod/EditorInfo;.inputType:I // field@00b9
+1319a4: d511 f00f                              |0098: and-int/lit16 v1, v1, #int 4080 // #0ff0
+1319a8: 130b 2000                              |009a: const/16 v11, #int 32 // #20
+1319ac: 32b1 9300                              |009c: if-eq v1, v11, 012f // +0093
+1319b0: 130b 1000                              |009e: const/16 v11, #int 16 // #10
+1319b4: 33b1 0400                              |00a0: if-ne v1, v11, 00a4 // +0004
+1319b8: 2900 8d00                              |00a2: goto/16 012f // +008d
+1319bc: 130b 8000                              |00a4: const/16 v11, #int 128 // #80
+1319c0: 32b1 7f00                              |00a6: if-eq v1, v11, 0125 // +007f
+1319c4: 130b 9000                              |00a8: const/16 v11, #int 144 // #90
+1319c8: 33b1 0400                              |00aa: if-ne v1, v11, 00ae // +0004
+1319cc: 2900 7900                              |00ac: goto/16 0125 // +0079
+1319d0: 6a00 8e0a                              |00ae: sput-boolean v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.onlyPassword:Z // field@0a8e
+1319d4: 1300 4000                              |00b0: const/16 v0, #int 64 // #40
+1319d8: 3301 0400                              |00b2: if-ne v1, v0, 00b6 // +0004
+1319dc: 5cda 7a0a                              |00b4: iput-boolean v10, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mShortMessageField:Z // field@0a7a
+1319e0: 52d0 770a                              |00b6: iget v0, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+1319e4: 52d1 720a                              |00b8: iget v1, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.lastCnInputMode:I // field@0a72
+1319e8: 3801 0300                              |00ba: if-eqz v1, 00bd // +0003
+1319ec: 0110                                   |00bc: move v0, v1
+1319ee: 9501 0003                              |00bd: and-int v1, v0, v3
+1319f2: 6203 620a                              |00bf: sget-object v3, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+1319f6: 220b 8d11                              |00c1: new-instance v11, Ljava/lang/StringBuilder; // type@118d
+1319fa: 7010 a28d 0b00                         |00c3: invoke-direct {v11}, Ljava/lang/StringBuilder;.<init>:()V // method@8da2
+131a00: 1a0c c55c                              |00c6: const-string v12, "TYPE_CLASS_TEXT lastCnInputMode = " // string@5cc5
+131a04: 6e20 ab8d cb00                         |00c8: invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@8dab
+131a0a: 52dc 720a                              |00cb: iget v12, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.lastCnInputMode:I // field@0a72
+131a0e: 7110 2a8d 0c00                         |00cd: invoke-static {v12}, Ljava/lang/Integer;.toHexString:(I)Ljava/lang/String; // method@8d2a
+131a14: 0c0c                                   |00d0: move-result-object v12
+131a16: 6e20 ab8d cb00                         |00d1: invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@8dab
+131a1c: 6e10 b18d 0b00                         |00d4: invoke-virtual {v11}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@8db1
+131a22: 0c0b                                   |00d7: move-result-object v11
+131a24: 7120 d003 b300                         |00d8: invoke-static {v3, v11}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131a2a: 3901 1000                              |00db: if-nez v1, 00eb // +0010
+131a2e: 52d0 770a                              |00dd: iget v0, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131a32: 9501 0006                              |00df: and-int v1, v0, v6
+131a36: 3391 0300                              |00e1: if-ne v1, v9, 00e4 // +0003
+131a3a: 284e                                   |00e3: goto 0131 // +004e
+131a3c: b560                                   |00e4: and-int/2addr v0, v6
+131a3e: 1501 0004                              |00e5: const/high16 v1, #int 67108864 // #400
+131a42: 3310 86ff                              |00e7: if-ne v0, v1, 006d // -007a
+131a46: 0124                                   |00e9: move v4, v2
+131a48: 2848                                   |00ea: goto 0132 // +0048
+131a4a: 6201 620a                              |00eb: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131a4e: 2203 8d11                              |00ed: new-instance v3, Ljava/lang/StringBuilder; // type@118d
+131a52: 7010 a28d 0300                         |00ef: invoke-direct {v3}, Ljava/lang/StringBuilder;.<init>:()V // method@8da2
+131a58: 1a06 130a                              |00f2: const-string v6, "========== " // string@0a13
+131a5c: 6e20 ab8d 6300                         |00f4: invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@8dab
+131a62: 55d6 710a                              |00f7: iget-boolean v6, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.isFirstTxt:Z // field@0a71
+131a66: 6e20 ac8d 6300                         |00f9: invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;.append:(Z)Ljava/lang/StringBuilder; // method@8dac
+131a6c: 6e10 b18d 0300                         |00fc: invoke-virtual {v3}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@8db1
+131a72: 0c03                                   |00ff: move-result-object v3
+131a74: 7120 d003 3100                         |0100: invoke-static {v1, v3}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131a7a: 52d1 770a                              |0103: iget v1, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131a7e: 1503 0801                              |0105: const/high16 v3, #int 17301504 // #108
+131a82: 3331 0300                              |0107: if-ne v1, v3, 010a // +0003
+131a86: 0180                                   |0109: move v0, v8
+131a88: 52d1 770a                              |010a: iget v1, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131a8c: 3371 0300                              |010c: if-ne v1, v7, 010f // +0003
+131a90: 0180                                   |010e: move v0, v8
+131a92: 52d1 770a                              |010f: iget v1, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131a96: 3391 0800                              |0111: if-ne v1, v9, 0119 // +0008
+131a9a: 55d1 710a                              |0113: iget-boolean v1, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.isFirstTxt:Z // field@0a71
+131a9e: 3901 0400                              |0115: if-nez v1, 0119 // +0004
+131aa2: 5cda 710a                              |0117: iput-boolean v10, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.isFirstTxt:Z // field@0a71
+131aa6: 52d1 770a                              |0119: iget v1, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131aaa: 3241 52ff                              |011b: if-eq v1, v4, 006d // -00ae
+131aae: 1503 0a00                              |011d: const/high16 v3, #int 655360 // #a
+131ab2: 3331 0400                              |011f: if-ne v1, v3, 0123 // +0004
+131ab6: 2900 4cff                              |0121: goto/16 006d // -00b4
+131aba: 0104                                   |0123: move v4, v0
+131abc: 280e                                   |0124: goto 0132 // +000e
+131abe: 6200 620a                              |0125: sget-object v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131ac2: 1a01 4f00                              |0127: const-string v1, " EditorInfo.TYPE_CLASS_TEXT  onlyPassword = true" // string@004f
+131ac6: 7120 d003 1000                         |0129: invoke-static {v0, v1}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131acc: 6a0a 8e0a                              |012c: sput-boolean v10, Lcom/qinggan/app/qgime/InputModeSwitcher;.onlyPassword:Z // field@0a8e
+131ad0: 2803                                   |012e: goto 0131 // +0003
+131ad2: 6a00 8e0a                              |012f: sput-boolean v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.onlyPassword:Z // field@0a8e
+131ad6: 0194                                   |0131: move v4, v9
+131ad8: 5bde 730a                              |0132: iput-object v14, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mEditorInfo:Landroid/view/inputmethod/EditorInfo; // field@0a73
+131adc: 3254 1d00                              |0134: if-eq v4, v5, 0151 // +001d
+131ae0: 150e 0302                              |0136: const/high16 v14, #int 33751040 // #203
+131ae4: 33e4 0300                              |0138: if-ne v4, v14, 013b // +0003
+131ae8: 2817                                   |013a: goto 0151 // +0017
+131aea: 150e 0201                              |013b: const/high16 v14, #int 16908288 // #102
+131aee: 32e4 1200                              |013d: if-eq v4, v14, 014f // +0012
+131af2: 150e 0301                              |013f: const/high16 v14, #int 16973824 // #103
+131af6: 33e4 0300                              |0141: if-ne v4, v14, 0144 // +0003
+131afa: 280c                                   |0143: goto 014f // +000c
+131afc: 150e 0203                              |0144: const/high16 v14, #int 50462720 // #302
+131b00: 32e4 0c00                              |0146: if-eq v4, v14, 0152 // +000c
+131b04: 150e 0303                              |0148: const/high16 v14, #int 50528256 // #303
+131b08: 33e4 0300                              |014a: if-ne v4, v14, 014d // +0003
+131b0c: 2806                                   |014c: goto 0152 // +0006
+131b0e: 0142                                   |014d: move v2, v4
+131b10: 2804                                   |014e: goto 0152 // +0004
+131b12: 0182                                   |014f: move v2, v8
+131b14: 2802                                   |0150: goto 0152 // +0002
+131b16: 0192                                   |0151: move v2, v9
+131b18: 7020 3e17 2d00                         |0152: invoke-direct {v13, v2}, Lcom/qinggan/app/qgime/InputModeSwitcher;.saveInputMode:(I)V // method@173e
+131b1e: 7020 3a17 ad00                         |0155: invoke-direct {v13, v10}, Lcom/qinggan/app/qgime/InputModeSwitcher;.prepareToggleStates:(Z)V // method@173a
+131b24: 52de 760a                              |0158: iget v14, v13, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputIcon:I // field@0a76
+131b28: 0f0e                                   |015a: return v14
+      catches       : (none)
+      positions     :
+        0x0001 line=891
+        0x0003 line=894
+        0x001b line=895
+        0x0035 line=896
+        0x005a line=981
+        0x0061 line=983
+        0x0070 line=904
+        0x0072 line=906
+        0x007b line=909
+        0x0080 line=913
+        0x0083 line=898
+        0x0085 line=901
+        0x008f line=918
+        0x0096 line=919
+        0x00ae line=930
+        0x00b4 line=932
+        0x00b6 line=936
+        0x00b8 line=937
+        0x00bf line=941
+        0x00dd line=952
+        0x00eb line=960
+        0x0103 line=961
+        0x010a line=965
+        0x010f line=969
+        0x0117 line=970
+        0x0119 line=973
+        0x0125 line=926
+        0x012c line=927
+        0x012f line=922
+        0x0132 line=997
+        0x0152 line=1005
+        0x0155 line=1006
+        0x0158 line=1007
+      locals        :
+        0x0000 - 0x015b reg=13 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+        0x0000 - 0x015b reg=14 (null) Landroid/view/inputmethod/EditorInfo;
+
+    #17              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'setImeService'
+      type          : '(Lcom/qinggan/app/qgime/QingganIME;)V'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 0
+      insns size    : 3 16-bit code units
+13269c:                                        |[13269c] com.qinggan.app.qgime.InputModeSwitcher.setImeService:(Lcom/qinggan/app/qgime/QingganIME;)V
+1326ac: 5b01 750a                              |0000: iput-object v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mImeService:Lcom/qinggan/app/qgime/QingganIME; // field@0a75
+1326b0: 0e00                                   |0002: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=503
+      locals        :
+        0x0000 - 0x0003 reg=0 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+        0x0000 - 0x0003 reg=1 (null) Lcom/qinggan/app/qgime/QingganIME;
+
+    #18              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'switchLanguageWithHkb'
+      type          : '()I'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 2
+      insns size    : 24 16-bit code units
+131b2c:                                        |[131b2c] com.qinggan.app.qgime.InputModeSwitcher.switchLanguageWithHkb:()I
+131b3c: 1400 9d00 077f                         |0000: const v0, #float 1.79449e+38 // #7f07009d
+131b42: 5920 760a                              |0003: iput v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputIcon:I // field@0a76
+131b46: 5220 770a                              |0005: iget v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131b4a: 1501 0001                              |0007: const/high16 v1, #int 16777216 // #100
+131b4e: 3301 0900                              |0009: if-ne v1, v0, 0012 // +0009
+131b52: 1501 0002                              |000b: const/high16 v1, #int 33554432 // #200
+131b56: 1400 9c00 077f                         |000d: const v0, #float 1.79449e+38 // #7f07009c
+131b5c: 5920 760a                              |0010: iput v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputIcon:I // field@0a76
+131b60: 7020 3e17 1200                         |0012: invoke-direct {v2, v1}, Lcom/qinggan/app/qgime/InputModeSwitcher;.saveInputMode:(I)V // method@173e
+131b66: 5220 760a                              |0015: iget v0, v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputIcon:I // field@0a76
+131b6a: 0f00                                   |0017: return v0
+      catches       : (none)
+      positions     :
+        0x0003 line=641
+        0x0005 line=643
+        0x0010 line=645
+        0x0012 line=648
+        0x0015 line=649
+      locals        :
+        0x0000 - 0x0018 reg=2 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+
+    #19              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'switchModeForUserKey'
+      type          : '(IZ)I'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 19
+      ins           : 3
+      outs          : 4
+      insns size    : 522 16-bit code units
+131b6c:                                        |[131b6c] com.qinggan.app.qgime.InputModeSwitcher.switchModeForUserKey:(IZ)I
+131b7c: 0800 1000                              |0000: move-object/from16 v0, v16
+131b80: 0201 1100                              |0002: move/from16 v1, v17
+131b84: 6202 620a                              |0004: sget-object v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131b88: 2203 8d11                              |0006: new-instance v3, Ljava/lang/StringBuilder; // type@118d
+131b8c: 7010 a28d 0300                         |0008: invoke-direct {v3}, Ljava/lang/StringBuilder;.<init>:()V // method@8da2
+131b92: 1a04 80b8                              |000b: const-string v4, "switchModeForUserKey userKey is " // string@b880
+131b96: 6e20 ab8d 4300                         |000d: invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@8dab
+131b9c: 6e20 a88d 1300                         |0010: invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@8da8
+131ba2: 6e10 b18d 0300                         |0013: invoke-virtual {v3}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@8db1
+131ba8: 0c03                                   |0016: move-result-object v3
+131baa: 7120 d003 3200                         |0017: invoke-static {v2, v3}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131bb0: 1504 0500                              |001a: const/high16 v4, #int 327680 // #5
+131bb4: 1505 0203                              |001c: const/high16 v5, #int 50462720 // #302
+131bb8: 1506 0401                              |001e: const/high16 v6, #int 17039360 // #104
+131bbc: 1507 0202                              |0020: const/high16 v7, #int 33685504 // #202
+131bc0: 1509 3102                              |0022: const/high16 v9, #int 36765696 // #231
+131bc4: 150a 2102                              |0024: const/high16 v10, #int 35717120 // #221
+131bc8: 150b 0201                              |0026: const/high16 v11, #int 16908288 // #102
+131bcc: 120c                                   |0028: const/4 v12, #int 0 // #0
+131bce: 150d 1102                              |0029: const/high16 v13, #int 34668544 // #211
+131bd2: 150e 0101                              |002b: const/high16 v14, #int 16842752 // #101
+131bd6: 3912 c801                              |002d: if-nez v18, 01f5 // +01c8
+131bda: 12ef                                   |002f: const/4 v15, #int -2 // #fe
+131bdc: 1502 0302                              |0030: const/high16 v2, #int 33751040 // #203
+131be0: 1503 0301                              |0032: const/high16 v3, #int 16973824 // #103
+131be4: 1508 0701                              |0034: const/high16 v8, #int 17235968 // #107
+131be8: 331f a200                              |0036: if-ne v15, v1, 00d8 // +00a2
+131bec: 6201 620a                              |0038: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131bf0: 1a04 375f                              |003a: const-string v4, "USERDEF_KEYCODE_LANG_2" // string@5f37
+131bf4: 7120 d003 4100                         |003c: invoke-static {v1, v4}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131bfa: 5201 770a                              |003f: iget v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131bfe: 331e 0500                              |0041: if-ne v14, v1, 0046 // +0005
+131c02: 01d2                                   |0043: move v2, v13
+131c04: 2900 6f00                              |0044: goto/16 00b3 // +006f
+131c08: 321d 5f00                              |0046: if-eq v13, v1, 00a5 // +005f
+131c0c: 321a 5d00                              |0048: if-eq v10, v1, 00a5 // +005d
+131c10: 3319 0300                              |004a: if-ne v9, v1, 004d // +0003
+131c14: 2859                                   |004c: goto 00a5 // +0059
+131c16: 331b 0b00                              |004d: if-ne v11, v1, 0058 // +000b
+131c1a: 6201 620a                              |004f: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131c1e: 1a02 9541                              |0051: const-string v2, "MODE_SKB_SYMBOL1_CN" // string@4195
+131c22: 7120 d003 2100                         |0053: invoke-static {v1, v2}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131c28: 01e2                                   |0056: move v2, v14
+131c2a: 285c                                   |0057: goto 00b3 // +005c
+131c2c: 3317 0a00                              |0058: if-ne v7, v1, 0062 // +000a
+131c30: 6201 620a                              |005a: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131c34: 1a02 9641                              |005c: const-string v2, "MODE_SKB_SYMBOL1_EN" // string@4196
+131c38: 7120 d003 2100                         |005e: invoke-static {v1, v2}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131c3e: 28e2                                   |0061: goto 0043 // -001e
+131c40: 3313 0a00                              |0062: if-ne v3, v1, 006c // +000a
+131c44: 6201 620a                              |0064: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131c48: 1a02 9841                              |0066: const-string v2, "MODE_SKB_SYMBOL2_CN" // string@4198
+131c4c: 7120 d003 2100                         |0068: invoke-static {v1, v2}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131c52: 28eb                                   |006b: goto 0056 // -0015
+131c54: 3312 0a00                              |006c: if-ne v2, v1, 0076 // +000a
+131c58: 6201 620a                              |006e: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131c5c: 1a02 9941                              |0070: const-string v2, "MODE_SKB_SYMBOL2_EN" // string@4199
+131c60: 7120 d003 2100                         |0072: invoke-static {v1, v2}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131c66: 28ce                                   |0075: goto 0043 // -0032
+131c68: 3316 0a00                              |0076: if-ne v6, v1, 0080 // +000a
+131c6c: 6201 620a                              |0078: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131c70: 1a02 9441                              |007a: const-string v2, "MODE_SKB_SMILEY" // string@4194
+131c74: 7120 d003 2100                         |007c: invoke-static {v1, v2}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131c7a: 28d7                                   |007f: goto 0056 // -0029
+131c7c: 3318 0f00                              |0080: if-ne v8, v1, 008f // +000f
+131c80: 6201 620a                              |0082: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131c84: 1a02 8d41                              |0084: const-string v2, "MODE_SKB_HANDWRITE" // string@418d
+131c88: 7120 d003 2100                         |0086: invoke-static {v1, v2}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131c8e: 5401 750a                              |0089: iget-object v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mImeService:Lcom/qinggan/app/qgime/QingganIME; // field@0a75
+131c92: 6e10 df18 0100                         |008b: invoke-virtual {v1}, Lcom/qinggan/app/qgime/QingganIME;.hideHandWriteTouchView:()V // method@18df
+131c98: 28c8                                   |008e: goto 0056 // -0038
+131c9a: 3315 0a00                              |008f: if-ne v5, v1, 0099 // +000a
+131c9e: 6201 620a                              |0091: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131ca2: 1a02 d975                              |0093: const-string v2, "current mode HW SYMBOL1,switch to HW" // string@75d9
+131ca6: 7120 d003 2100                         |0095: invoke-static {v1, v2}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131cac: 2818                                   |0098: goto 00b0 // +0018
+131cae: 1502 0303                              |0099: const/high16 v2, #int 50528256 // #303
+131cb2: 3312 1700                              |009b: if-ne v2, v1, 00b2 // +0017
+131cb6: 6201 620a                              |009d: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131cba: 1a02 da75                              |009f: const-string v2, "current mode HW SYMBOL2,switch to HW" // string@75da
+131cbe: 7120 d003 2100                         |00a1: invoke-static {v1, v2}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131cc4: 280c                                   |00a4: goto 00b0 // +000c
+131cc6: 6201 620a                              |00a5: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131cca: 1a02 8b41                              |00a7: const-string v2, "MODE_SKB_ENGLISH_LOWER MODE_SKB_ENGLISH_UPPER" // string@418b
+131cce: 7120 d003 2100                         |00a9: invoke-static {v1, v2}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131cd4: 6301 8e0a                              |00ac: sget-boolean v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.onlyPassword:Z // field@0a8e
+131cd8: 3901 0400                              |00ae: if-nez v1, 00b2 // +0004
+131cdc: 0182                                   |00b0: move v2, v8
+131cde: 2802                                   |00b1: goto 00b3 // +0002
+131ce0: 01c2                                   |00b2: move v2, v12
+131ce2: 6301 8e0a                              |00b3: sget-boolean v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.onlyPassword:Z // field@0a8e
+131ce6: 3901 0500                              |00b5: if-nez v1, 00ba // +0005
+131cea: 7020 3f17 2000                         |00b7: invoke-direct {v0, v2}, Lcom/qinggan/app/qgime/InputModeSwitcher;.saveLastCnInputMode:(I)V // method@173f
+131cf0: 6201 620a                              |00ba: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131cf4: 2203 8d11                              |00bc: new-instance v3, Ljava/lang/StringBuilder; // type@118d
+131cf8: 7010 a28d 0300                         |00be: invoke-direct {v3}, Ljava/lang/StringBuilder;.<init>:()V // method@8da2
+131cfe: 1a04 7fb8                              |00c1: const-string v4, "switchModeForUserKey lastCnInputMode = " // string@b87f
+131d02: 6e20 ab8d 4300                         |00c3: invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@8dab
+131d08: 5204 720a                              |00c6: iget v4, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.lastCnInputMode:I // field@0a72
+131d0c: 7110 2a8d 0400                         |00c8: invoke-static {v4}, Ljava/lang/Integer;.toHexString:(I)Ljava/lang/String; // method@8d2a
+131d12: 0c04                                   |00cb: move-result-object v4
+131d14: 6e20 ab8d 4300                         |00cc: invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@8dab
+131d1a: 6e10 b18d 0300                         |00cf: invoke-virtual {v3}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@8db1
+131d20: 0c03                                   |00d2: move-result-object v3
+131d22: 7120 d003 3100                         |00d3: invoke-static {v1, v3}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131d28: 2900 2001                              |00d6: goto/16 01f6 // +0120
+131d2c: 12df                                   |00d8: const/4 v15, #int -3 // #fd
+131d2e: 331f 3200                              |00d9: if-ne v15, v1, 010b // +0032
+131d32: 5201 770a                              |00db: iget v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131d36: 331e 0500                              |00dd: if-ne v14, v1, 00e2 // +0005
+131d3a: 01b2                                   |00df: move v2, v11
+131d3c: 2900 1601                              |00e0: goto/16 01f6 // +0116
+131d40: 3318 1100                              |00e2: if-ne v8, v1, 00f3 // +0011
+131d44: 6201 620a                              |00e4: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131d48: 1a02 db75                              |00e6: const-string v2, "current mode MODE_SKB_HANDWRITE ,switch to MODE_SKB_SYMBOL1_HW" // string@75db
+131d4c: 7120 d003 2100                         |00e8: invoke-static {v1, v2}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131d52: 5401 750a                              |00eb: iget-object v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mImeService:Lcom/qinggan/app/qgime/QingganIME; // field@0a75
+131d56: 6e10 df18 0100                         |00ed: invoke-virtual {v1}, Lcom/qinggan/app/qgime/QingganIME;.hideHandWriteTouchView:()V // method@18df
+131d5c: 0152                                   |00f0: move v2, v5
+131d5e: 2900 0501                              |00f1: goto/16 01f6 // +0105
+131d62: 321a 1500                              |00f3: if-eq v10, v1, 0108 // +0015
+131d66: 321d 1300                              |00f5: if-eq v13, v1, 0108 // +0013
+131d6a: 3319 0300                              |00f7: if-ne v9, v1, 00fa // +0003
+131d6e: 280f                                   |00f9: goto 0108 // +000f
+131d70: 3217 fb00                              |00fa: if-eq v7, v1, 01f5 // +00fb
+131d74: 3312 0400                              |00fc: if-ne v2, v1, 0100 // +0004
+131d78: 2900 f700                              |00fe: goto/16 01f5 // +00f7
+131d7c: 321b 3f00                              |0100: if-eq v11, v1, 013f // +003f
+131d80: 3313 0300                              |0102: if-ne v3, v1, 0105 // +0003
+131d84: 283b                                   |0104: goto 013f // +003b
+131d86: 3316 ee00                              |0105: if-ne v6, v1, 01f3 // +00ee
+131d8a: 28d8                                   |0107: goto 00df // -0028
+131d8c: 0172                                   |0108: move v2, v7
+131d8e: 2900 ed00                              |0109: goto/16 01f6 // +00ed
+131d92: 12f2                                   |010b: const/4 v2, #int -1 // #ff
+131d94: 3312 1200                              |010c: if-ne v2, v1, 011e // +0012
+131d98: 5201 770a                              |010e: iget v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131d9c: 331d 0500                              |0110: if-ne v13, v1, 0115 // +0005
+131da0: 0192                                   |0112: move v2, v9
+131da2: 2900 e300                              |0113: goto/16 01f6 // +00e3
+131da6: 3319 0500                              |0115: if-ne v9, v1, 011a // +0005
+131daa: 01a2                                   |0117: move v2, v10
+131dac: 2900 de00                              |0118: goto/16 01f6 // +00de
+131db0: 331a d900                              |011a: if-ne v10, v1, 01f3 // +00d9
+131db4: 2900 d900                              |011c: goto/16 01f5 // +00d9
+131db8: 12b2                                   |011e: const/4 v2, #int -5 // #fb
+131dba: 3312 1600                              |011f: if-ne v2, v1, 0135 // +0016
+131dbe: 1501 0f00                              |0121: const/high16 v1, #int 983040 // #f
+131dc2: 5202 770a                              |0123: iget v2, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131dc6: b521                                   |0125: and-int/2addr v1, v2
+131dc8: 1502 0200                              |0126: const/high16 v2, #int 131072 // #2
+131dcc: 3312 0400                              |0128: if-ne v2, v1, 012c // +0004
+131dd0: 1502 0300                              |012a: const/high16 v2, #int 196608 // #3
+131dd4: 5201 770a                              |012c: iget v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131dd8: 1403 ffff f0ff                         |012e: const v3, #float nan // #fff0ffff
+131dde: b531                                   |0131: and-int/2addr v1, v3
+131de0: b612                                   |0132: or-int/2addr v2, v1
+131de2: 2900 c300                              |0133: goto/16 01f6 // +00c3
+131de6: 12a2                                   |0135: const/4 v2, #int -6 // #fa
+131de8: 3312 0c00                              |0136: if-ne v2, v1, 0142 // +000c
+131dec: 5201 770a                              |0138: iget v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131df0: 331e 0500                              |013a: if-ne v14, v1, 013f // +0005
+131df4: 0162                                   |013c: move v2, v6
+131df6: 2900 b900                              |013d: goto/16 01f6 // +00b9
+131dfa: 01e2                                   |013f: move v2, v14
+131dfc: 2900 b600                              |0140: goto/16 01f6 // +00b6
+131e00: 12c2                                   |0142: const/4 v2, #int -4 // #fc
+131e02: 3312 0d00                              |0143: if-ne v2, v1, 0150 // +000d
+131e06: 5201 770a                              |0145: iget v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131e0a: 3314 0600                              |0147: if-ne v4, v1, 014d // +0006
+131e0e: 1502 2500                              |0149: const/high16 v2, #int 2424832 // #25
+131e12: 2900 ab00                              |014b: goto/16 01f6 // +00ab
+131e16: 0142                                   |014d: move v2, v4
+131e18: 2900 a800                              |014e: goto/16 01f6 // +00a8
+131e1c: 1292                                   |0150: const/4 v2, #int -7 // #f9
+131e1e: 3312 0b00                              |0151: if-ne v2, v1, 015c // +000b
+131e22: 670c 450b                              |0153: sput v12, Lcom/qinggan/app/qgime/QingganIME;.currentFocusIndex:I // field@0b45
+131e26: 5401 750a                              |0155: iget-object v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mImeService:Lcom/qinggan/app/qgime/QingganIME; // field@0a75
+131e2a: 6e20 0f19 c100                         |0157: invoke-virtual {v1, v12}, Lcom/qinggan/app/qgime/QingganIME;.requestHideSelf:(I)V // method@190f
+131e30: 2900 9900                              |015a: goto/16 01f3 // +0099
+131e34: 1302 f6ff                              |015c: const/16 v2, #int -10 // #fff6
+131e38: 3312 8300                              |015e: if-ne v2, v1, 01e1 // +0083
+131e3c: 6302 8e0a                              |0160: sget-boolean v2, Lcom/qinggan/app/qgime/InputModeSwitcher;.onlyPassword:Z // field@0a8e
+131e40: 3902 7f00                              |0162: if-nez v2, 01e1 // +007f
+131e44: 5502 6f0a                              |0164: iget-boolean v2, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.canSwitchKB:Z // field@0a6f
+131e48: 3802 7b00                              |0166: if-eqz v2, 01e1 // +007b
+131e4c: 6201 620a                              |0168: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131e50: 1a02 355f                              |016a: const-string v2, "USERDEF_KEYCODE_IVOKA_10" // string@5f35
+131e54: 7120 d003 2100                         |016c: invoke-static {v1, v2}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131e5a: 1a01 dcb8                              |016f: const-string v1, "sys.qg.bt_phone_active" // string@b8dc
+131e5e: 1a02 9779                              |0171: const-string v2, "false" // string@7997
+131e62: 7120 b36d 2100                         |0173: invoke-static {v1, v2}, Lcom/qinggan/os/SystemProperties;.get:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; // method@6db3
+131e68: 0c01                                   |0176: move-result-object v1
+131e6a: 1a02 42ba                              |0177: const-string v2, "true" // string@ba42
+131e6e: 6e20 718d 2100                         |0179: invoke-virtual {v1, v2}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@8d71
+131e74: 0a01                                   |017c: move-result v1
+131e76: 1222                                   |017d: const/4 v2, #int 2 // #2
+131e78: 1603 b80b                              |017e: const-wide/16 v3, #int 3000 // #bb8
+131e7c: 3801 2800                              |0180: if-eqz v1, 01a8 // +0028
+131e80: 6201 620a                              |0182: sget-object v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.TAG:Ljava/lang/String; // field@0a62
+131e84: 1a05 365f                              |0184: const-string v5, "USERDEF_KEYCODE_IVOKA_10 bt_phone_active true" // string@5f36
+131e88: 7120 d003 5100                         |0186: invoke-static {v1, v5}, Landroid/util/Log;.d:(Ljava/lang/String;Ljava/lang/String;)I // method@03d0
+131e8e: 5401 750a                              |0189: iget-object v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mImeService:Lcom/qinggan/app/qgime/QingganIME; // field@0a75
+131e92: 6e10 d618 0100                         |018b: invoke-virtual {v1}, Lcom/qinggan/app/qgime/QingganIME;.getCurrentDisplayId:()I // method@18d6
+131e98: 0a01                                   |018e: move-result v1
+131e9a: 1505 0d7f                              |018f: const/high16 v5, #int 2131558400 // #7f0d
+131e9e: 1216                                   |0191: const/4 v6, #int 1 // #1
+131ea0: 3361 0c00                              |0192: if-ne v1, v6, 019e // +000c
+131ea4: 5401 750a                              |0194: iget-object v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mImeService:Lcom/qinggan/app/qgime/QingganIME; // field@0a75
+131ea8: 7140 6b09 5143                         |0196: invoke-static {v1, v5, v3, v4}, Lcom/pateo/material/dialog/QGToast;.makeText:(Landroid/content/Context;IJ)Lcom/pateo/material/dialog/DelayDialog; // method@096b
+131eae: 0c01                                   |0199: move-result-object v1
+131eb0: 6e20 4c08 2100                         |019a: invoke-virtual {v1, v2}, Lcom/pateo/material/dialog/DelayDialog;.show:(I)V // method@084c
+131eb6: 2856                                   |019d: goto 01f3 // +0056
+131eb8: 5401 750a                              |019e: iget-object v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mImeService:Lcom/qinggan/app/qgime/QingganIME; // field@0a75
+131ebc: 7140 6b09 5143                         |01a0: invoke-static {v1, v5, v3, v4}, Lcom/pateo/material/dialog/QGToast;.makeText:(Landroid/content/Context;IJ)Lcom/pateo/material/dialog/DelayDialog; // method@096b
+131ec2: 0c01                                   |01a3: move-result-object v1
+131ec4: 6e10 4b08 0100                         |01a4: invoke-virtual {v1}, Lcom/pateo/material/dialog/DelayDialog;.show:()V // method@084b
+131eca: 284c                                   |01a7: goto 01f3 // +004c
+131ecc: 6301 920a                              |01a8: sget-boolean v1, Lcom/qinggan/app/qgime/InputModeSwitcher;.voiceDisturbMode:Z // field@0a92
+131ed0: 3901 1700                              |01aa: if-nez v1, 01c1 // +0017
+131ed4: 5c0c 6f0a                              |01ac: iput-boolean v12, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.canSwitchKB:Z // field@0a6f
+131ed8: 5401 910a                              |01ae: iget-object v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.uiHandle:Landroid/os/Handler; // field@0a91
+131edc: 1302 f203                              |01b0: const/16 v2, #int 1010 // #3f2
+131ee0: 1603 2c01                              |01b2: const-wide/16 v3, #int 300 // #12c
+131ee4: 6e40 1b03 2143                         |01b4: invoke-virtual {v1, v2, v3, v4}, Landroid/os/Handler;.sendEmptyMessageDelayed:(IJ)Z // method@031b
+131eea: 7020 3f17 e000                         |01b7: invoke-direct {v0, v14}, Lcom/qinggan/app/qgime/InputModeSwitcher;.saveLastCnInputMode:(I)V // method@173f
+131ef0: 5401 750a                              |01ba: iget-object v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mImeService:Lcom/qinggan/app/qgime/QingganIME; // field@0a75
+131ef4: 6e10 2119 0100                         |01bc: invoke-virtual {v1}, Lcom/qinggan/app/qgime/QingganIME;.showIvokaView:()V // method@1921
+131efa: 2900 80ff                              |01bf: goto/16 013f // -0080
+131efe: 5401 750a                              |01c1: iget-object v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mImeService:Lcom/qinggan/app/qgime/QingganIME; // field@0a75
+131f02: 6e10 d618 0100                         |01c3: invoke-virtual {v1}, Lcom/qinggan/app/qgime/QingganIME;.getCurrentDisplayId:()I // method@18d6
+131f08: 0a01                                   |01c6: move-result v1
+131f0a: 1405 3900 0d7f                         |01c7: const v5, #float 1.87422e+38 // #7f0d0039
+131f10: 1216                                   |01ca: const/4 v6, #int 1 // #1
+131f12: 3361 0c00                              |01cb: if-ne v1, v6, 01d7 // +000c
+131f16: 5401 750a                              |01cd: iget-object v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mImeService:Lcom/qinggan/app/qgime/QingganIME; // field@0a75
+131f1a: 7140 6b09 5143                         |01cf: invoke-static {v1, v5, v3, v4}, Lcom/pateo/material/dialog/QGToast;.makeText:(Landroid/content/Context;IJ)Lcom/pateo/material/dialog/DelayDialog; // method@096b
+131f20: 0c01                                   |01d2: move-result-object v1
+131f22: 6e20 4c08 2100                         |01d3: invoke-virtual {v1, v2}, Lcom/pateo/material/dialog/DelayDialog;.show:(I)V // method@084c
+131f28: 281d                                   |01d6: goto 01f3 // +001d
+131f2a: 5401 750a                              |01d7: iget-object v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mImeService:Lcom/qinggan/app/qgime/QingganIME; // field@0a75
+131f2e: 7140 6b09 5143                         |01d9: invoke-static {v1, v5, v3, v4}, Lcom/pateo/material/dialog/QGToast;.makeText:(Landroid/content/Context;IJ)Lcom/pateo/material/dialog/DelayDialog; // method@096b
+131f34: 0c01                                   |01dc: move-result-object v1
+131f36: 6e10 4b08 0100                         |01dd: invoke-virtual {v1}, Lcom/pateo/material/dialog/DelayDialog;.show:()V // method@084b
+131f3c: 2813                                   |01e0: goto 01f3 // +0013
+131f3e: 1302 f5ff                              |01e1: const/16 v2, #int -11 // #fff5
+131f42: 3312 1000                              |01e3: if-ne v2, v1, 01f3 // +0010
+131f46: 5201 770a                              |01e5: iget v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131f4a: 1502 0900                              |01e7: const/high16 v2, #int 589824 // #9
+131f4e: 3312 0500                              |01e9: if-ne v2, v1, 01ee // +0005
+131f52: 1502 0a00                              |01eb: const/high16 v2, #int 655360 // #a
+131f56: 2809                                   |01ed: goto 01f6 // +0009
+131f58: 1503 0a00                              |01ee: const/high16 v3, #int 655360 // #a
+131f5c: 3313 0300                              |01f0: if-ne v3, v1, 01f3 // +0003
+131f60: 2804                                   |01f2: goto 01f6 // +0004
+131f62: 01c2                                   |01f3: move v2, v12
+131f64: 2802                                   |01f4: goto 01f6 // +0002
+131f66: 01d2                                   |01f5: move v2, v13
+131f68: 5201 770a                              |01f6: iget v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputMode:I // field@0a77
+131f6c: 3212 0f00                              |01f8: if-eq v2, v1, 0207 // +000f
+131f70: 3902 0300                              |01fa: if-nez v2, 01fd // +0003
+131f74: 280b                                   |01fc: goto 0207 // +000b
+131f76: 7020 3e17 2000                         |01fd: invoke-direct {v0, v2}, Lcom/qinggan/app/qgime/InputModeSwitcher;.saveInputMode:(I)V // method@173e
+131f7c: 1211                                   |0200: const/4 v1, #int 1 // #1
+131f7e: 7020 3a17 1000                         |0201: invoke-direct {v0, v1}, Lcom/qinggan/app/qgime/InputModeSwitcher;.prepareToggleStates:(Z)V // method@173a
+131f84: 5201 760a                              |0204: iget v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputIcon:I // field@0a76
+131f88: 0f01                                   |0206: return v1
+131f8a: 5201 760a                              |0207: iget v1, v0, Lcom/qinggan/app/qgime/InputModeSwitcher;.mInputIcon:I // field@0a76
+131f8e: 0f01                                   |0209: return v1
+      catches       : (none)
+      positions     :
+        0x0004 line=659
+        0x0038 line=665
+        0x003f line=700
+        0x004f line=711
+        0x005a line=714
+        0x0064 line=717
+        0x006e line=720
+        0x0078 line=723
+        0x0082 line=726
+        0x0089 line=727
+        0x0091 line=731
+        0x009d line=735
+        0x00a5 line=705
+        0x00ac line=706
+        0x00b3 line=739
+        0x00b7 line=740
+        0x00ba line=742
+        0x00db line=744
+        0x00e4 line=747
+        0x00eb line=748
+        0x010e line=764
+        0x0123 line=772
+        0x012c line=778
+        0x0138 line=780
+        0x0145 line=786
+        0x0153 line=792
+        0x0155 line=793
+        0x0160 line=794
+        0x0168 line=795
+        0x0173 line=796
+        0x0182 line=797
+        0x0189 line=798
+        0x0194 line=799
+        0x019e line=801
+        0x01a8 line=803
+        0x01ac line=804
+        0x01ae line=805
+        0x01b7 line=807
+        0x01ba line=808
+        0x01c1 line=815
+        0x01cd line=816
+        0x01d7 line=818
+        0x01e5 line=822
+        0x01f6 line=834
+        0x01fd line=837
+        0x0201 line=838
+        0x0204 line=839
+        0x0207 line=835
+      locals        :
+        0x0000 - 0x020a reg=16 this Lcom/qinggan/app/qgime/InputModeSwitcher;
+        0x0000 - 0x020a reg=17 (null) I
+        0x0000 - 0x020a reg=18 (null) Z
+
+    #20              : (in Lcom/qinggan/app/qgime/InputModeSwitcher;)
+      name          : 'tryHandleLongPressSwitch'
+      type          : '(I)Z'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 0
+      insns size    : 11 16-bit code units
+131568:                                        |[131568] com.qinggan.app.qgime.InputModeSwitcher.tryHandleLongPressSwitch:(I)Z
+131578: 12e0                                   |0000: const/4 v0, #int -2 // #fe
+13157a: 3220 0800                              |0001: if-eq v0, v2, 0009 // +0008
+13157e: 12c0                                   |0003: const/4 v0, #int -4 // #fc
+131580: 3320 0300                              |0004: if-ne v0, v2, 0007 // +0003
+131584: 2803                                   |0006: goto 0009 // +0003
+131586: 1202                                   |0007: const/4 v2, #int 0 // #0
+131588: 0f02                                   |0008: return v2
+13158a: 1212                                   |0009: const/4 v2, #int 1 // #1
+13158c: 0f02                                   |000a: return v2
+      catches       : (none)
+      positions     :
+      locals        :
+
+  source_file_idx   : 10336 (InputModeSwitcher.java)
+

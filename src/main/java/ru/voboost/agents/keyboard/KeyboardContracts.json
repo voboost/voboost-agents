@@ -1,0 +1,1775 @@
+{
+    "schemaVersion": 1,
+    "feature": "keyboard-layout",
+    "contracts": [
+        {
+            "id": "qgime-common-singleton-v1",
+            "match": {
+                "allOf": [
+                    {
+                        "anyOf": [
+                            {
+                                "allOf": [
+                                    {
+                                        "package": {
+                                            "name": "com.qinggan.app.qgime"
+                                        }
+                                    },
+                                    {
+                                        "process": {
+                                            "name": "com.qinggan.app.qgime"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "allOf": [
+                                    {
+                                        "package": {
+                                            "name": "com.qinggan.app.qgime.second"
+                                        }
+                                    },
+                                    {
+                                        "process": {
+                                            "name": "com.qinggan.app.qgime.second"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "class": {
+                            "name": "com.qinggan.app.qgime.InputModeSwitcher"
+                        }
+                    },
+                    {
+                        "class": {
+                            "name": "com.qinggan.app.qgime.QingganIME"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                            "name": "getInstance",
+                            "descriptor": "()Lcom/qinggan/app/qgime/InputModeSwitcher;"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                            "name": "saveInputMode",
+                            "descriptor": "(I)V"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                            "name": "switchModeForUserKey",
+                            "descriptor": "(IZ)I"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.qgime.XmlKeyboardLoader",
+                            "name": "loadKeyboard",
+                            "descriptor": "(III)Lcom/qinggan/app/qgime/SoftKeyboard;"
+                        }
+                    }
+                ]
+            },
+            "bindings": {
+                "input-mode-switcher-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.InputModeSwitcher"
+                    }
+                },
+                "soft-key-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SoftKey"
+                    }
+                },
+                "soft-key-toggle-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SoftKeyToggle"
+                    }
+                },
+                "soft-keyboard-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SoftKeyboard"
+                    }
+                },
+                "key-row-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SoftKeyboard$KeyRow"
+                    }
+                },
+                "toggle-state-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState"
+                    }
+                },
+                "skb-pool-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SkbPool"
+                    }
+                },
+                "qinggan-ime-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.QingganIME"
+                    }
+                },
+                "theme-manager-class": {
+                    "class": {
+                        "name": "com.qinggan.theme.ThemeManager"
+                    }
+                },
+                "theme-white-title": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.theme.ThemeManager",
+                        "name": "DEFAULT_THEME_TITLE2",
+                        "descriptor": "Ljava/lang/String;",
+                        "equals": "simple"
+                    }
+                },
+                "theme-get-instance": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.theme.ThemeManager",
+                        "name": "getInstance",
+                        "descriptor": "(Landroid/content/Context;)Lcom/qinggan/theme/ThemeManager;"
+                    }
+                },
+                "theme-current-title": {
+                    "method": {
+                        "owner": "com.qinggan.theme.ThemeManager",
+                        "name": "getCurrentThemeTitle",
+                        "descriptor": "()Ljava/lang/String;"
+                    }
+                },
+                "mode-english-lower": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_ENGLISH_LOWER",
+                        "descriptor": "I",
+                        "equals": 34668544
+                    }
+                },
+                "mode-english-upper": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_ENGLISH_UPPER",
+                        "descriptor": "I",
+                        "equals": 35717120
+                    }
+                },
+                "mode-english-first": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_ENGLISH_FIRST",
+                        "descriptor": "I",
+                        "equals": 36765696
+                    }
+                },
+                "mode-hkb-english": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_HKB_ENGLISH",
+                        "descriptor": "I",
+                        "equals": 33554432
+                    }
+                },
+                "mode-symbol1-en": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_SYMBOL1_EN",
+                        "descriptor": "I",
+                        "equals": 33685504
+                    }
+                },
+                "mode-symbol2-en": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_SYMBOL2_EN",
+                        "descriptor": "I",
+                        "equals": 33751040
+                    }
+                },
+                "mode-num": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_NUM",
+                        "descriptor": "I",
+                        "equals": 393216
+                    }
+                },
+                "mode-number": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_NUMBER",
+                        "descriptor": "I",
+                        "equals": 655360
+                    }
+                },
+                "mode-phone-num": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_PHONE_NUM",
+                        "descriptor": "I",
+                        "equals": 327680
+                    }
+                },
+                "mode-phone-symbol": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_PHONE_SYM",
+                        "descriptor": "I",
+                        "equals": 2424832
+                    }
+                },
+                "mode-hkb-chinese": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_HKB_CHINESE",
+                        "descriptor": "I",
+                        "equals": 16777216
+                    }
+                },
+                "mode-chinese": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_CHINESE",
+                        "descriptor": "I",
+                        "equals": 16842752
+                    }
+                },
+                "mode-handwrite": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_HANDWRITE",
+                        "descriptor": "I",
+                        "equals": 17235968
+                    }
+                },
+                "mode-symbol1-cn": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_SYMBOL1_CN",
+                        "descriptor": "I",
+                        "equals": 16908288
+                    }
+                },
+                "mode-symbol2-cn": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_SYMBOL2_CN",
+                        "descriptor": "I",
+                        "equals": 16973824
+                    }
+                },
+                "mode-symbol1-hw": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_SYMBOL1_HW",
+                        "descriptor": "I",
+                        "equals": 50462720
+                    }
+                },
+                "mode-symbol2-hw": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_SYMBOL2_HW",
+                        "descriptor": "I",
+                        "equals": 50528256
+                    }
+                },
+                "mode-smiley": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_SMILEY",
+                        "descriptor": "I",
+                        "equals": 17039360
+                    }
+                },
+                "mode-ivoka": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_IVOKA",
+                        "descriptor": "I",
+                        "equals": 17301504
+                    }
+                },
+                "switcher-get-instance": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "getInstance",
+                        "descriptor": "()Lcom/qinggan/app/qgime/InputModeSwitcher;"
+                    }
+                },
+                "save-input-mode": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "saveInputMode",
+                        "descriptor": "(I)V"
+                    }
+                },
+                "switch-mode-for-user-key": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "switchModeForUserKey",
+                        "descriptor": "(IZ)I"
+                    }
+                },
+                "load-keyboard": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.XmlKeyboardLoader",
+                        "name": "loadKeyboard",
+                        "descriptor": "(III)Lcom/qinggan/app/qgime/SoftKeyboard;"
+                    }
+                },
+                "pool-get-instance": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.app.qgime.SkbPool",
+                        "name": "getInstance",
+                        "descriptor": "()Lcom/qinggan/app/qgime/SkbPool;"
+                    }
+                },
+                "pool-reset-cache": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbPool",
+                        "name": "resetCachedSkb",
+                        "descriptor": "()V"
+                    }
+                },
+                "switcher-ime-service": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "namePolicy": "ignore",
+                        "descriptor": "Lcom/qinggan/app/qgime/QingganIME;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "ime-request-hide": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.QingganIME",
+                        "name": "requestHideSelf",
+                        "descriptor": "(I)V"
+                    }
+                },
+                "toast-make-text": {
+                    "staticMethod": {
+                        "owner": "com.pateo.material.dialog.QGToast",
+                        "name": "makeText",
+                        "descriptor": "(Landroid/content/Context;Ljava/lang/CharSequence;I)Lcom/pateo/material/dialog/DelayDialog;"
+                    }
+                },
+                "dialog-show": {
+                    "method": {
+                        "owner": "com.pateo.material.dialog.DelayDialog",
+                        "name": "show",
+                        "descriptor": "()V"
+                    }
+                },
+                "pool-get-keyboard": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbPool",
+                        "name": "getSoftKeyboard",
+                        "descriptor": "(IIIILandroid/content/Context;)Lcom/qinggan/app/qgime/SoftKeyboard;"
+                    }
+                },
+                "ime-response-soft-key": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.QingganIME",
+                        "name": "responseSoftKeyEvent",
+                        "descriptor": "(Lcom/qinggan/app/qgime/SoftKey;)V"
+                    }
+                },
+                "container-update-input-mode": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbContainer",
+                        "name": "updateInputMode",
+                        "descriptor": "()V"
+                    }
+                },
+                "processor-process-key": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.EnglishInputProcessor",
+                        "name": "processKey",
+                        "descriptor": "(Landroid/view/inputmethod/InputConnection;Landroid/view/KeyEvent;ZZ)Z"
+                    }
+                },
+                "keyboard-switch-qwerty": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "switchQwertyMode",
+                        "descriptor": "(IZ)V"
+                    }
+                },
+                "keyboard-enable-toggle": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "enableToggleStates",
+                        "descriptor": "(Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;)V"
+                    }
+                },
+                "toggle-get-label": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle",
+                        "name": "getKeyLabel",
+                        "descriptor": "()Ljava/lang/String;"
+                    }
+                },
+                "toggle-states-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.InputModeSwitcher$ToggleStates"
+                    }
+                },
+                "skb-template-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SkbTemplate"
+                    }
+                },
+                "skb-container-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SkbContainer"
+                    }
+                },
+                "english-processor-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.EnglishInputProcessor"
+                    }
+                },
+                "switcher-input-mode": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "mInputMode",
+                        "descriptor": "I"
+                    }
+                },
+                "switcher-input-icon": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "mInputIcon",
+                        "descriptor": "I"
+                    }
+                },
+                "keyboard-key-rows": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "namePolicy": "ignore",
+                        "descriptor": "Ljava/util/List;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "toggle-state": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle",
+                        "namePolicy": "ignore",
+                        "descriptor": "Lcom/qinggan/app/qgime/SoftKeyToggle$ToggleState;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "processor-last-key-code": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.EnglishInputProcessor",
+                        "namePolicy": "ignore",
+                        "descriptor": "I",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "switcher-get-input-mode": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "getInputMode",
+                        "descriptor": "()I"
+                    }
+                },
+                "toggle-get-state": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle",
+                        "name": "getToggleState",
+                        "descriptor": "()Lcom/qinggan/app/qgime/SoftKeyToggle$ToggleState;"
+                    }
+                },
+                "ime-reset-idle": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.QingganIME",
+                        "name": "resetToIdleState",
+                        "descriptor": "(Z)V"
+                    }
+                },
+                "container-update-layout": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbContainer",
+                        "name": "updateSkbLayout",
+                        "descriptor": "()V"
+                    }
+                },
+                "switcher-is-qwerty-first": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "isQwertyFirstMode",
+                        "descriptor": "()Z"
+                    }
+                },
+                "keyboard-disable-toggle": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "disableToggleState",
+                        "descriptor": "(IZ)V"
+                    }
+                },
+                "keyboard-set-cache-id": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "setCacheId",
+                        "descriptor": "(I)V"
+                    }
+                },
+                "keyboard-get-cache-id": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "getCacheId",
+                        "descriptor": "()I"
+                    }
+                },
+                "keyboard-get-xml-id": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "getSkbXmlId",
+                        "descriptor": "()I"
+                    }
+                },
+                "keyboard-set-core-size": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "setSkbCoreSize",
+                        "descriptor": "(II)V"
+                    }
+                },
+                "keyboard-set-newly-loaded": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "setNewlyLoadedFlag",
+                        "descriptor": "(Z)V"
+                    }
+                },
+                "soft-key-change-case": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "changeCase",
+                        "descriptor": "(Z)V"
+                    }
+                },
+                "key-row-soft-keys": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard$KeyRow",
+                        "name": "mSoftKeys",
+                        "descriptor": "Ljava/util/List;"
+                    }
+                },
+                "soft-key-get-key-code": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "getKeyCode",
+                        "descriptor": "()I"
+                    }
+                },
+                "toggle-state-key-icon": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "mKeyIcon",
+                        "descriptor": "Landroid/graphics/drawable/Drawable;"
+                    }
+                },
+                "toggle-state-next": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "mNextState",
+                        "descriptor": "Lcom/qinggan/app/qgime/SoftKeyToggle$ToggleState;"
+                    }
+                },
+                "pool-soft-keyboards": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SkbPool",
+                        "name": "mSoftKeyboards",
+                        "descriptor": "Ljava/util/Vector;"
+                    }
+                },
+                "switcher-cn-candidate-state": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "getTooggleStateForCnCand",
+                        "descriptor": "()I"
+                    }
+                },
+                "ime-skb-container": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.QingganIME",
+                        "namePolicy": "ignore",
+                        "descriptor": "Lcom/qinggan/app/qgime/SkbContainer;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "ime-input-mode-switcher": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.QingganIME",
+                        "namePolicy": "ignore",
+                        "descriptor": "Lcom/qinggan/app/qgime/InputModeSwitcher;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "keyboard-is-qwerty-upper": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "mIsQwertyUpperCase",
+                        "descriptor": "Z"
+                    }
+                },
+                "soft-key-key-code": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "mKeyCode",
+                        "descriptor": "I"
+                    }
+                },
+                "toggle-state-key-label": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "mKeyLabel",
+                        "descriptor": "Ljava/lang/String;"
+                    }
+                },
+                "soft-keyboard-constructor": {
+                    "constructor": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "descriptor": "(ILcom/qinggan/app/qgime/SkbTemplate;II)V"
+                    }
+                },
+                "soft-key-constructor": {
+                    "constructor": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "descriptor": "()V"
+                    }
+                },
+                "soft-key-toggle-constructor": {
+                    "constructor": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle",
+                        "descriptor": "()V"
+                    }
+                },
+                "keyboard-begin-row": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "beginNewRow",
+                        "descriptor": "(IF)V"
+                    }
+                },
+                "pool-get-template": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbPool",
+                        "name": "getSkbTemplate",
+                        "descriptor": "(ILandroid/content/Context;)Lcom/qinggan/app/qgime/SkbTemplate;"
+                    }
+                },
+                "keyboard-set-flags": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "setFlags",
+                        "descriptor": "(ZZZZ)V"
+                    }
+                },
+                "keyboard-set-key-margins": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "setKeyMargins",
+                        "descriptor": "(FF)V"
+                    }
+                },
+                "template-get-default-key": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbTemplate",
+                        "name": "getDefaultKey",
+                        "descriptor": "(I)Lcom/qinggan/app/qgime/SoftKey;"
+                    }
+                },
+                "key-set-attribute": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "setKeyAttribute",
+                        "descriptor": "(ILjava/lang/String;ZZ)V"
+                    }
+                },
+                "key-set-popup-id": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "setPopupSkbId",
+                        "descriptor": "(I)V"
+                    }
+                },
+                "template-get-key-type": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbTemplate",
+                        "name": "getKeyType",
+                        "descriptor": "(I)Lcom/qinggan/app/qgime/SoftKeyType;"
+                    }
+                },
+                "key-set-type": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "setKeyType",
+                        "descriptor": "(Lcom/qinggan/app/qgime/SoftKeyType;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V"
+                    }
+                },
+                "key-set-dimensions": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "setKeyDimensions",
+                        "descriptor": "(FFFF)V"
+                    }
+                },
+                "key-set-core-size": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "setSkbCoreSize",
+                        "descriptor": "(II)V"
+                    }
+                },
+                "key-change-case": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "changeCase",
+                        "descriptor": "(Z)V"
+                    }
+                },
+                "keyboard-add-key": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "addSoftKey",
+                        "descriptor": "(Lcom/qinggan/app/qgime/SoftKey;)Z"
+                    }
+                },
+                "toggle-create-state": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle",
+                        "name": "createToggleState",
+                        "descriptor": "()Lcom/qinggan/app/qgime/SoftKeyToggle$ToggleState;"
+                    }
+                },
+                "toggle-state-set-id": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "setStateId",
+                        "descriptor": "(I)V"
+                    }
+                },
+                "toggle-state-set-flags": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "setStateFlags",
+                        "descriptor": "(ZZ)V"
+                    }
+                },
+                "toggle-set-states": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle",
+                        "name": "setToggleStates",
+                        "descriptor": "(Lcom/qinggan/app/qgime/SoftKeyToggle$ToggleState;)Z"
+                    }
+                },
+                "template-get-default-key-icon": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbTemplate",
+                        "name": "getDefaultKeyIcon",
+                        "descriptor": "(I)Landroid/graphics/drawable/Drawable;"
+                    }
+                },
+                "template-get-default-key-icon-popup": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbTemplate",
+                        "name": "getDefaultKeyIconPopup",
+                        "descriptor": "(I)Landroid/graphics/drawable/Drawable;"
+                    }
+                },
+                "switcher-get-toggle-states": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "getToggleStates",
+                        "descriptor": "()Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;"
+                    }
+                },
+                "toggle-state-key-code": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "mKeyCode",
+                        "descriptor": "I"
+                    }
+                },
+                "toggle-state-key-icon-popup": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "mKeyIconPopup",
+                        "descriptor": "Landroid/graphics/drawable/Drawable;"
+                    }
+                },
+                "toggle-state-key-type": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "mKeyType",
+                        "descriptor": "Lcom/qinggan/app/qgime/SoftKeyType;"
+                    }
+                }
+            },
+            "semantics": {},
+            "reads": {},
+            "actions": {},
+            "verification": {}
+        },
+        {
+            "id": "qgime-lifecycle-switcher-v1",
+            "match": {
+                "allOf": [
+                    {
+                        "anyOf": [
+                            {
+                                "allOf": [
+                                    {
+                                        "package": {
+                                            "name": "com.qinggan.app.qgime"
+                                        }
+                                    },
+                                    {
+                                        "process": {
+                                            "name": "com.qinggan.app.qgime"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "allOf": [
+                                    {
+                                        "package": {
+                                            "name": "com.qinggan.app.qgime.second"
+                                        }
+                                    },
+                                    {
+                                        "process": {
+                                            "name": "com.qinggan.app.qgime.second"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "class": {
+                            "name": "com.qinggan.app.qgime.InputModeSwitcher"
+                        }
+                    },
+                    {
+                        "class": {
+                            "name": "com.qinggan.app.qgime.QingganIME"
+                        }
+                    },
+                    {
+                        "not": {
+                            "staticMethod": {
+                                "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                                "name": "getInstance",
+                                "descriptor": "()Lcom/qinggan/app/qgime/InputModeSwitcher;"
+                            }
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.qgime.QingganIME",
+                            "name": "onCreate",
+                            "descriptor": "()V"
+                        }
+                    },
+                    {
+                        "class": {
+                            "name": "com.qinggan.theme.SkinQGApplication"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.theme.SkinQGApplication",
+                            "name": "getInstance",
+                            "descriptor": "()Lcom/qinggan/theme/SkinQGApplication;"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                            "name": "saveInputMode",
+                            "descriptor": "(I)V"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                            "name": "switchModeForUserKey",
+                            "descriptor": "(IZ)I"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.qgime.XmlKeyboardLoader",
+                            "name": "loadKeyboard",
+                            "descriptor": "(III)Lcom/qinggan/app/qgime/SoftKeyboard;"
+                        }
+                    }
+                ]
+            },
+            "bindings": {
+                "input-mode-switcher-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.InputModeSwitcher"
+                    }
+                },
+                "soft-key-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SoftKey"
+                    }
+                },
+                "soft-key-toggle-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SoftKeyToggle"
+                    }
+                },
+                "soft-keyboard-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SoftKeyboard"
+                    }
+                },
+                "key-row-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SoftKeyboard$KeyRow"
+                    }
+                },
+                "toggle-state-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState"
+                    }
+                },
+                "skb-pool-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SkbPool"
+                    }
+                },
+                "qinggan-ime-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.QingganIME"
+                    }
+                },
+                "skin-application-class": {
+                    "class": {
+                        "name": "com.qinggan.theme.SkinQGApplication"
+                    }
+                },
+                "theme-manager-class": {
+                    "class": {
+                        "name": "com.qinggan.theme.ThemeManager"
+                    }
+                },
+                "theme-white-title": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.theme.ThemeManager",
+                        "name": "DEFAULT_THEME_TITLE2",
+                        "descriptor": "Ljava/lang/String;",
+                        "equals": "simple"
+                    }
+                },
+                "theme-get-instance": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.theme.ThemeManager",
+                        "name": "getInstance",
+                        "descriptor": "(Landroid/content/Context;)Lcom/qinggan/theme/ThemeManager;"
+                    }
+                },
+                "theme-current-title": {
+                    "method": {
+                        "owner": "com.qinggan.theme.ThemeManager",
+                        "name": "getCurrentThemeTitle",
+                        "descriptor": "()Ljava/lang/String;"
+                    }
+                },
+                "mode-english-lower": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_ENGLISH_LOWER",
+                        "descriptor": "I",
+                        "equals": 34668544
+                    }
+                },
+                "mode-english-upper": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_ENGLISH_UPPER",
+                        "descriptor": "I",
+                        "equals": 35717120
+                    }
+                },
+                "mode-english-first": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_ENGLISH_FIRST",
+                        "descriptor": "I",
+                        "equals": 36765696
+                    }
+                },
+                "mode-hkb-english": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_HKB_ENGLISH",
+                        "descriptor": "I",
+                        "equals": 33554432
+                    }
+                },
+                "mode-symbol1-en": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_SYMBOL1_EN",
+                        "descriptor": "I",
+                        "equals": 33685504
+                    }
+                },
+                "mode-symbol2-en": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_SYMBOL2_EN",
+                        "descriptor": "I",
+                        "equals": 33751040
+                    }
+                },
+                "mode-num": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_NUM",
+                        "descriptor": "I",
+                        "equals": 393216
+                    }
+                },
+                "mode-number": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_NUMBER",
+                        "descriptor": "I",
+                        "equals": 655360
+                    }
+                },
+                "mode-phone-num": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_PHONE_NUM",
+                        "descriptor": "I",
+                        "equals": 327680
+                    }
+                },
+                "mode-phone-symbol": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_PHONE_SYM",
+                        "descriptor": "I",
+                        "equals": 2424832
+                    }
+                },
+                "mode-hkb-chinese": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_HKB_CHINESE",
+                        "descriptor": "I",
+                        "equals": 16777216
+                    }
+                },
+                "mode-chinese": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_CHINESE",
+                        "descriptor": "I",
+                        "equals": 16842752
+                    }
+                },
+                "mode-handwrite": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_HANDWRITE",
+                        "descriptor": "I",
+                        "equals": 17235968
+                    }
+                },
+                "mode-symbol1-cn": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_SYMBOL1_CN",
+                        "descriptor": "I",
+                        "equals": 16908288
+                    }
+                },
+                "mode-symbol2-cn": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_SYMBOL2_CN",
+                        "descriptor": "I",
+                        "equals": 16973824
+                    }
+                },
+                "mode-symbol1-hw": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_SYMBOL1_HW",
+                        "descriptor": "I",
+                        "equals": 50462720
+                    }
+                },
+                "mode-symbol2-hw": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_SYMBOL2_HW",
+                        "descriptor": "I",
+                        "equals": 50528256
+                    }
+                },
+                "mode-smiley": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_SMILEY",
+                        "descriptor": "I",
+                        "equals": 17039360
+                    }
+                },
+                "mode-ivoka": {
+                    "staticConstant": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "MODE_SKB_IVOKA",
+                        "descriptor": "I",
+                        "equals": 17301504
+                    }
+                },
+                "save-input-mode": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "saveInputMode",
+                        "descriptor": "(I)V"
+                    }
+                },
+                "switch-mode-for-user-key": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "switchModeForUserKey",
+                        "descriptor": "(IZ)I"
+                    }
+                },
+                "load-keyboard": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.XmlKeyboardLoader",
+                        "name": "loadKeyboard",
+                        "descriptor": "(III)Lcom/qinggan/app/qgime/SoftKeyboard;"
+                    }
+                },
+                "pool-get-instance": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.app.qgime.SkbPool",
+                        "name": "getInstance",
+                        "descriptor": "()Lcom/qinggan/app/qgime/SkbPool;"
+                    }
+                },
+                "pool-reset-cache": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbPool",
+                        "name": "resetCachedSkb",
+                        "descriptor": "()V"
+                    }
+                },
+                "switcher-ime-service": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "namePolicy": "ignore",
+                        "descriptor": "Lcom/qinggan/app/qgime/QingganIME;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "ime-switcher": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.QingganIME",
+                        "namePolicy": "ignore",
+                        "descriptor": "Lcom/qinggan/app/qgime/InputModeSwitcher;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "skin-get-instance": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.theme.SkinQGApplication",
+                        "name": "getInstance",
+                        "descriptor": "()Lcom/qinggan/theme/SkinQGApplication;"
+                    }
+                },
+                "toggle-states-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.InputModeSwitcher$ToggleStates"
+                    }
+                },
+                "skb-template-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SkbTemplate"
+                    }
+                },
+                "skb-container-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.SkbContainer"
+                    }
+                },
+                "english-processor-class": {
+                    "class": {
+                        "name": "com.qinggan.app.qgime.EnglishInputProcessor"
+                    }
+                },
+                "switcher-input-mode": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "mInputMode",
+                        "descriptor": "I"
+                    }
+                },
+                "switcher-input-icon": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "mInputIcon",
+                        "descriptor": "I"
+                    }
+                },
+                "keyboard-key-rows": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "namePolicy": "ignore",
+                        "descriptor": "Ljava/util/List;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "toggle-state": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle",
+                        "namePolicy": "ignore",
+                        "descriptor": "Lcom/qinggan/app/qgime/SoftKeyToggle$ToggleState;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "processor-last-key-code": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.EnglishInputProcessor",
+                        "namePolicy": "ignore",
+                        "descriptor": "I",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "switcher-get-input-mode": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "getInputMode",
+                        "descriptor": "()I"
+                    }
+                },
+                "toggle-get-state": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle",
+                        "name": "getToggleState",
+                        "descriptor": "()Lcom/qinggan/app/qgime/SoftKeyToggle$ToggleState;"
+                    }
+                },
+                "ime-reset-idle": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.QingganIME",
+                        "name": "resetToIdleState",
+                        "descriptor": "(Z)V"
+                    }
+                },
+                "container-update-layout": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbContainer",
+                        "name": "updateSkbLayout",
+                        "descriptor": "()V"
+                    }
+                },
+                "switcher-is-qwerty-first": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "isQwertyFirstMode",
+                        "descriptor": "()Z"
+                    }
+                },
+                "keyboard-disable-toggle": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "disableToggleState",
+                        "descriptor": "(IZ)V"
+                    }
+                },
+                "keyboard-set-cache-id": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "setCacheId",
+                        "descriptor": "(I)V"
+                    }
+                },
+                "keyboard-get-cache-id": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "getCacheId",
+                        "descriptor": "()I"
+                    }
+                },
+                "keyboard-get-xml-id": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "getSkbXmlId",
+                        "descriptor": "()I"
+                    }
+                },
+                "keyboard-set-core-size": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "setSkbCoreSize",
+                        "descriptor": "(II)V"
+                    }
+                },
+                "keyboard-set-newly-loaded": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "setNewlyLoadedFlag",
+                        "descriptor": "(Z)V"
+                    }
+                },
+                "soft-key-change-case": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "changeCase",
+                        "descriptor": "(Z)V"
+                    }
+                },
+                "key-row-soft-keys": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard$KeyRow",
+                        "name": "mSoftKeys",
+                        "descriptor": "Ljava/util/List;"
+                    }
+                },
+                "soft-key-get-key-code": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "getKeyCode",
+                        "descriptor": "()I"
+                    }
+                },
+                "toggle-state-key-icon": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "mKeyIcon",
+                        "descriptor": "Landroid/graphics/drawable/Drawable;"
+                    }
+                },
+                "toggle-state-next": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "mNextState",
+                        "descriptor": "Lcom/qinggan/app/qgime/SoftKeyToggle$ToggleState;"
+                    }
+                },
+                "pool-soft-keyboards": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SkbPool",
+                        "name": "mSoftKeyboards",
+                        "descriptor": "Ljava/util/Vector;"
+                    }
+                },
+                "switcher-cn-candidate-state": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "getTooggleStateForCnCand",
+                        "descriptor": "()I"
+                    }
+                },
+                "ime-skb-container": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.QingganIME",
+                        "namePolicy": "ignore",
+                        "descriptor": "Lcom/qinggan/app/qgime/SkbContainer;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "ime-input-mode-switcher": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.QingganIME",
+                        "namePolicy": "ignore",
+                        "descriptor": "Lcom/qinggan/app/qgime/InputModeSwitcher;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "keyboard-is-qwerty-upper": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "mIsQwertyUpperCase",
+                        "descriptor": "Z"
+                    }
+                },
+                "soft-key-key-code": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "mKeyCode",
+                        "descriptor": "I"
+                    }
+                },
+                "toggle-state-key-label": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "mKeyLabel",
+                        "descriptor": "Ljava/lang/String;"
+                    }
+                },
+                "soft-keyboard-constructor": {
+                    "constructor": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "descriptor": "(ILcom/qinggan/app/qgime/SkbTemplate;II)V"
+                    }
+                },
+                "soft-key-constructor": {
+                    "constructor": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "descriptor": "()V"
+                    }
+                },
+                "soft-key-toggle-constructor": {
+                    "constructor": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle",
+                        "descriptor": "()V"
+                    }
+                },
+                "keyboard-begin-row": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "beginNewRow",
+                        "descriptor": "(IF)V"
+                    }
+                },
+                "pool-get-template": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbPool",
+                        "name": "getSkbTemplate",
+                        "descriptor": "(ILandroid/content/Context;)Lcom/qinggan/app/qgime/SkbTemplate;"
+                    }
+                },
+                "keyboard-set-flags": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "setFlags",
+                        "descriptor": "(ZZZZ)V"
+                    }
+                },
+                "keyboard-set-key-margins": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "setKeyMargins",
+                        "descriptor": "(FF)V"
+                    }
+                },
+                "template-get-default-key": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbTemplate",
+                        "name": "getDefaultKey",
+                        "descriptor": "(I)Lcom/qinggan/app/qgime/SoftKey;"
+                    }
+                },
+                "key-set-attribute": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "setKeyAttribute",
+                        "descriptor": "(ILjava/lang/String;ZZ)V"
+                    }
+                },
+                "key-set-popup-id": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "setPopupSkbId",
+                        "descriptor": "(I)V"
+                    }
+                },
+                "template-get-key-type": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbTemplate",
+                        "name": "getKeyType",
+                        "descriptor": "(I)Lcom/qinggan/app/qgime/SoftKeyType;"
+                    }
+                },
+                "key-set-type": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "setKeyType",
+                        "descriptor": "(Lcom/qinggan/app/qgime/SoftKeyType;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V"
+                    }
+                },
+                "key-set-dimensions": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "setKeyDimensions",
+                        "descriptor": "(FFFF)V"
+                    }
+                },
+                "key-set-core-size": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "setSkbCoreSize",
+                        "descriptor": "(II)V"
+                    }
+                },
+                "key-change-case": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKey",
+                        "name": "changeCase",
+                        "descriptor": "(Z)V"
+                    }
+                },
+                "keyboard-add-key": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "addSoftKey",
+                        "descriptor": "(Lcom/qinggan/app/qgime/SoftKey;)Z"
+                    }
+                },
+                "toggle-create-state": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle",
+                        "name": "createToggleState",
+                        "descriptor": "()Lcom/qinggan/app/qgime/SoftKeyToggle$ToggleState;"
+                    }
+                },
+                "toggle-state-set-id": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "setStateId",
+                        "descriptor": "(I)V"
+                    }
+                },
+                "toggle-state-set-flags": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "setStateFlags",
+                        "descriptor": "(ZZ)V"
+                    }
+                },
+                "toggle-set-states": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle",
+                        "name": "setToggleStates",
+                        "descriptor": "(Lcom/qinggan/app/qgime/SoftKeyToggle$ToggleState;)Z"
+                    }
+                },
+                "template-get-default-key-icon": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbTemplate",
+                        "name": "getDefaultKeyIcon",
+                        "descriptor": "(I)Landroid/graphics/drawable/Drawable;"
+                    }
+                },
+                "template-get-default-key-icon-popup": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbTemplate",
+                        "name": "getDefaultKeyIconPopup",
+                        "descriptor": "(I)Landroid/graphics/drawable/Drawable;"
+                    }
+                },
+                "switcher-get-toggle-states": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.InputModeSwitcher",
+                        "name": "getToggleStates",
+                        "descriptor": "()Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;"
+                    }
+                },
+                "toggle-state-key-code": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "mKeyCode",
+                        "descriptor": "I"
+                    }
+                },
+                "toggle-state-key-icon-popup": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "mKeyIconPopup",
+                        "descriptor": "Landroid/graphics/drawable/Drawable;"
+                    }
+                },
+                "toggle-state-key-type": {
+                    "field": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle$ToggleState",
+                        "name": "mKeyType",
+                        "descriptor": "Lcom/qinggan/app/qgime/SoftKeyType;"
+                    }
+                },
+                "ime-request-hide": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.QingganIME",
+                        "name": "requestHideSelf",
+                        "descriptor": "(I)V"
+                    }
+                },
+                "toast-make-text": {
+                    "staticMethod": {
+                        "owner": "com.pateo.material.dialog.QGToast",
+                        "name": "makeText",
+                        "descriptor": "(Landroid/content/Context;Ljava/lang/CharSequence;I)Lcom/pateo/material/dialog/DelayDialog;"
+                    }
+                },
+                "dialog-show": {
+                    "method": {
+                        "owner": "com.pateo.material.dialog.DelayDialog",
+                        "name": "show",
+                        "descriptor": "()V"
+                    }
+                },
+                "pool-get-keyboard": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbPool",
+                        "name": "getSoftKeyboard",
+                        "descriptor": "(IIIILandroid/content/Context;)Lcom/qinggan/app/qgime/SoftKeyboard;"
+                    }
+                },
+                "ime-response-soft-key": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.QingganIME",
+                        "name": "responseSoftKeyEvent",
+                        "descriptor": "(Lcom/qinggan/app/qgime/SoftKey;)V"
+                    }
+                },
+                "container-update-input-mode": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SkbContainer",
+                        "name": "updateInputMode",
+                        "descriptor": "()V"
+                    }
+                },
+                "processor-process-key": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.EnglishInputProcessor",
+                        "name": "processKey",
+                        "descriptor": "(Landroid/view/inputmethod/InputConnection;Landroid/view/KeyEvent;ZZ)Z"
+                    }
+                },
+                "keyboard-switch-qwerty": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "switchQwertyMode",
+                        "descriptor": "(IZ)V"
+                    }
+                },
+                "keyboard-enable-toggle": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyboard",
+                        "name": "enableToggleStates",
+                        "descriptor": "(Lcom/qinggan/app/qgime/InputModeSwitcher$ToggleStates;)V"
+                    }
+                },
+                "toggle-get-label": {
+                    "method": {
+                        "owner": "com.qinggan.app.qgime.SoftKeyToggle",
+                        "name": "getKeyLabel",
+                        "descriptor": "()Ljava/lang/String;"
+                    }
+                }
+            },
+            "semantics": {},
+            "reads": {},
+            "actions": {},
+            "verification": {}
+        }
+    ]
+}

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<keyboard
+    balloon="false"
+    height="0.3184"
+    key_type="0"
+    key_xmargin="0.0031"
+    key_ymargin="0.0225"
+    repeat="false"
+    skb_template="@xml/skb_template1"
+    width="0.1646">
+    <row start_pos_y="0.0225">
+        <key id="24"/>
+        <key
+            code="8"
+            label="1"
+            start_pos_x="0.1672"/>
+        <key
+            code="9"
+            label="2"/>
+        <key
+            code="10"
+            label="3"/>
+        <key
+            code="7"
+            height="0.956"
+            label="0"/>
+        <key
+            balloon="false"
+            code="67"
+            key_type="0"
+            repeat="true"/>
+    </row>
+    <row start_pos_x="0.1672">
+        <key
+            code="11"
+            label="4"/>
+        <key
+            code="12"
+            label="5"/>
+        <key
+            code="13"
+            label="6"/>
+        <key
+            balloon="false"
+            code="-7"
+            icon="@drawable/hide_keyboard_x37"
+            start_pos_x="0.826"/>
+    </row>
+    <row start_pos_x="0.1672">
+        <key
+            code="14"
+            label="7"/>
+        <key
+            code="15"
+            label="8"/>
+        <key
+            code="16"
+            label="9"/>
+        <key
+            balloon="false"
+            code="66"
+            key_type="0"
+            label="@string/completion"
+            start_pos_x="0.826"/>
+    </row>
+</keyboard>

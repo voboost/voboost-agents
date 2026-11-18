@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><string name="ap_connect_info">Found that the device is connected to the hotspot</string><string name="ap_name_title">Name</string><string name="connected_device">Connected devices (%s)</string><string name="hint_bluetooth_iOS">Please turn on Bluetooth on phone and keep it in the foreground</string><string name="mobile_5g_switch_title">Enable 5G</string></resources>

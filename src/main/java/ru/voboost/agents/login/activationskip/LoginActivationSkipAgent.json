@@ -1,0 +1,43 @@
+{
+    "id": "login-activation-skip",
+    "category": "interface",
+    "status": "stable",
+    "order": 22,
+    "class": "ru.voboost.agents.login.activationskip.LoginActivationSkipAgent",
+    "target": "com.qinggan.app.login",
+    "activation": {
+        "type": "checkbox",
+        "default": false
+    },
+    "title": {
+        "en": "Skip activation screen",
+        "ru": "Пропуск экрана активации",
+        "zh": "跳过激活界面"
+    },
+    "description": {
+        "en": "Skips the stock activation screen during startup.",
+        "ru": "Пропускает штатный экран активации при запуске.",
+        "zh": "启动时跳过原厂激活界面，不改变车辆激活状态。"
+    },
+    "applicability": {
+        "chip": [
+            "8155"
+        ],
+        "vehicle": [
+            "free",
+            "dreamer"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china"
+        ]
+    },
+    "startupPriority": "interface"
+}

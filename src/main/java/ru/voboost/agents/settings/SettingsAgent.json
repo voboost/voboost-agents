@@ -1,0 +1,46 @@
+{
+    "id": "settings",
+    "startupPriority": "interface",
+    "category": "interface",
+    "status": "stable",
+    "order": -1,
+    "class": "ru.voboost.agents.settings.SettingsAgent",
+    "target": "com.qinggan.app.setting",
+    "activation": {
+        "type": "config",
+        "key": "voboost-startup",
+        "value": "interface"
+    },
+    "title": {
+        "en": "Voboost",
+        "ru": "Voboost",
+        "zh": "Voboost"
+    },
+    "description": {
+        "en": "Startup and extra Voboost features.",
+        "ru": "Запуск и дополнительные функции Voboost.",
+        "zh": "Voboost 的启动方式和附加功能。"
+    },
+    "applicability": {
+        "chip": [
+            "8155",
+            "nxp"
+        ],
+        "vehicle": [
+            "free",
+            "dreamer"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china",
+            "global"
+        ]
+    }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Test-only extra family host: the selected family profile slice wires
+         its own activity/service entries from src/&lt;family&gt;/&lt;profile&gt;/. -->
+    <application />
+</manifest>

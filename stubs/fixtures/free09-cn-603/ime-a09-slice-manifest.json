@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "sliceId": "a09-primary-ime-processkey-slice",
+  "profile": "free09-cn-603",
+  "application": "QGIME (com.qinggan.app.qgime process; the Voboost keyboard RU agent's host IME)",
+  "binaryIdentity": {
+    "apkSha256": "b4ed93c09a9ad42d8630e9628b8ce970a81376bfdb7ab6ede26d82bd513d0a2f",
+    "apkSizeBytes": 15082548,
+    "package": "com.qinggan.app.qgime",
+    "versionCode": 1,
+    "versionName": "1.0",
+    "sdkVersion": 26,
+    "targetSdkVersion": 28,
+    "compileSdkVersion": 28,
+    "hostAndroidApi": 28,
+    "firmware": "voyah-free-09-chinese-20260106-6.0.3",
+    "retainedApkLocation": "voyah-source-images/voyah-free-09-chinese-20260106-6.0.3/extracted-system/system/priv-app/QGIME-release-signed/QGIME-release-signed.apk",
+    "originRecord": "voyah-source/decompiled/QGIME-b4ed93c09a9a-free-09-chinese-20260106-6.0.3/APK_ORIGIN.md",
+    "verifiedBy": "stage 033 host re-hash (sha256 match of the retained original), zip integrity intact, aapt badging confirms package/sdkVersion26/targetSdkVersion28/compileSdkVersion28"
+  },
+  "slice": {
+    "member": "com.qinggan.app.qgime.EnglishInputProcessor.processKey(InputConnection, KeyEvent, boolean, boolean)",
+    "mode": "oem-owned-entry-dispatch",
+    "claim": "ONLY the process(original→processKeyOriginal) method body is claimed verbatim; the OEM dispatch frame around it (interceptDispatch consult) and InputModeSwitcher are NOT claimed verbatim",
+    "sourceSha256": "6b54b7ef883e3016d9a2fcce31606221f0cac8e01d61c43240acb1e978ad8ac1",
+    "originProcessKeyBodySha256": "7723b71622210977ba89fdd5150d9714f0d0388fb3e0dd837cee4865b94e8fb1",
+    "originBodyParity": "awk-extracted method body from both the origin decompile and the slice processKeyOriginal hashed identically at 7723b71622210977ba89fdd5150d9714f0d0388fb3e0dd837cee4865b94e8fb1 (stage 032)",
+    "adapterBoundary": "TEST-OWNED: englishInputProcessor uses the OEM-owned class under stubs/ime-oem/src/main; the ImeHookAdapter dispatch (outputSha256 below) is a declared test adaptation point, NOT an IME origin member",
+    "outputSha256": "df4df8d1eaa39f9eb743d85508a5df0baa4d579afe72c75e5509a3b87e5b855f",
+    "contractBinding": "processor-process-key",
+    "upstreamDependency": "com.qinggan.app.qgime.CommandExecution (per origin decompile: processKey dispatches commit through CommandExecution)"
+  },
+  "declaredAdaptations": [
+    "processKey renamed to processKeyOriginal with its body VERBATIM (byte-parity hash above); the public entry processKey is the OEM-owned hook target that consults ImeHookAdapter.interceptDispatch first",
+    "no registration -> original runs exactly once; hook resultTouched -> hook owns the call and the stock body does not run; adapter clears restore stock; hook throwable -> IllegalStateException(ime-hook-dispatch-failed), never a silent stock degrade",
+    "no blanket bytecode weaving: the only production HookCallback chain is created by KeyboardRuAgent.installProcessKeyHook through the same HookEngine facade used by every other agent"
+  ],
+  "ciIndependence": "the offline CI verify needs no external corpus: byte parity is pinned by this manifest + the slice sources in the repo; the retained original APK location above is provenance for later re-verification, not a CI input",
+  "unproven": [
+    "public agent lifecycle (test harness still sets private running/enabled/currentLayout/contract handles directly)",
+    "second IME identity/chain evidence is carried by the separate slice stubs/fixtures/free09-cn-603/ime-a09-second-slice-manifest.json (stage 052/053); the second build's full public lifecycle and third-screen service remain unsliced",
+    "stubs/ime-oem module not yet in the mandatory verifyOemOffline aggregate or source-hash list (CORE11/12 bindings unchanged, independent review pending)"
+  ],
+  "status": "host-ci-beta1: green/red host-JVM slice evidence only — NOT full CI contract acceptance (selector-backed public lifecycle and the second build's own lifecycle remain open; the second IME identity/chain slice lives in ime-a09-second-slice-manifest.json)",
+  "skPoolSlice": {
+    "member": "com.qinggan.app.qgime.SkbPool",
+    "mode": "source-derived-slice",
+    "claimedMembers": {
+      "constructor": "private SkbPool() — Object.<init> + new Vector for mSkbTemplates/mSoftKeyboards (raw DEX 18 insns @13daa4)",
+      "getInstance": "()Lcom/qinggan/app/qgime/SkbPool; — lazy mInstance singleton: sget/if-nez/new-instance/invoke-direct <init>/sput/return (14 insns @13d958)",
+      "resetCachedSkb": "()V — Vector.clear() on mSoftKeyboards then mSkbTemplates, clear-not-replace, no mInstance write (11 insns @13dad8)"
+    },
+    "binaryIdentity": {
+      "apkSha256": "b4ed93c09a9ad42d8630e9628b8ce970a81376bfdb7ab6ede26d82bd513d0a2f",
+      "dexSha256": "e7ef2b90bf3530083ed9e39c5a7977c2ca00c2dd2d95544c9b81ec4bda4e0c02"
+    },
+    "rawEvidence": {
+      "sectionsFile": "stubs/oem-evidence/ime/task-042/four-methods-dex-sections.txt",
+      "sectionsFileSha256": "b2d90a0c1189a1aafa13685ba8f814abbf1326fb23095a1ccdae8d047ed0760a",
+      "dexAddresses": {
+        "SkbPool.<init>": "13daa4",
+        "SkbPool.getInstance": "13d958",
+        "SkbPool.resetCachedSkb": "13dad8"
+      },
+      "fullPlainDumpSha256": "979f1f35e592b70a92742cf266c71d223080928db58a13bce6eab1b4f6cdc8cb",
+      "originDecompile": "QGIME-b4ed93c09a9a-free-09-chinese-20260106-6.0.3/app/src/main/java/com/qinggan/app/qgime/SkbPool.java"
+    },
+    "adaptations": [
+      "generic-type-only: origin Vector<SkbTemplate>/Vector<SoftKeyboard> written as Vector<Object> because SkbTemplate/SoftKeyboard are not part of this slice; raw field descriptors stay Ljava/util/Vector; and retained-body behavior is unchanged"
+    ],
+    "unproven": [
+      "SkbPool.getSoftKeyboard(int,int,int,int,Context) — NOT implemented in the slice, remains unproven",
+      "SkbPool.getSkbTemplate(int,Context) — NOT implemented in the slice, remains unproven",
+      "no synchronization in the origin getInstance (single if-nez, no sput race protection) — not DEX-proven thread-safe, slice mirrors that",
+      "this slice alone does not make the selector positive: keyboard selector contract faces (getSoftKeyboard and oemProfile members) are resolved elsewhere"
+    ]
+  },
+  "stage048SwitchModeForUserKeyEntry": {
+    "member": "com.qinggan.app.qgime.InputModeSwitcher.switchModeForUserKey(int,boolean):(IZ)I",
+    "mode": "branch-limited-dex-translation",
+    "dexEvidence": {
+      "dexDump": "stubs/oem-evidence/ime/task-045/dex-switchModeForUserKey-raw-full.txt",
+      "bodyAddress": "131b6c",
+      "carriedBranches": {
+        "MODE_SKB_CHINESE_16842752_onlyPasswordFalse_userKeyMinus2": "requested MODE_SKB_ENGLISH_LOWER 34668544 (origin 0041-0044)",
+        "MODE_SKB_SYMBOL1_CN_16908288_onlyPasswordFalse_userKeyMinus2": "requested MODE_SKB_CHINESE 16842752 (origin 004d-0057)"
+      },
+      "saveBoundary": {
+        "origin": "01f6/01fd invoke-direct saveInputMode(requested) when requested != mInputMode && requested != 0",
+        "slice": "test-only InputModeSaveHookAdapter.saveThroughBoundary in stubs/ime-oem main — with an EXACT registration on InputModeSwitcher.saveInputMode(I)V invokes the test-supplied production callback object/method with the LSPlant raw layout [receiver, requestedMode]; without a registration (or wrong Member registration only) the stock saveInputMode(requested) runs unchanged; the boundary is separate from the ImeHookAdapter processKey seam so the stage-031 processKey tests are untouched",
+        "registryOwnership": "the InputModeSaveHookAdapter registry is owned and cleared by the stage-048 switchModeForUserKey chain suite only; the stage-046 backupLeg suite keeps its own separate test-side registry; no mutable statics shared across suites"
+      }
+    },
+    "claim": "ONLY entry FQCN/signature (exact instance member (IZ)I on the OEM com.qinggan.app.qgime.InputModeSwitcher) and connectivity of the mode observable are raised; NOT full OEM method equivalence, NOT CORE11/12, NOT a public positive lifecycle",
+    "declaredAdaptations": [
+      "body is a branch-limited DEX translation, NOT the verbatim full origin body; every unsupported key/mode/flags input fails closed with UnsupportedOperationException (no success stubs for -7/-10)",
+      "omitted origin side effects: saveLastCnInputMode (DEX 13267c, Settings persistence not carried by the slice), prepareToggleStates(true), icon/Environment side effects of the full saveInputMode body, origin Log tracing",
+      "return value: the observed post-save mode is returned instead of the OEM mInputIcon — a declared deviation, never an origin-equivalent return claim",
+      "the public simplified saveInputMode(I)V / inputMode field shape is itself the declared test adaptation of the origin private saveInputMode operating on mInputMode"
+    ],
+    "testEvidence": {
+      "suite": "KeyboardRuOemSwitchModeForUserKeyChainTest (9 leaves: 2 positives via switcher.switchModeForUserKey(-2,false), stock/unhook controls, real wrong-Member registration ignored by the exact-member boundary, descriptor reflection oracle, 3 fail-closed controls)",
+      "priorTests": "35 prior leaves preserved (10 processKey + 4 lifecycle + 8 backupLeg + 5 skbPool + 8 chain leaves carried over with the entry call switched to the instance member); the stage-035 contract runtime slice gate oracle was updated to require the now-present exact member while the production selector still fails closed (QingganIME and further structural leaves absent)"
+    },
+    "status": "host-ci-beta1: green/red host-JVM slice evidence only — NOT full CI contract acceptance"
+  },
+  "stage049OnlyPasswordField": {
+    "member": "com.qinggan.app.qgime.InputModeSwitcher.onlyPassword:Z",
+    "origin": {
+      "dexFlags": "0x0009 PUBLIC STATIC",
+      "initial": false,
+      "evidence": "artifacts-task-045/dex-InputModeSwitcher-fields-static.txt",
+      "apkSha256": "b4ed93c09a9ad42d8630e9628b8ce970a81376bfdb7ab6ede26d82bd513d0a2f"
+    },
+    "mode": "exact-origin-abi-field",
+    "declaredBound": "the OEM password branch is intentionally unsupported by the branch-limited switchModeForUserKey translation: onlyPassword==true fails closed with UnsupportedOperationException before any native-save dispatch, leaving the mode untouched; this is the adapter's declared boundary, NOT a claim that the origin password branch always throws",
+    "testEvidence": {
+      "suite": "KeyboardRuOemSwitchModeForUserKeyChainTest",
+      "leaves": [
+        "onlyPasswordTrueFailsClosedBeforeSaveAndResetRestoresPositive (backup calls=0, dispatchCount=0, mode unchanged; reset-to-false restores the connected SYMBOL1_CN->Chinese->hook-rewrite->English-first positive)",
+        "onlyPasswordFieldIsExactOriginAbiDescriptor (public, static, boolean, initial false, OEM declaring class)"
+      ],
+      "priorLeavesPreserved": "36 carried green without weakening; 38 total"
+    },
+    "status": "host-ci-beta1"
+  }
+}

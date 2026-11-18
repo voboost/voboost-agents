@@ -1,0 +1,1096 @@
+{
+    "schemaVersion": 1,
+    "feature": "launcher-apps",
+    "contracts": [
+        {
+            "id": "qinggan-base-v1",
+            "match": {
+                "allOf": [
+                    {
+                        "package": {
+                            "name": "com.qinggan.app.launcher"
+                        }
+                    },
+                    {
+                        "process": {
+                            "name": "com.qinggan.app.launcher"
+                        }
+                    },
+                    {
+                        "class": {
+                            "name": "com.qinggan.launcher.base.allapp.AllAppDataManager"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.launcher.base.allapp.AllAppDataManager",
+                            "name": "loadData",
+                            "descriptor": "()V"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.launcher.base.allapp.AllAppDataManager",
+                            "name": "reload",
+                            "descriptor": "()V"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.launcher.base.allapp.AllAppDataManager",
+                            "name": "getAllApps",
+                            "descriptor": "(I)Ljava/util/List;"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.launcher.base.utils.AppUtils",
+                            "name": "generateApp",
+                            "descriptor": "(Ljava/lang/String;I)Lcom/qinggan/launcher/base/bean/AppBean;"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.launcher.base.bean.AppBean",
+                            "name": "getPackageName",
+                            "descriptor": "()Ljava/lang/String;"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.launcher.base.bean.AppBean",
+                            "name": "getSubType",
+                            "descriptor": "()Ljava/lang/String;"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.launcher.base.adapter.AllAppAdapter",
+                            "name": "onBindViewHolder",
+                            "descriptor": "(Lcom/qinggan/launcher/base/adapter/AllAppAdapter$AppViewHolder;I)V"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.launcher.base.allapp.AllAppBarView",
+                            "name": "onClick",
+                            "descriptor": "(Landroid/view/View;)V"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.launcher.base.manager.AccountManager",
+                            "name": "getAccountSharedPreferences",
+                            "descriptor": "()Landroid/content/SharedPreferences;"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.launcher.base.manager.AccountManager",
+                            "name": "reLoad",
+                            "descriptor": "()V"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.launcher.base.utils.AppLauncher",
+                            "name": "startApp",
+                            "descriptor": "(Landroid/content/Context;Landroid/content/Intent;I)V"
+                        }
+                    },
+                    {
+                        "not": {
+                            "class": {
+                                "name": "com.qinggan.app.launcher.widget.AllAppBarView"
+                            }
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.theme.SkinResourceManager",
+                            "name": "getColor",
+                            "descriptor": "(I)I"
+                        }
+                    },
+                    {
+                        "resource": {
+                            "package": "com.qinggan.app.launcher",
+                            "type": "color",
+                            "name": "bubble_text_color"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.launcher.base.allapp.AllAppDataManager",
+                            "name": "swapApp",
+                            "descriptor": "(III)V"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.launcher.base.bean.AppBean",
+                            "name": "getNameRes",
+                            "descriptor": "()I"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.launcher.base.bean.AppBean",
+                            "name": "getAppBeans",
+                            "descriptor": "()Ljava/util/List;"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.launcher.base.allapp.AllAppBarView",
+                            "name": "initApps",
+                            "descriptor": "(I)V"
+                        }
+                    },
+                    {
+                        "field": {
+                            "owner": "com.qinggan.launcher.base.allapp.AllAppBarView",
+                            "name": "mAppBeans",
+                            "descriptor": "Ljava/util/List;"
+                        }
+                    },
+                    {
+                        "field": {
+                            "owner": "com.qinggan.launcher.base.allapp.AllAppBarView",
+                            "name": "mAllAppAdapter",
+                            "descriptor": "Lcom/qinggan/launcher/base/adapter/AllAppAdapter;"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "androidx.recyclerview.widget.RecyclerView$Adapter",
+                            "name": "notifyDataSetChanged",
+                            "descriptor": "()V"
+                        }
+                    }
+                ]
+            },
+            "semantics": {},
+            "reads": {},
+            "actions": {},
+            "verification": {},
+            "bindings": {
+                "class-manager": {
+                    "class": {
+                        "name": "com.qinggan.launcher.base.allapp.AllAppDataManager"
+                    }
+                },
+                "class-shared-preferences": {
+                    "class": {
+                        "name": "android.content.SharedPreferences"
+                    }
+                },
+                "class-app-bean": {
+                    "class": {
+                        "name": "com.qinggan.launcher.base.bean.AppBean"
+                    }
+                },
+                "class-app-utils": {
+                    "class": {
+                        "name": "com.qinggan.launcher.base.utils.AppUtils"
+                    }
+                },
+                "class-adapter": {
+                    "class": {
+                        "name": "com.qinggan.launcher.base.adapter.AllAppAdapter"
+                    }
+                },
+                "class-holder": {
+                    "class": {
+                        "name": "com.qinggan.launcher.base.adapter.AllAppAdapter$AppViewHolder"
+                    }
+                },
+                "class-recycler-holder": {
+                    "class": {
+                        "name": "androidx.recyclerview.widget.RecyclerView$ViewHolder"
+                    }
+                },
+                "class-view": {
+                    "class": {
+                        "name": "android.view.View"
+                    }
+                },
+                "class-text-view": {
+                    "class": {
+                        "name": "android.widget.TextView"
+                    }
+                },
+                "class-bar": {
+                    "class": {
+                        "name": "com.qinggan.launcher.base.allapp.AllAppBarView"
+                    }
+                },
+                "class-constants": {
+                    "class": {
+                        "name": "com.qinggan.launcher.base.utils.ConstUtils"
+                    }
+                },
+                "class-account": {
+                    "class": {
+                        "name": "com.qinggan.launcher.base.manager.AccountManager"
+                    }
+                },
+                "class-account-info": {
+                    "class": {
+                        "name": "com.qinggan.account.AccountInfoBean"
+                    }
+                },
+                "class-launcher": {
+                    "class": {
+                        "name": "com.qinggan.launcher.base.utils.AppLauncher"
+                    }
+                },
+                "class-context": {
+                    "class": {
+                        "name": "android.content.Context"
+                    }
+                },
+                "class-intent": {
+                    "class": {
+                        "name": "android.content.Intent"
+                    }
+                },
+                "manager-load-data": {
+                    "method": {
+                        "owner": "com.qinggan.launcher.base.allapp.AllAppDataManager",
+                        "name": "loadData",
+                        "descriptor": "()V"
+                    }
+                },
+                "manager-reload": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.launcher.base.allapp.AllAppDataManager",
+                        "name": "reload",
+                        "descriptor": "()V"
+                    }
+                },
+                "manager-get-all-apps": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.launcher.base.allapp.AllAppDataManager",
+                        "name": "getAllApps",
+                        "descriptor": "(I)Ljava/util/List;"
+                    }
+                },
+                "factory-generate-app": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.launcher.base.utils.AppUtils",
+                        "name": "generateApp",
+                        "descriptor": "(Ljava/lang/String;I)Lcom/qinggan/launcher/base/bean/AppBean;"
+                    }
+                },
+                "bean-constructor": {
+                    "constructor": {
+                        "owner": "com.qinggan.launcher.base.bean.AppBean",
+                        "descriptor": "(IILjava/lang/String;)V"
+                    }
+                },
+                "bean-get-package-name": {
+                    "method": {
+                        "owner": "com.qinggan.launcher.base.bean.AppBean",
+                        "name": "getPackageName",
+                        "descriptor": "()Ljava/lang/String;"
+                    }
+                },
+                "bean-get-type": {
+                    "method": {
+                        "owner": "com.qinggan.launcher.base.bean.AppBean",
+                        "name": "getType",
+                        "descriptor": "()I"
+                    }
+                },
+                "bean-get-sub-type": {
+                    "method": {
+                        "owner": "com.qinggan.launcher.base.bean.AppBean",
+                        "name": "getSubType",
+                        "descriptor": "()Ljava/lang/String;"
+                    }
+                },
+                "bean-set-sub-type": {
+                    "method": {
+                        "owner": "com.qinggan.launcher.base.bean.AppBean",
+                        "name": "setSubType",
+                        "descriptor": "(Ljava/lang/String;)V"
+                    }
+                },
+                "adapter-beans": {
+                    "field": {
+                        "owner": "com.qinggan.launcher.base.adapter.AllAppAdapter",
+                        "namePolicy": "ignore",
+                        "descriptor": "Ljava/util/List;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "adapter-bind-two": {
+                    "method": {
+                        "owner": "com.qinggan.launcher.base.adapter.AllAppAdapter",
+                        "name": "onBindViewHolder",
+                        "descriptor": "(Lcom/qinggan/launcher/base/adapter/AllAppAdapter$AppViewHolder;I)V"
+                    }
+                },
+                "adapter-bind-three": {
+                    "method": {
+                        "owner": "com.qinggan.launcher.base.adapter.AllAppAdapter",
+                        "name": "onBindViewHolder",
+                        "descriptor": "(Lcom/qinggan/launcher/base/adapter/AllAppAdapter$AppViewHolder;ILjava/util/List;)V"
+                    }
+                },
+                "adapter-bind-erased-two": {
+                    "method": {
+                        "owner": "com.qinggan.launcher.base.adapter.AllAppAdapter",
+                        "name": "onBindViewHolder",
+                        "descriptor": "(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V"
+                    }
+                },
+                "adapter-bind-erased-three": {
+                    "method": {
+                        "owner": "com.qinggan.launcher.base.adapter.AllAppAdapter",
+                        "name": "onBindViewHolder",
+                        "descriptor": "(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;ILjava/util/List;)V"
+                    }
+                },
+                "holder-item-view": {
+                    "field": {
+                        "owner": "androidx.recyclerview.widget.RecyclerView$ViewHolder",
+                        "name": "itemView",
+                        "descriptor": "Landroid/view/View;"
+                    }
+                },
+                "holder-icon-view": {
+                    "field": {
+                        "owner": "com.qinggan.launcher.base.adapter.AllAppAdapter$AppViewHolder",
+                        "namePolicy": "ignore",
+                        "descriptor": "Landroid/view/View;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "holder-name-view": {
+                    "field": {
+                        "owner": "com.qinggan.launcher.base.adapter.AllAppAdapter$AppViewHolder",
+                        "namePolicy": "ignore",
+                        "descriptor": "Landroid/widget/TextView;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "bar-on-click": {
+                    "method": {
+                        "owner": "com.qinggan.launcher.base.allapp.AllAppBarView",
+                        "name": "onClick",
+                        "descriptor": "(Landroid/view/View;)V"
+                    }
+                },
+                "bar-screen-id": {
+                    "field": {
+                        "owner": "com.qinggan.launcher.base.allapp.AllAppBarView",
+                        "name": "mScreenId",
+                        "descriptor": "I"
+                    }
+                },
+                "constants-all-apps": {
+                    "staticStringConstant": {
+                        "owner": "com.qinggan.launcher.base.utils.ConstUtils",
+                        "name": "ALL_APPS",
+                        "descriptor": "Ljava/lang/String;",
+                        "equals": "all_apps"
+                    }
+                },
+                "constants-second-all-apps": {
+                    "staticStringConstant": {
+                        "owner": "com.qinggan.launcher.base.utils.ConstUtils",
+                        "name": "SECOND_ALL_APPS",
+                        "descriptor": "Ljava/lang/String;",
+                        "equals": "second_all_apps"
+                    }
+                },
+                "account-preferences": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.launcher.base.manager.AccountManager",
+                        "name": "getAccountSharedPreferences",
+                        "descriptor": "()Landroid/content/SharedPreferences;"
+                    }
+                },
+                "account-info": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.launcher.base.manager.AccountManager",
+                        "name": "getAccountInfo",
+                        "descriptor": "()Lcom/qinggan/account/AccountInfoBean;"
+                    }
+                },
+                "account-id": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.launcher.base.manager.AccountManager",
+                        "name": "getAccountId",
+                        "descriptor": "(Lcom/qinggan/account/AccountInfoBean;)Ljava/lang/String;"
+                    }
+                },
+                "account-update": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.launcher.base.manager.AccountManager",
+                        "name": "updateAccount",
+                        "descriptor": "(Ljava/lang/String;)V"
+                    }
+                },
+                "account-reload": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.launcher.base.manager.AccountManager",
+                        "name": "reLoad",
+                        "descriptor": "()V"
+                    }
+                },
+                "launcher-start-app": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.launcher.base.utils.AppLauncher",
+                        "name": "startApp",
+                        "descriptor": "(Landroid/content/Context;Landroid/content/Intent;I)V"
+                    }
+                },
+                "class-theme": {
+                    "class": {
+                        "name": "com.qinggan.theme.SkinResourceManager"
+                    }
+                },
+                "theme-instance": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.theme.SkinResourceManager",
+                        "name": "getInstance",
+                        "descriptor": "(Landroid/content/Context;)Lcom/qinggan/theme/SkinResourceManager;"
+                    }
+                },
+                "theme-drawable": {
+                    "method": {
+                        "owner": "com.qinggan.theme.SkinResourceManager",
+                        "name": "getDrawable",
+                        "descriptor": "(I)Landroid/graphics/drawable/Drawable;"
+                    }
+                },
+                "bean-get-icon": {
+                    "method": {
+                        "owner": "com.qinggan.launcher.base.bean.AppBean",
+                        "name": "getIcon",
+                        "descriptor": "()I"
+                    }
+                },
+                "theme-manager-instance": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.theme.ThemeManager",
+                        "name": "getInstance",
+                        "descriptor": "(Landroid/content/Context;)Lcom/qinggan/theme/ThemeManager;"
+                    }
+                },
+                "theme-current-title": {
+                    "method": {
+                        "owner": "com.qinggan.theme.ThemeManager",
+                        "name": "getCurrentThemeTitle",
+                        "descriptor": "()Ljava/lang/String;"
+                    }
+                },
+                "theme-default-instance": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.theme.SkinPackageManager",
+                        "name": "getInstance",
+                        "descriptor": "(Landroid/content/Context;)Lcom/qinggan/theme/SkinPackageManager;"
+                    }
+                },
+                "theme-default-resources": {
+                    "field": {
+                        "owner": "com.qinggan.theme.SkinPackageManager",
+                        "name": "mResources",
+                        "descriptor": "Landroid/content/res/Resources;"
+                    }
+                },
+                "theme-simple-instance": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.theme.SportSkinPackageManager",
+                        "name": "getInstance",
+                        "descriptor": "(Landroid/content/Context;)Lcom/qinggan/theme/SportSkinPackageManager;"
+                    }
+                },
+                "theme-simple-resources": {
+                    "field": {
+                        "owner": "com.qinggan.theme.SportSkinPackageManager",
+                        "name": "mSportResources",
+                        "descriptor": "Landroid/content/res/Resources;"
+                    }
+                },
+                "theme-golden-instance": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.theme.GoldenSkinPackageManager",
+                        "name": "getInstance",
+                        "descriptor": "(Landroid/content/Context;)Lcom/qinggan/theme/GoldenSkinPackageManager;"
+                    }
+                },
+                "theme-golden-resources": {
+                    "field": {
+                        "owner": "com.qinggan.theme.GoldenSkinPackageManager",
+                        "name": "mGoldenResources",
+                        "descriptor": "Landroid/content/res/Resources;"
+                    }
+                },
+                "theme-resources-ready": {
+                    "method": {
+                        "owner": "com.qinggan.theme.SkinQGApplication",
+                        "name": "changeSkin",
+                        "descriptor": "()V"
+                    }
+                },
+                "theme-color": {
+                    "method": {
+                        "owner": "com.qinggan.theme.SkinResourceManager",
+                        "name": "getColor",
+                        "descriptor": "(I)I"
+                    }
+                },
+                "manager-swap": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.launcher.base.allapp.AllAppDataManager",
+                        "name": "swapApp",
+                        "descriptor": "(III)V"
+                    }
+                },
+                "bean-get-name-res": {
+                    "method": {
+                        "owner": "com.qinggan.launcher.base.bean.AppBean",
+                        "name": "getNameRes",
+                        "descriptor": "()I"
+                    }
+                },
+                "bean-get-app-beans": {
+                    "method": {
+                        "owner": "com.qinggan.launcher.base.bean.AppBean",
+                        "name": "getAppBeans",
+                        "descriptor": "()Ljava/util/List;"
+                    }
+                },
+                "bar-init-apps": {
+                    "method": {
+                        "owner": "com.qinggan.launcher.base.allapp.AllAppBarView",
+                        "name": "initApps",
+                        "descriptor": "(I)V"
+                    }
+                },
+                "bar-beans": {
+                    "field": {
+                        "owner": "com.qinggan.launcher.base.allapp.AllAppBarView",
+                        "name": "mAppBeans",
+                        "descriptor": "Ljava/util/List;"
+                    }
+                },
+                "bar-adapter": {
+                    "field": {
+                        "owner": "com.qinggan.launcher.base.allapp.AllAppBarView",
+                        "name": "mAllAppAdapter",
+                        "descriptor": "Lcom/qinggan/launcher/base/adapter/AllAppAdapter;"
+                    }
+                },
+                "adapter-notify-data-set-changed": {
+                    "method": {
+                        "owner": "androidx.recyclerview.widget.RecyclerView$Adapter",
+                        "name": "notifyDataSetChanged",
+                        "descriptor": "()V"
+                    }
+                }
+            }
+        },
+        {
+            "id": "qinggan-nxp-v1",
+            "match": {
+                "allOf": [
+                    {
+                        "package": {
+                            "name": "com.qinggan.app.launcher"
+                        }
+                    },
+                    {
+                        "process": {
+                            "name": "com.qinggan.app.launcher"
+                        }
+                    },
+                    {
+                        "class": {
+                            "name": "com.qinggan.app.launcher.widget.AllAppBarView"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.launcher.widget.AllAppBarView",
+                            "name": "initApps",
+                            "descriptor": "(I)V"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.launcher.widget.AllAppBarView",
+                            "name": "reLoad",
+                            "descriptor": "(I)V"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.launcher.allapp.AllAppBar",
+                            "name": "onClick",
+                            "descriptor": "(Landroid/view/View;)V"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.app.launcher.utils.AppUtils",
+                            "name": "generateApp",
+                            "descriptor": "(Ljava/lang/String;I)Lcom/qinggan/app/launcher/bean/AppBean;"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.launcher.bean.AppBean",
+                            "name": "getPackageName",
+                            "descriptor": "()Ljava/lang/String;"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.launcher.bean.AppBean",
+                            "name": "getSubType",
+                            "descriptor": "()Ljava/lang/String;"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.launcher.adapter.AllAppAdapter",
+                            "name": "onBindViewHolder",
+                            "descriptor": "(Lcom/qinggan/app/launcher/adapter/AllAppAdapter$AppViewHolder;I)V"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.app.launcher.manager.AccountManager",
+                            "name": "getAccountSharedPreferences",
+                            "descriptor": "()Landroid/content/SharedPreferences;"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.app.launcher.manager.AccountManager",
+                            "name": "reLoad",
+                            "descriptor": "()V"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.app.launcher.utils.AppLauncher",
+                            "name": "startActivity",
+                            "descriptor": "(Landroid/content/Context;Landroid/content/Intent;I)V"
+                        }
+                    },
+                    {
+                        "not": {
+                            "class": {
+                                "name": "com.qinggan.launcher.base.allapp.AllAppDataManager"
+                            }
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.theme.SkinResourceManager",
+                            "name": "getColor",
+                            "descriptor": "(I)I"
+                        }
+                    },
+                    {
+                        "resource": {
+                            "package": "com.qinggan.app.launcher",
+                            "type": "color",
+                            "name": "bubble_text_color"
+                        }
+                    }
+                ]
+            },
+            "semantics": {},
+            "reads": {},
+            "actions": {},
+            "verification": {},
+            "bindings": {
+                "class-shared-preferences": {
+                    "class": {
+                        "name": "android.content.SharedPreferences"
+                    }
+                },
+                "class-app-bean": {
+                    "class": {
+                        "name": "com.qinggan.app.launcher.bean.AppBean"
+                    }
+                },
+                "class-app-utils": {
+                    "class": {
+                        "name": "com.qinggan.app.launcher.utils.AppUtils"
+                    }
+                },
+                "class-adapter": {
+                    "class": {
+                        "name": "com.qinggan.app.launcher.adapter.AllAppAdapter"
+                    }
+                },
+                "class-holder": {
+                    "class": {
+                        "name": "com.qinggan.app.launcher.adapter.AllAppAdapter$AppViewHolder"
+                    }
+                },
+                "class-recycler-holder": {
+                    "class": {
+                        "name": "androidx.recyclerview.widget.RecyclerView$ViewHolder"
+                    }
+                },
+                "class-view": {
+                    "class": {
+                        "name": "android.view.View"
+                    }
+                },
+                "class-text-view": {
+                    "class": {
+                        "name": "android.widget.TextView"
+                    }
+                },
+                "class-bar-view": {
+                    "class": {
+                        "name": "com.qinggan.app.launcher.widget.AllAppBarView"
+                    }
+                },
+                "class-bar": {
+                    "class": {
+                        "name": "com.qinggan.app.launcher.allapp.AllAppBar"
+                    }
+                },
+                "class-constants": {
+                    "class": {
+                        "name": "com.qinggan.app.launcher.utils.ConstUtils"
+                    }
+                },
+                "class-account": {
+                    "class": {
+                        "name": "com.qinggan.app.launcher.manager.AccountManager"
+                    }
+                },
+                "class-account-info": {
+                    "class": {
+                        "name": "com.qinggan.account.AccountInfoBean"
+                    }
+                },
+                "class-launcher": {
+                    "class": {
+                        "name": "com.qinggan.app.launcher.utils.AppLauncher"
+                    }
+                },
+                "class-context": {
+                    "class": {
+                        "name": "android.content.Context"
+                    }
+                },
+                "class-intent": {
+                    "class": {
+                        "name": "android.content.Intent"
+                    }
+                },
+                "nxp-init-apps": {
+                    "method": {
+                        "owner": "com.qinggan.app.launcher.widget.AllAppBarView",
+                        "name": "initApps",
+                        "descriptor": "(I)V"
+                    }
+                },
+                "nxp-reload": {
+                    "method": {
+                        "owner": "com.qinggan.app.launcher.widget.AllAppBarView",
+                        "name": "reLoad",
+                        "descriptor": "(I)V"
+                    }
+                },
+                "nxp-beans": {
+                    "field": {
+                        "owner": "com.qinggan.app.launcher.widget.AllAppBarView",
+                        "namePolicy": "ignore",
+                        "descriptor": "Ljava/util/List;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "nxp-preferences": {
+                    "field": {
+                        "owner": "com.qinggan.app.launcher.widget.AllAppBarView",
+                        "namePolicy": "ignore",
+                        "descriptor": "Landroid/content/SharedPreferences;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "nxp-view-screen-id": {
+                    "field": {
+                        "owner": "com.qinggan.app.launcher.widget.AllAppBarView",
+                        "namePolicy": "ignore",
+                        "descriptor": "I",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "factory-generate-app": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.app.launcher.utils.AppUtils",
+                        "name": "generateApp",
+                        "descriptor": "(Ljava/lang/String;I)Lcom/qinggan/app/launcher/bean/AppBean;"
+                    }
+                },
+                "bean-constructor": {
+                    "constructor": {
+                        "owner": "com.qinggan.app.launcher.bean.AppBean",
+                        "descriptor": "(IILjava/lang/String;)V"
+                    }
+                },
+                "bean-get-package-name": {
+                    "method": {
+                        "owner": "com.qinggan.app.launcher.bean.AppBean",
+                        "name": "getPackageName",
+                        "descriptor": "()Ljava/lang/String;"
+                    }
+                },
+                "bean-get-type": {
+                    "method": {
+                        "owner": "com.qinggan.app.launcher.bean.AppBean",
+                        "name": "getType",
+                        "descriptor": "()I"
+                    }
+                },
+                "bean-get-sub-type": {
+                    "method": {
+                        "owner": "com.qinggan.app.launcher.bean.AppBean",
+                        "name": "getSubType",
+                        "descriptor": "()Ljava/lang/String;"
+                    }
+                },
+                "bean-set-sub-type": {
+                    "method": {
+                        "owner": "com.qinggan.app.launcher.bean.AppBean",
+                        "name": "setSubType",
+                        "descriptor": "(Ljava/lang/String;)V"
+                    }
+                },
+                "adapter-beans": {
+                    "field": {
+                        "owner": "com.qinggan.app.launcher.adapter.AllAppAdapter",
+                        "namePolicy": "ignore",
+                        "descriptor": "Ljava/util/List;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [
+                            "private"
+                        ],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "adapter-bind-two": {
+                    "method": {
+                        "owner": "com.qinggan.app.launcher.adapter.AllAppAdapter",
+                        "name": "onBindViewHolder",
+                        "descriptor": "(Lcom/qinggan/app/launcher/adapter/AllAppAdapter$AppViewHolder;I)V"
+                    }
+                },
+                "adapter-bind-three": {
+                    "method": {
+                        "owner": "com.qinggan.app.launcher.adapter.AllAppAdapter",
+                        "name": "onBindViewHolder",
+                        "descriptor": "(Lcom/qinggan/app/launcher/adapter/AllAppAdapter$AppViewHolder;ILjava/util/List;)V"
+                    }
+                },
+                "adapter-bind-erased-two": {
+                    "method": {
+                        "owner": "com.qinggan.app.launcher.adapter.AllAppAdapter",
+                        "name": "onBindViewHolder",
+                        "descriptor": "(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V"
+                    }
+                },
+                "adapter-bind-erased-three": {
+                    "method": {
+                        "owner": "com.qinggan.app.launcher.adapter.AllAppAdapter",
+                        "name": "onBindViewHolder",
+                        "descriptor": "(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;ILjava/util/List;)V"
+                    }
+                },
+                "holder-item-view": {
+                    "field": {
+                        "owner": "androidx.recyclerview.widget.RecyclerView$ViewHolder",
+                        "name": "itemView",
+                        "descriptor": "Landroid/view/View;"
+                    }
+                },
+                "holder-icon-view": {
+                    "field": {
+                        "owner": "com.qinggan.app.launcher.adapter.AllAppAdapter$AppViewHolder",
+                        "namePolicy": "ignore",
+                        "descriptor": "Landroid/view/View;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "holder-name-view": {
+                    "field": {
+                        "owner": "com.qinggan.app.launcher.adapter.AllAppAdapter$AppViewHolder",
+                        "namePolicy": "ignore",
+                        "descriptor": "Landroid/widget/TextView;",
+                        "hierarchy": "declared",
+                        "requiredModifiers": [],
+                        "forbiddenModifiers": [
+                            "static"
+                        ],
+                        "requireUnique": true
+                    }
+                },
+                "bar-on-click": {
+                    "method": {
+                        "owner": "com.qinggan.app.launcher.allapp.AllAppBar",
+                        "name": "onClick",
+                        "descriptor": "(Landroid/view/View;)V"
+                    }
+                },
+                "bar-screen-id": {
+                    "field": {
+                        "owner": "com.qinggan.app.launcher.allapp.AllAppBar",
+                        "name": "mScreenId",
+                        "descriptor": "I"
+                    }
+                },
+                "constants-all-apps": {
+                    "staticStringConstant": {
+                        "owner": "com.qinggan.app.launcher.utils.ConstUtils",
+                        "name": "ALL_APPS",
+                        "descriptor": "Ljava/lang/String;",
+                        "equals": "all_apps"
+                    }
+                },
+                "constants-second-all-apps": {
+                    "staticStringConstant": {
+                        "owner": "com.qinggan.app.launcher.utils.ConstUtils",
+                        "name": "SECOND_ALL_APPS",
+                        "descriptor": "Ljava/lang/String;",
+                        "equals": "second_all_apps"
+                    }
+                },
+                "account-preferences": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.app.launcher.manager.AccountManager",
+                        "name": "getAccountSharedPreferences",
+                        "descriptor": "()Landroid/content/SharedPreferences;"
+                    }
+                },
+                "account-info": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.app.launcher.manager.AccountManager",
+                        "name": "getAccountInfo",
+                        "descriptor": "()Lcom/qinggan/account/AccountInfoBean;"
+                    }
+                },
+                "account-id": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.app.launcher.manager.AccountManager",
+                        "name": "getAccountId",
+                        "descriptor": "(Lcom/qinggan/account/AccountInfoBean;)Ljava/lang/String;"
+                    }
+                },
+                "account-update": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.app.launcher.manager.AccountManager",
+                        "name": "updateAccount",
+                        "descriptor": "(Ljava/lang/String;)V"
+                    }
+                },
+                "account-reload": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.app.launcher.manager.AccountManager",
+                        "name": "reLoad",
+                        "descriptor": "()V"
+                    }
+                },
+                "launcher-start-app": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.app.launcher.utils.AppLauncher",
+                        "name": "startActivity",
+                        "descriptor": "(Landroid/content/Context;Landroid/content/Intent;I)V"
+                    }
+                },
+                "class-theme": {
+                    "class": {
+                        "name": "com.qinggan.theme.SkinResourceManager"
+                    }
+                },
+                "theme-instance": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.theme.SkinResourceManager",
+                        "name": "getInstance",
+                        "descriptor": "(Landroid/content/Context;)Lcom/qinggan/theme/SkinResourceManager;"
+                    }
+                },
+                "theme-drawable": {
+                    "method": {
+                        "owner": "com.qinggan.theme.SkinResourceManager",
+                        "name": "getDrawable",
+                        "descriptor": "(I)Landroid/graphics/drawable/Drawable;"
+                    }
+                },
+                "bean-get-icon": {
+                    "method": {
+                        "owner": "com.qinggan.app.launcher.bean.AppBean",
+                        "name": "getIcon",
+                        "descriptor": "()I"
+                    }
+                },
+                "theme-color": {
+                    "method": {
+                        "owner": "com.qinggan.theme.SkinResourceManager",
+                        "name": "getColor",
+                        "descriptor": "(I)I"
+                    }
+                }
+            }
+        }
+    ]
+}

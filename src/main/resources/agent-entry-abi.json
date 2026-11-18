@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "coreClass": "ru.voboost.agents.AgentEntry",
+  "registerMethod": {"name": "registerModule", "descriptor": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/ClassLoader;)V", "invocation": "public-static"},
+  "registerArtifactMethod": {"name": "registerArtifact", "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V", "invocation": "public-static"},
+  "registerExecutorMethod": {"name": "registerExecutor", "descriptor": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/ClassLoader;)V", "invocation": "public-static"},
+  "registerGenerationMethod": {"name": "registerGeneration", "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V", "invocation": "public-static"},
+  "initMethod": {"name": "init", "descriptor": "(Ljava/lang/String;)V", "invocation": "public-static"},
+  "initArgument": "confirmed desired JSON supplied through the bound process pipe",
+  "registrationOrder": "catalog-order-then-id",
+  "duplicatePolicy": "reject",
+  "lateRegistrationPolicy": "reject-after-init"
+}

@@ -1,0 +1,49 @@
+{
+    "id": "launcher",
+    "startupPriority": "applications",
+    "category": "interface",
+    "status": "stable",
+    "order": 3,
+    "class": "ru.voboost.agents.launcher.apps.LauncherAgent",
+    "target": [
+        "com.qinggan.app.launcher",
+        "com.qinggan.app.setting",
+        "system_server",
+        "com.qinggan.systemservice"
+    ],
+    "activation": {
+        "type": "checkbox",
+        "default": false
+    },
+    "title": {
+        "en": "Launcher",
+        "ru": "Лаунчер",
+        "zh": "启动器"
+    },
+    "description": {
+        "en": "Shows your apps on the home screen, keeps their icon order and manages application windows.",
+        "ru": "Показывает ваши приложения на главном экране, сохраняет порядок значков и управляет окнами приложений.",
+        "zh": "在主屏幕显示您的应用、保留图标顺序并管理应用窗口。"
+    },
+    "applicability": {
+        "chip": [
+            "8155",
+            "nxp"
+        ],
+        "vehicle": [
+            "free",
+            "dreamer"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china"
+        ]
+    }
+}

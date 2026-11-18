@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "authority": "User-reviewed current voboost-components working tree",
+  "sourceRoot": "/Users/vitaly/voboost/voboost-components",
+  "sources": {
+    "section": {
+      "path": "src/main/java/ru/voboost/components/section/Section.java",
+      "snapshot": "sources/section.java.txt",
+      "sha256": "44d4d785a08899d3ebb6ea04718daa254dd35495aaa1d6082859aaa48ebb48d5"
+    },
+    "section_theme": {
+      "path": "src/main/java/ru/voboost/components/section/SectionTheme.java",
+      "snapshot": "sources/section_theme.java.txt",
+      "sha256": "403faef029207c1b15dd14bdb735a449ac15e3bfb02bdb608899be95b911c83e"
+    },
+    "panel_theme": {
+      "path": "src/main/java/ru/voboost/components/panel/PanelTheme.java",
+      "snapshot": "sources/panel_theme.java.txt",
+      "sha256": "84b2c7511b183b4758c756866271007c6fd1af645d09d3799543689da2ae4af1"
+    },
+    "radio_theme": {
+      "path": "src/main/java/ru/voboost/components/radio/RadioTheme.java",
+      "snapshot": "sources/radio_theme.java.txt",
+      "sha256": "1f07b4d9129ece53a0362974c0c08443fbfe8ab17fe7533540042a058233453a"
+    },
+    "radio": {
+      "path": "src/main/java/ru/voboost/components/radio/Radio.java",
+      "snapshot": "sources/radio.java.txt",
+      "sha256": "2f52de92f698eec070c333b6a8f2a5af0c40479c84fa7dfad802c25b75c897b0"
+    },
+    "checkbox_theme": {
+      "path": "src/main/java/ru/voboost/components/checkbox/CheckboxTheme.java",
+      "snapshot": "sources/checkbox_theme.java.txt",
+      "sha256": "46b3072822dae3f19e7f827c31383b37ad3e5044b6ea0341c0ff5297839dad12"
+    },
+    "button_theme": {
+      "path": "src/main/java/ru/voboost/components/button/ButtonTheme.java",
+      "snapshot": "sources/button_theme.java.txt",
+      "sha256": "8aa5ced35c0578d89613960d6d03a5c32a54beb3b2ee8e70c93e1e1ec6568056"
+    },
+    "button": {
+      "path": "src/main/java/ru/voboost/components/button/Button.java",
+      "snapshot": "sources/button.java.txt",
+      "sha256": "5ef7f29ddda65deabc943b8aeab771290c4663a67bffdc0a0efcccf3001f68d6"
+    },
+    "radio_demo": {
+      "path": "src/demo-pixel/java/ru/voboost/components/demo/pixel/MainActivity.java",
+      "snapshot": "sources/radio_demo.java.txt",
+      "sha256": "4421b50a83321a89cfaf37b03526c516be6966b46db50b9c5fcec44fa71c272d"
+    }
+  }
+}

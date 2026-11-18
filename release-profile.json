@@ -1,0 +1,24 @@
+{
+    "schemaVersion": 1,
+    "stableAgents": [
+        "settings",
+        "font-cyrillic",
+        "keyboard-ru",
+        "keyboard-en",
+        "launcher",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning",
+        "phone",
+        "media-apps",
+        "media-popup-external-apps",
+        "steering-media-app-switcher",
+        "steering-media-session",
+        "settings-engineering-menu",
+        "login-activation-skip",
+        "vehicle-display-auto-lift",
+        "vehicle-drive-outing",
+        "i18n-ru",
+        "i18n-en"
+    ],
+    "developmentCandidates": []
+}

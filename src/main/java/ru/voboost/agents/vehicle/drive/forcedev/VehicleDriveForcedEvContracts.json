@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 1,
+  "feature": "vehicle-drive-forced-ev",
+  "contracts": [
+    {
+      "id": "free-ui-intent-v1",
+      "bindings": {
+        "intent-click": {
+          "method": {
+            "owner": "com.qinggan.app.vehiclesetting.fragments.drivepreference.DrivePreferenceFragment",
+            "name": "onHintSwitchClick",
+            "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)V"
+          }
+        },
+        "intent-write": {
+          "method": {
+            "owner": "com.qinggan.canbus.CanBusManager",
+            "name": "setVehicleState",
+            "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)I"
+          }
+        },
+        "intent-state": {
+          "staticField": {
+            "owner": "com.qinggan.canbus.DFVehicleState",
+            "name": "IVI_SOC_MODESET",
+            "descriptor": "Lcom/qinggan/canbus/VehicleState;"
+          }
+        },
+        "event-publish": {
+          "method": {
+            "owner": "com.qinggan.bus.QGBus",
+            "name": "publish",
+            "descriptor": "(Lcom/qinggan/bus/QGBusEvent;)V"
+          }
+        },
+        "event-type-get": {
+          "method": {
+            "owner": "com.qinggan.bus.QGBusEvent",
+            "name": "getEventType",
+            "descriptor": "()Ljava/lang/String;"
+          }
+        },
+        "intent-off-value": {
+          "staticConstant": {
+            "owner": "com.qinggan.canbus.DFVehicleState",
+            "name": "IVI_SOC_EVMODE",
+            "descriptor": "I",
+            "equals": 2
+          }
+        },
+        "electric-callback": {
+          "method": {
+            "owner": "com.qinggan.app.vehiclesetting.databinding.FragmentDrivePreferenceBindingImpl",
+            "name": "_internalCallbackOnClick",
+            "descriptor": "(ILandroid/view/View;)V"
+          }
+        },
+        "electric-view-electric": {
+          "field": {
+            "owner": "com.qinggan.app.vehiclesetting.databinding.FragmentDrivePreferenceBinding",
+            "name": "fragmentRadioButtonPowerModeElectric",
+            "descriptor": "Landroid/widget/RadioButton;"
+          }
+        },
+        "electric-view-fuel": {
+          "field": {
+            "owner": "com.qinggan.app.vehiclesetting.databinding.FragmentDrivePreferenceBinding",
+            "name": "fragmentRadioButtonPowerModeFuel",
+            "descriptor": "Landroid/widget/RadioButton;"
+          }
+        },
+        "electric-view-intelligence": {
+          "field": {
+            "owner": "com.qinggan.app.vehiclesetting.databinding.FragmentDrivePreferenceBinding",
+            "name": "fragmentRadioButtonPowerModeIntelligence",
+            "descriptor": "Landroid/widget/RadioButton;"
+          }
+        },
+        "electric-view-save": {
+          "field": {
+            "owner": "com.qinggan.app.vehiclesetting.databinding.FragmentDrivePreferenceBinding",
+            "name": "fragmentRadioButtonPowerModeSave",
+            "descriptor": "Landroid/widget/RadioButton;"
+          }
+        },
+        "electric-data": {
+          "method": {
+            "owner": "com.qinggan.app.vehiclesetting.databinding.FragmentDrivePreferenceBinding",
+            "name": "getDriveData",
+            "descriptor": "()Lcom/qinggan/app/vehiclesetting/fragments/drivepreference/DrivePreferenceData;"
+          }
+        },
+        "electric-mode": {
+          "method": {
+            "owner": "com.qinggan.app.vehiclesetting.fragments.drivepreference.DrivePreferenceData",
+            "name": "setPowerMode",
+            "descriptor": "(I)V"
+          }
+        },
+        "electric-force": {
+          "method": {
+            "owner": "com.qinggan.app.vehiclesetting.fragments.drivepreference.DrivePreferenceData",
+            "name": "setEvForce",
+            "descriptor": "(Z)V"
+          }
+        },
+        "electric-tool": {
+          "staticField": {
+            "owner": "com.qinggan.app.basevehiclesetting.canbustools.CanBusTool",
+            "name": "instance",
+            "descriptor": "Lcom/qinggan/app/basevehiclesetting/canbustools/CanBusTool;"
+          }
+        },
+        "electric-readback": {
+          "method": {
+            "owner": "com.qinggan.app.basevehiclesetting.canbustools.CanBusTool",
+            "name": "backAfterThree",
+            "descriptor": "(Lcom/qinggan/canbus/VehicleState;)V"
+          }
+        },
+        "electric-fragment": {
+          "method": {
+            "owner": "com.qinggan.app.vehiclesetting.databinding.FragmentDrivePreferenceBinding",
+            "name": "getFragment",
+            "descriptor": "()Lcom/qinggan/app/vehiclesetting/fragments/drivepreference/DrivePreferenceFragment;"
+          }
+        },
+        "electric-picture": {
+          "method": {
+            "owner": "com.qinggan.app.vehiclesetting.fragments.drivepreference.DrivePreferenceFragment",
+            "name": "setPowerModePic",
+            "descriptor": "(I)V"
+          }
+        },
+        "electric-show": {
+          "method": {
+            "owner": "com.qinggan.app.vehiclesetting.fragments.drivepreference.DrivePreferenceFragment",
+            "name": "showRightPic",
+            "descriptor": "(Landroid/view/View;)V"
+          }
+        },
+        "electric-image": {
+          "field": {
+            "owner": "com.qinggan.app.vehiclesetting.databinding.FragmentDrivePreferenceBinding",
+            "name": "imagePowerMode",
+            "descriptor": "Landroid/widget/ImageView;"
+          }
+        }
+      },
+      "match": {
+        "allOf": [
+          {
+            "package": {
+              "name": "com.qinggan.app.vehiclesetting"
+            }
+          },
+          {
+            "process": {
+              "name": "com.qinggan.app.vehiclesetting"
+            }
+          },
+          {
+            "runtimeFact": {
+              "axis": "vehicle",
+              "equals": "free"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.app.vehiclesetting.fragments.drivepreference.DrivePreferenceFragment",
+              "name": "onHintSwitchClick",
+              "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)V"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.bus.QGBus",
+              "name": "publish",
+              "descriptor": "(Lcom/qinggan/bus/QGBusEvent;)V"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.bus.QGBusEvent",
+              "name": "getEventType",
+              "descriptor": "()Ljava/lang/String;"
+            }
+          },
+          {
+            "staticFieldValue": {
+              "owner": "com.qinggan.canbus.DFVehicleState",
+              "name": "IVI_SOC_MODESET",
+              "descriptor": "Lcom/qinggan/canbus/VehicleState;",
+              "member": "getValue",
+              "memberDescriptor": "()I",
+              "equals": 957
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dreamer-ui-intent-v1",
+      "bindings": {
+        "intent-click": {
+          "method": {
+            "owner": "com.qinggan.app.vehiclesetting.fragments.drivepreference.DrivePreferenceFragment",
+            "name": "onHintSwitchClick",
+            "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)V"
+          }
+        },
+        "intent-write": {
+          "method": {
+            "owner": "com.qinggan.canbus.CanBusManager",
+            "name": "setVehicleState",
+            "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)I"
+          }
+        },
+        "intent-state": {
+          "staticField": {
+            "owner": "com.qinggan.canbus.DFVehicleState",
+            "name": "FORCE_EV_MODE_SET",
+            "descriptor": "Lcom/qinggan/canbus/VehicleState;"
+          }
+        },
+        "event-publish": {
+          "method": {
+            "owner": "com.qinggan.bus.QGBus",
+            "name": "publish",
+            "descriptor": "(Lcom/qinggan/bus/QGBusEvent;)V"
+          }
+        },
+        "event-type-get": {
+          "method": {
+            "owner": "com.qinggan.bus.QGBusEvent",
+            "name": "getEventType",
+            "descriptor": "()Ljava/lang/String;"
+          }
+        }
+      },
+      "match": {
+        "allOf": [
+          {
+            "package": {
+              "name": "com.qinggan.app.vehiclesetting"
+            }
+          },
+          {
+            "process": {
+              "name": "com.qinggan.app.vehiclesetting"
+            }
+          },
+          {
+            "runtimeFact": {
+              "axis": "vehicle",
+              "equals": "dreamer"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.app.vehiclesetting.fragments.drivepreference.DrivePreferenceFragment",
+              "name": "onHintSwitchClick",
+              "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)V"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.bus.QGBus",
+              "name": "publish",
+              "descriptor": "(Lcom/qinggan/bus/QGBusEvent;)V"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.bus.QGBusEvent",
+              "name": "getEventType",
+              "descriptor": "()Ljava/lang/String;"
+            }
+          },
+          {
+            "staticFieldValue": {
+              "owner": "com.qinggan.canbus.DFVehicleState",
+              "name": "FORCE_EV_MODE_SET",
+              "descriptor": "Lcom/qinggan/canbus/VehicleState;",
+              "member": "getValue",
+              "memberDescriptor": "()I",
+              "equals": 1198
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "free-launcher-intent",
+      "bindings": {
+        "intent-click": {
+          "method": {
+            "owner": "com.qinggan.mainlauncher.hiboard.vehiclehiboard.widget.ComponentMiddleView",
+            "name": "handlePowerHold",
+            "descriptor": "(Z)V"
+          }
+        },
+        "intent-drawer-state": {
+          "field": {
+            "owner": "com.qinggan.mainlauncher.hiboard.vehiclehiboard.widget.BaseComponentView",
+            "name": "mState",
+            "descriptor": "I"
+          }
+        },
+        "intent-drawer-family": {
+          "staticMethod": {
+            "owner": "com.qinggan.launcher.base.config.AppConfig",
+            "name": "isH97",
+            "descriptor": "()Z"
+          }
+        },
+        "intent-force-value": {
+          "staticConstant": {
+            "owner": "com.qinggan.canbus.DFVehicleState",
+            "name": "IVI_SOC_FORCEEVMODE",
+            "descriptor": "I",
+            "equals": 5
+          }
+        },
+        "intent-cycle-write": {
+          "method": {
+            "owner": "com.qinggan.mainlauncher.hiboard.vehiclehiboard.widget.ComponentMiddleView",
+            "name": "setVehicleState",
+            "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)Z"
+          }
+        },
+        "intent-state": {
+          "staticField": {
+            "owner": "com.qinggan.canbus.DFVehicleState",
+            "name": "IVI_SOC_MODESET",
+            "descriptor": "Lcom/qinggan/canbus/VehicleState;"
+          }
+        }
+      },
+      "match": {
+        "allOf": [
+          {
+            "package": {
+              "name": "com.qinggan.app.launcher"
+            }
+          },
+          {
+            "process": {
+              "name": "com.qinggan.app.launcher"
+            }
+          },
+          {
+            "runtimeFact": {
+              "axis": "vehicle",
+              "equals": "free"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.mainlauncher.hiboard.vehiclehiboard.widget.ComponentMiddleView",
+              "name": "handlePowerHold",
+              "descriptor": "(Z)V"
+            }
+          },
+          {
+            "field": {
+              "owner": "com.qinggan.mainlauncher.hiboard.vehiclehiboard.widget.BaseComponentView",
+              "name": "mState",
+              "descriptor": "I"
+            }
+          },
+          {
+            "staticMethod": {
+              "owner": "com.qinggan.launcher.base.config.AppConfig",
+              "name": "isH97",
+              "descriptor": "()Z"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.mainlauncher.hiboard.vehiclehiboard.widget.ComponentMiddleView",
+              "name": "setVehicleState",
+              "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)Z"
+            }
+          },
+          {
+            "staticField": {
+              "owner": "com.qinggan.canbus.DFVehicleState",
+              "name": "IVI_SOC_MODESET",
+              "descriptor": "Lcom/qinggan/canbus/VehicleState;"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "canbus-command-v1",
+      "bindings": {
+        "command-current-thread": {
+          "staticMethod": {
+            "owner": "android.app.ActivityThread",
+            "name": "currentActivityThread",
+            "descriptor": "()Landroid/app/ActivityThread;"
+          }
+        },
+        "command-services": {
+          "field": {
+            "owner": "android.app.ActivityThread",
+            "name": "mServices",
+            "descriptor": "Landroid/util/ArrayMap;"
+          }
+        },
+        "command-service": {
+          "class": {
+            "name": "com.qinggan.canbus.service.CanBusService"
+          }
+        },
+        "command-component": {
+          "field": {
+            "owner": "com.qinggan.canbus.service.CanBusService",
+            "name": "mCanBusComponent",
+            "descriptor": "Lcom/qinggan/canbus/service/BaseCanBusComponent;"
+          }
+        },
+        "command-acc": {
+          "method": {
+            "owner": "com.qinggan.canbus.service.protocol.dongfeng.DongfengCanBusComponentImpl",
+            "name": "getAccStatus",
+            "descriptor": "()I"
+          }
+        },
+        "command-get": {
+          "method": {
+            "owner": "com.qinggan.canbus.service.protocol.dongfeng.DongfengCanBusComponentImpl",
+            "name": "getVehicleState",
+            "descriptor": "(Lcom/qinggan/canbus/VehicleState;)I"
+          }
+        },
+        "command-set": {
+          "method": {
+            "owner": "com.qinggan.canbus.service.protocol.dongfeng.DongfengCanBusComponentImpl",
+            "name": "setVehicleState",
+            "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)V"
+          }
+        },
+        "command-state": {
+          "staticField": {
+            "owner": "com.qinggan.canbus.DFVehicleState",
+            "name": "IVI_SOC_MODESET",
+            "descriptor": "Lcom/qinggan/canbus/VehicleState;"
+          }
+        }
+      },
+      "match": {
+        "allOf": [
+          {
+            "package": {
+              "name": "com.qinggan.canbus.service"
+            }
+          },
+          {
+            "process": {
+              "name": "com.qinggan.canbus.service"
+            }
+          },
+          {
+            "staticMethod": {
+              "owner": "android.app.ActivityThread",
+              "name": "currentActivityThread",
+              "descriptor": "()Landroid/app/ActivityThread;"
+            }
+          },
+          {
+            "field": {
+              "owner": "android.app.ActivityThread",
+              "name": "mServices",
+              "descriptor": "Landroid/util/ArrayMap;"
+            }
+          },
+          {
+            "class": {
+              "name": "com.qinggan.canbus.service.CanBusService"
+            }
+          },
+          {
+            "field": {
+              "owner": "com.qinggan.canbus.service.CanBusService",
+              "name": "mCanBusComponent",
+              "descriptor": "Lcom/qinggan/canbus/service/BaseCanBusComponent;"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.canbus.service.protocol.dongfeng.DongfengCanBusComponentImpl",
+              "name": "getVehicleState",
+              "descriptor": "(Lcom/qinggan/canbus/VehicleState;)I"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.canbus.service.protocol.dongfeng.DongfengCanBusComponentImpl",
+              "name": "setVehicleState",
+              "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)V"
+            }
+          },
+          {
+            "staticField": {
+              "owner": "com.qinggan.canbus.DFVehicleState",
+              "name": "IVI_SOC_MODESET",
+              "descriptor": "Lcom/qinggan/canbus/VehicleState;"
+            }
+          },
+          {
+            "staticFieldValue": {
+              "owner": "com.qinggan.canbus.DFVehicleState",
+              "name": "IVI_SOC_MODESET",
+              "descriptor": "Lcom/qinggan/canbus/VehicleState;",
+              "member": "getValue",
+              "memberDescriptor": "()I",
+              "equals": 957
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

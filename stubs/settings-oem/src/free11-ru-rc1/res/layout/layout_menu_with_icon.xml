@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OEM slice: menu button template (fixture adaptation). -->
+<com.pateo.material.widgets.BoldRadioButton
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@id/menu_radio_network"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textSize="14sp" />

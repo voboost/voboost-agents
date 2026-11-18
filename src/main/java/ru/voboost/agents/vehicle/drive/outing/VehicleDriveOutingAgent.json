@@ -1,0 +1,95 @@
+{
+    "id": "vehicle-drive-outing",
+    "startupPriority": "vehicle",
+    "category": "vehicle",
+    "status": "stable",
+    "order": 27,
+    "class": "ru.voboost.agents.vehicle.drive.outing.VehicleDriveOutingAgent",
+    "target": [
+        "com.qinggan.app.vehicle",
+        "com.qinggan.app.vehiclesetting"
+    ],
+    "activation": {
+        "type": "checkbox",
+        "default": false
+    },
+    "title": {
+        "en": "Outing drive-mode behavior",
+        "ru": "Поведение режима движения Outing",
+        "zh": "郊游驾驶模式行为"
+    },
+    "description": {
+        "en": "Configures the stock speed-based exit from Outing.",
+        "ru": "Настраивает штатный выход из Outing при достижении ограничения скорости.",
+        "zh": "配置达到限速时退出郊游模式的原厂行为。"
+    },
+    "applicability": {
+        "chip": [
+            "8155"
+        ],
+        "vehicle": [
+            "free",
+            "dreamer"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china",
+            "global"
+        ]
+    },
+    "options": [
+        {
+            "key": "exit-target",
+            "type": "enum",
+            "values": [
+                {
+                    "value": "comfort",
+                    "title": {
+                        "en": "Comfort",
+                        "ru": "Комфорт",
+                        "zh": "舒适"
+                    }
+                },
+                {
+                    "value": "previous",
+                    "title": {
+                        "en": "Previous mode",
+                        "ru": "Предыдущий режим",
+                        "zh": "上一个模式"
+                    }
+                }
+            ],
+            "default": "comfort"
+        },
+        {
+            "key": "above-speed",
+            "type": "enum",
+            "values": [
+                {
+                    "value": "exit",
+                    "title": {
+                        "en": "Exit Outing",
+                        "ru": "Выйти из Outing",
+                        "zh": "退出郊游模式"
+                    }
+                },
+                {
+                    "value": "keep",
+                    "title": {
+                        "en": "Keep Outing",
+                        "ru": "Оставить Outing",
+                        "zh": "保持郊游模式"
+                    }
+                }
+            ],
+            "default": "exit"
+        }
+    ]
+}

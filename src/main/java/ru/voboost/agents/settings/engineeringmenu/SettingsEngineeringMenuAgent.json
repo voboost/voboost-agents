@@ -1,0 +1,42 @@
+{
+    "id": "settings-engineering-menu",
+    "category": "interface",
+    "status": "stable",
+    "order": 20,
+    "class": "ru.voboost.agents.settings.engineeringmenu.SettingsEngineeringMenuAgent",
+    "target": "com.qinggan.app.setting",
+    "activation": {
+        "type": "checkbox",
+        "default": false
+    },
+    "title": {
+        "en": "Engineering menu without password",
+        "ru": "Инженерное меню без пароля",
+        "zh": "免密码工程菜单"
+    },
+    "description": {
+        "en": "Adds access to the stock system engineering menu without a password.",
+        "ru": "Добавляет вход в штатное системное инженерное меню без пароля.",
+        "zh": "连续点击版本信息五次后，无需输入密码即可进入原厂工程菜单。其他受保护的操作保持不变。"
+    },
+    "applicability": {
+        "chip": [
+            "8155"
+        ],
+        "vehicle": [
+            "free"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china"
+        ]
+    },
+    "startupPriority": "interface"
+}

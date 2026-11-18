@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ru.voboost.translation.vehiclesetting.a11" android:versionCode="1"><overlay android:targetPackage="com.qinggan.app.vehiclesetting" android:isStatic="false" android:priority="1"/><application android:hasCode="false"/></manifest>

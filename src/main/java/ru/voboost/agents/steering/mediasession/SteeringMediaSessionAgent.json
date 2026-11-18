@@ -1,0 +1,45 @@
+{
+    "activation": {
+        "default": false,
+        "type": "checkbox"
+    },
+    "applicability": {
+        "chip": [
+            "8155",
+            "nxp"
+        ],
+        "vehicle": [
+            "free",
+            "dreamer"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china",
+            "global"
+        ]
+    },
+    "category": "interface",
+    "class": "ru.voboost.agents.steering.mediasession.SteeringMediaSessionAgent",
+    "description": {
+        "en": "Routes steering-wheel media controls to the active media session.",
+        "ru": "Направляет команды медиа с руля в активную медиасессию.",
+        "zh": "将方向盘媒体控制命令发送到当前媒体会话。"
+    },
+    "id": "steering-media-session",
+    "order": 18,
+    "startupPriority": "applications",
+    "status": "stable",
+    "target": "com.qinggan.keymanager.service",
+    "title": {
+        "en": "Steering-wheel media session",
+        "ru": "Медиасессия на руле",
+        "zh": "方向盘媒体会话"
+    }
+}

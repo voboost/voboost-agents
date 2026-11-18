@@ -1,0 +1,87 @@
+{
+    "id": "font-cyrillic",
+    "startupPriority": "background",
+    "category": "interface",
+    "status": "stable",
+    "order": 0,
+    "class": "ru.voboost.agents.font.cyrillic.FontCyrillicAgent",
+    "target": [
+        "com.huawei.hicar",
+        "com.pateo.vuivendor",
+        "com.pateonavi.naviapp",
+        "com.qinggan.app.calendar",
+        "com.qinggan.app.campmode",
+        "com.qinggan.app.ehandbook",
+        "com.qinggan.app.factorytest",
+        "com.qinggan.app.gallery",
+        "com.qinggan.app.hiboard",
+        "com.qinggan.app.islandapp",
+        "com.qinggan.app.launcher",
+        "com.qinggan.app.login",
+        "com.qinggan.app.messagecenter",
+        "com.qinggan.app.music",
+        "com.qinggan.app.netease",
+        "com.qinggan.app.qgime",
+        "com.qinggan.app.qgime.second",
+        "com.qinggan.app.qscene",
+        "com.qinggan.app.radio",
+        "com.qinggan.app.restmode",
+        "com.qinggan.app.setting",
+        "com.qinggan.app.settingnewwork",
+        "com.qinggan.app.thirdscreen",
+        "com.qinggan.app.vehicle",
+        "com.qinggan.app.vehicle.second",
+        "com.qinggan.app.vehiclesetting",
+        "com.qinggan.app.video",
+        "com.qinggan.bluetoothphone",
+        "com.qinggan.camera",
+        "com.qinggan.dvr",
+        "com.qinggan.instrumentcard",
+        "com.qinggan.media",
+        "com.qinggan.qingai.voiceclone",
+        "com.qinggan.quickapp",
+        "com.qinggan.remotedebug",
+        "com.qinggan.roa",
+        "com.qinggan.smartscene",
+        "com.qinggan.systempolicy",
+        "com.qinggan.systemui",
+        "com.qinggan.updateservice",
+        "com.qinggan.usersettingtracking",
+        "com.reachauto.clouddesk"
+    ],
+    "activation": {
+        "type": "checkbox",
+        "default": false
+    },
+    "title": {
+        "en": "Cyrillic in OEM fonts",
+        "ru": "Кириллица в штатных шрифтах",
+        "zh": "原厂字体中的西里尔字母"
+    },
+    "description": {
+        "en": "Removes wide gaps between Cyrillic letters in menus and navigation.",
+        "ru": "Убирает лишние промежутки между русскими буквами в меню и навигации.",
+        "zh": "消除菜单和导航中俄文字母间过大的空隙。"
+    },
+    "applicability": {
+        "chip": [
+            "8155",
+            "nxp"
+        ],
+        "vehicle": [
+            "free",
+            "dreamer"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china"
+        ]
+    }
+}

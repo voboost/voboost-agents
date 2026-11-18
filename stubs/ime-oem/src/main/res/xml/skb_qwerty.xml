@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<keyboard
+    balloon="true"
+    height="0.243"
+    key_type="0"
+    key_xmargin="0.0031"
+    key_ymargin="0.0172"
+    qwerty="true"
+    qwerty_uppercase="true"
+    repeat="false"
+    skb_cache_flag="true"
+    skb_template="@xml/skb_template1"
+    width="0.0823">
+    <row
+        start_pos_x="0.1672"
+        start_pos_y="0.0172">
+        <keys
+            codes="45|51|33|46|48|53|49|37|43|44"
+            labels="Q|W|E|R|T|Y|U|I|O|P"
+            splitter="|"/>
+    </row>
+    <row start_pos_x="0.2084">
+        <keys
+            codes="29|47|32|34|35|36|38|39|40"
+            labels="A|S|D|F|G|H|J|K|L"
+            splitter="|"/>
+    </row>
+    <row start_pos_x="0.1672">
+        <key
+            balloon="false"
+            key_type="0"
+            label="&apos;"
+            width="0.0823">
+            <toggle_state
+                code="-6"
+                icon="@drawable/smiley_icon"
+                icon_popup="@drawable/smiley_popup_icon"
+                key_type="0"
+                state_id="@string/toggle_smiley"/>
+            <toggle_state
+                code="-1"
+                icon="@drawable/shift_lower_c53"
+                icon_popup="@drawable/shift_lower_c53"
+                state_id="@string/toggle_en_lower"/>
+            <toggle_state
+                code="-1"
+                icon="@drawable/shift_uppercase_c53"
+                icon_popup="@drawable/shift_uppercase_c53"
+                state_id="@string/toggle_en_upper"/>
+            <toggle_state
+                code="-1"
+                icon="@drawable/shift_uppercase_c53_temp"
+                icon_popup="@drawable/shift_uppercase_c53_temp"
+                state_id="@string/toggle_en_first"/>
+            <toggle_state
+                key_type="0"
+                label="&apos;"
+                state_id="@string/toggle_cn_cand"/>
+        </key>
+        <keys
+            codes="54|52|31|50|30|42|41"
+            labels="Z|X|C|V|B|N|M"
+            splitter="|"/>
+        <key id="35"/>
+    </row>
+    <row
+        row_id="@string/toggle_row_cn"
+        start_pos_y="0.7415">
+        <key id="10"/>
+        <key id="4"/>
+        <key id="6"/>
+        <key
+            key_type="0"
+            label="，"
+            width="0.0823"/>
+        <key
+            code="62"
+            key_type="0"
+            width="0.1646"/>
+        <key
+            icon_popup="@drawable/period_full_icon"
+            key_type="0"
+            label="。"
+            width="0.0823"/>
+        <key id="8"/>
+        <key id="34"/>
+    </row>
+    <row
+        row_id="@string/toggle_row_en"
+        start_pos_y="0.7415">
+        <key id="10"/>
+        <key id="4"/>
+        <key id="6"/>
+        <key
+            icon_popup="@drawable/comma_full_icon"
+            key_type="0"
+            label=","
+            width="0.0823"/>
+        <key
+            code="62"
+            key_type="0"
+            width="0.1646"/>
+        <key
+            icon_popup="@drawable/period_icon"
+            key_type="0"
+            label="."
+            width="0.0823"/>
+        <key id="8"/>
+        <key id="34"/>
+    </row>
+    <row
+        row_id="@string/toggle_row_uri"
+        start_pos_y="0.7415">
+        <key id="10"/>
+        <key id="4"/>
+        <key id="6"/>
+        <key
+            code="62"
+            key_type="0"
+            width="0.1646"/>
+        <key
+            label="/"
+            width="0.0823"/>
+        <key
+            icon_popup="@drawable/period_icon"
+            key_type="0"
+            label="."
+            width="0.0823"/>
+        <key id="8"/>
+        <key id="34"/>
+    </row>
+    <row
+        row_id="@string/toggle_row_emailaddress"
+        start_pos_y="0.7415">
+        <key id="10"/>
+        <key id="4"/>
+        <key id="6"/>
+        <key
+            code="62"
+            key_type="0"
+            width="0.1646"/>
+        <key
+            label="@"
+            width="0.0823"/>
+        <key
+            icon_popup="@drawable/period_icon"
+            key_type="0"
+            label="."
+            width="0.0823"/>
+        <key id="8"/>
+        <key id="34"/>
+    </row>
+</keyboard>

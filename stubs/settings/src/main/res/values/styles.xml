@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="hasSwitcher" format="boolean" />
+    <attr name="title" format="string" />
+    <attr name="slider_bold" format="boolean" />
+    <attr name="slider_height" format="dimension" />
+    <attr name="slider_width" format="dimension" />
+
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar" />
+
+    <style name="main_menu_item_style">
+        <item name="android:textSize">34sp</item>
+        <item name="android:textColor">@drawable/main_menu_item_text_color</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@null</item>
+        <item name="android:layout_width">268dp</item>
+        <item name="android:layout_height">100dp</item>
+        <item name="android:layout_marginTop">40dp</item>
+        <item name="android:button">@null</item>
+    </style>
+
+    <style name="radio_group_height_70_style">
+        <item name="android:gravity">center</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:background">@drawable/radio_group_height_70_bg</item>
+        <item name="android:layout_width">677dp</item>
+        <item name="android:layout_height">70dp</item>
+        <item name="android:layout_marginTop">40dp</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <style name="radio_button_height_70_style">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textColor">@drawable/radio_button_text_color_selector</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:button">@null</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+
+    <style name="text_half_alpha">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">#CCFFFFFF</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">30dp</item>
+        <item name="android:layout_marginTop">30dp</item>
+        <item name="android:layout_marginStart">30dp</item>
+    </style>
+    <style name="btn_size_28_bg">
+        <item name="android:textSize">28sp</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">70dp</item>
+        <item name="android:layout_gravity">center_vertical</item>
+    </style>
+</resources>

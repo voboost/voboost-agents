@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Test-only structural fixture derived from retained Free A9 VehicleSetting Individual XML and styles. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/close_edit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="50dp" android:layout_marginTop="40dp" />
+    <TextView android:textSize="30px" android:id="@+id/drive_mode_personal_setting_title_tx" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="290dp" android:layout_marginTop="80dp" />
+    <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="290dp" android:layout_marginTop="164dp">
+        <TextView android:textSize="30px" android:id="@+id/steer_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" />
+        <com.pateo.material.widgets.QGRadioGroup android:id="@+id/rg_steering_wheel" android:layout_width="462dp" android:layout_marginLeft="200dp" android:layout_marginTop="0dp" android:paddingHorizontal="16dp" app:slider_bold="true" app:slider_height="70dp" app:slider_width="215dp" android:orientation="horizontal" android:layout_height="70dp">
+            <RadioButton android:id="@+id/rb_steering_wheel_weak" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <RadioButton android:id="@+id/rb_steering_wheel_strong" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+        </com.pateo.material.widgets.QGRadioGroup>
+    </RelativeLayout>
+    <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="290dp" android:layout_marginTop="294dp">
+        <TextView android:textSize="30px" android:id="@+id/drive_control_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" />
+        <com.pateo.material.widgets.QGRadioGroup android:id="@+id/rg_drive_control" android:layout_marginLeft="200dp" android:layout_marginTop="0dp" android:paddingHorizontal="16dp" app:slider_bold="true" app:slider_height="70dp" app:slider_width="215dp" android:orientation="horizontal" android:layout_width="677dp" android:layout_height="70dp">
+            <RadioButton android:id="@+id/rb_drive_control_eco" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <RadioButton android:id="@+id/rb_drive_control_comfort" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <RadioButton android:id="@+id/rb_drive_control_sport" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+        </com.pateo.material.widgets.QGRadioGroup>
+    </RelativeLayout>
+    <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="290dp" android:layout_marginTop="424dp">
+        <TextView android:textSize="30px" android:id="@+id/recycle_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" />
+        <com.pateo.material.widgets.QGRadioGroup android:id="@+id/rg_recycle" android:layout_marginLeft="200dp" android:layout_marginTop="0dp" android:paddingHorizontal="16dp" app:slider_bold="true" app:slider_height="70dp" app:slider_width="215dp" android:orientation="horizontal" android:layout_width="677dp" android:layout_height="70dp">
+            <RadioButton android:id="@+id/rb_recycle_weak" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <RadioButton android:id="@+id/rb_recycle_standard" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <RadioButton android:id="@+id/rb_recycle_strong" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+        </com.pateo.material.widgets.QGRadioGroup>
+    </RelativeLayout>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="290dp" android:layout_marginTop="590dp">
+        <TextView android:id="@+id/save_settings" android:textAllCaps="false" android:layout_width="320dp" android:layout_height="80dp" />
+        <TextView android:id="@+id/cancel_settings" android:layout_marginLeft="50dp" android:textAllCaps="false" android:layout_width="320dp" android:layout_height="80dp" />
+    </LinearLayout>
+</RelativeLayout>

@@ -1,0 +1,781 @@
+{
+  "schema": 1,
+  "version": "stock-oem46-regions225-v1",
+  "method": "Offline fixed chroma anchors: hand-labelled spatial ROI, alpha>=200, straight RGB minus encoded Y per pixel, per-icon channel medians within Y center +/-7.5, equal-icon medians then exact zero-Y recenter. RGB, brightness and alpha do not select roles. Silver combines geometric rims and authored silver faces/details. Runtime receives geometry weights; no OEM images or sampling.",
+  "unsupportedRanges": "Body below Y80 and above160 uses bounded retained gamut anchors. Shadow above90 converges to body160 then retained bright gamut. Endpoints black/white neutral. These extensions are engineering bounds, not recovered OEM shader.",
+  "inventorySha256": "af9ffd48aaa6304397e408a5808e27a907d0534f7ef6b4dcc67ecf1444853194",
+  "semanticRoiSha256": "5a9c74285ef1f5444735b9458aef66f6286122318d220b58fff239c49d3080c1",
+  "matchedYSha256": "8721c625265623bd779d79227ed889383d001ecf5625f167d2aa0a36392b05e0",
+  "anchors": {
+    "body": [
+      {
+        "y": 0,
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "y": 28,
+        "offset": [
+          -0.9317999999999991,
+          0.06820000000000093,
+          2.068200000000001
+        ]
+      },
+      {
+        "y": 45,
+        "offset": [
+          -6.233799999999995,
+          0.7662000000000049,
+          10.766200000000005
+        ]
+      },
+      {
+        "y": 80,
+        "offset": [
+          -15.077099,
+          1.850701,
+          26.063301
+        ],
+        "equalIconCount": 7,
+        "sources": [
+          {
+            "name": "setting",
+            "pixels": 78
+          },
+          {
+            "name": "gallery",
+            "pixels": 211
+          },
+          {
+            "name": "user_center",
+            "pixels": 104
+          },
+          {
+            "name": "ac",
+            "pixels": 354
+          },
+          {
+            "name": "parking",
+            "pixels": 632
+          },
+          {
+            "name": "radio",
+            "pixels": 184
+          },
+          {
+            "name": "video",
+            "pixels": 152
+          }
+        ]
+      },
+      {
+        "y": 100,
+        "offset": [
+          -15.739607,
+          2.330593,
+          23.260393
+        ],
+        "equalIconCount": 8,
+        "sources": [
+          {
+            "name": "setting",
+            "pixels": 25
+          },
+          {
+            "name": "gallery",
+            "pixels": 439
+          },
+          {
+            "name": "bill",
+            "pixels": 255
+          },
+          {
+            "name": "free_baike",
+            "pixels": 165
+          },
+          {
+            "name": "user_center",
+            "pixels": 8
+          },
+          {
+            "name": "ac",
+            "pixels": 285
+          },
+          {
+            "name": "parking",
+            "pixels": 71
+          },
+          {
+            "name": "video",
+            "pixels": 31
+          }
+        ]
+      },
+      {
+        "y": 130,
+        "offset": [
+          -15.45745,
+          2.54255,
+          20.32995
+        ],
+        "equalIconCount": 9,
+        "sources": [
+          {
+            "name": "setting",
+            "pixels": 178
+          },
+          {
+            "name": "gallery",
+            "pixels": 13
+          },
+          {
+            "name": "bill",
+            "pixels": 206
+          },
+          {
+            "name": "free_baike",
+            "pixels": 125
+          },
+          {
+            "name": "user_center",
+            "pixels": 67
+          },
+          {
+            "name": "ac",
+            "pixels": 94
+          },
+          {
+            "name": "parking",
+            "pixels": 81
+          },
+          {
+            "name": "radio",
+            "pixels": 65
+          },
+          {
+            "name": "video",
+            "pixels": 62
+          }
+        ]
+      },
+      {
+        "y": 160,
+        "offset": [
+          -14.165444,
+          2.406756,
+          17.870656
+        ],
+        "equalIconCount": 6,
+        "sources": [
+          {
+            "name": "setting",
+            "pixels": 62
+          },
+          {
+            "name": "bill",
+            "pixels": 87
+          },
+          {
+            "name": "user_center",
+            "pixels": 13
+          },
+          {
+            "name": "parking",
+            "pixels": 19
+          },
+          {
+            "name": "radio",
+            "pixels": 37
+          },
+          {
+            "name": "video",
+            "pixels": 22
+          }
+        ]
+      },
+      {
+        "y": 190,
+        "offset": [
+          -9.383399999999995,
+          1.6166000000000054,
+          11.616600000000005
+        ]
+      },
+      {
+        "y": 220,
+        "offset": [
+          -5.872799999999984,
+          1.1272000000000162,
+          6.127200000000016
+        ]
+      },
+      {
+        "y": 240,
+        "offset": [
+          -1.7192000000000007,
+          0.2807999999999993,
+          2.2807999999999993
+        ]
+      },
+      {
+        "y": 255,
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "shadow": [
+      {
+        "y": 0,
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "y": 28,
+        "offset": [
+          -0.9317999999999991,
+          0.06820000000000093,
+          2.068200000000001
+        ]
+      },
+      {
+        "y": 50,
+        "offset": [
+          -6.833819,
+          0.738381,
+          12.808581
+        ],
+        "equalIconCount": 2,
+        "sources": [
+          {
+            "name": "setting",
+            "pixels": 265
+          },
+          {
+            "name": "radio",
+            "pixels": 113
+          }
+        ]
+      },
+      {
+        "y": 60,
+        "offset": [
+          -7.867936,
+          0.775064,
+          15.490264
+        ],
+        "equalIconCount": 7,
+        "sources": [
+          {
+            "name": "setting",
+            "pixels": 396
+          },
+          {
+            "name": "gallery",
+            "pixels": 460
+          },
+          {
+            "name": "bill",
+            "pixels": 188
+          },
+          {
+            "name": "user_center",
+            "pixels": 114
+          },
+          {
+            "name": "parking",
+            "pixels": 120
+          },
+          {
+            "name": "radio",
+            "pixels": 595
+          },
+          {
+            "name": "video",
+            "pixels": 205
+          }
+        ]
+      },
+      {
+        "y": 70,
+        "offset": [
+          -9.1014,
+          0.9708,
+          17.1834
+        ],
+        "equalIconCount": 9,
+        "sources": [
+          {
+            "name": "setting",
+            "pixels": 97
+          },
+          {
+            "name": "gallery",
+            "pixels": 520
+          },
+          {
+            "name": "bill",
+            "pixels": 462
+          },
+          {
+            "name": "free_baike",
+            "pixels": 94
+          },
+          {
+            "name": "user_center",
+            "pixels": 61
+          },
+          {
+            "name": "ac",
+            "pixels": 74
+          },
+          {
+            "name": "parking",
+            "pixels": 214
+          },
+          {
+            "name": "radio",
+            "pixels": 129
+          },
+          {
+            "name": "video",
+            "pixels": 126
+          }
+        ]
+      },
+      {
+        "y": 80,
+        "offset": [
+          -10.196324,
+          1.176026,
+          18.374576
+        ],
+        "equalIconCount": 8,
+        "sources": [
+          {
+            "name": "gallery",
+            "pixels": 21
+          },
+          {
+            "name": "bill",
+            "pixels": 292
+          },
+          {
+            "name": "free_baike",
+            "pixels": 482
+          },
+          {
+            "name": "user_center",
+            "pixels": 15
+          },
+          {
+            "name": "ac",
+            "pixels": 288
+          },
+          {
+            "name": "parking",
+            "pixels": 133
+          },
+          {
+            "name": "radio",
+            "pixels": 35
+          },
+          {
+            "name": "video",
+            "pixels": 20
+          }
+        ]
+      },
+      {
+        "y": 90,
+        "offset": [
+          -9.940437,
+          1.131763,
+          18.059563
+        ],
+        "equalIconCount": 3,
+        "sources": [
+          {
+            "name": "bill",
+            "pixels": 8
+          },
+          {
+            "name": "free_baike",
+            "pixels": 162
+          },
+          {
+            "name": "parking",
+            "pixels": 45
+          }
+        ]
+      },
+      {
+        "y": 160,
+        "offset": [
+          -14.165444,
+          2.406756,
+          17.870656
+        ],
+        "equalIconCount": 6,
+        "sources": [
+          {
+            "name": "setting",
+            "pixels": 62
+          },
+          {
+            "name": "bill",
+            "pixels": 87
+          },
+          {
+            "name": "user_center",
+            "pixels": 13
+          },
+          {
+            "name": "parking",
+            "pixels": 19
+          },
+          {
+            "name": "radio",
+            "pixels": 37
+          },
+          {
+            "name": "video",
+            "pixels": 22
+          }
+        ],
+        "extension": "Converge to body outside supported shadow Y50..90; not an OEM observation"
+      },
+      {
+        "y": 190,
+        "offset": [
+          -9.383399999999995,
+          1.6166000000000054,
+          11.616600000000005
+        ],
+        "extension": "Converge to body outside supported shadow Y50..90; not an OEM observation"
+      },
+      {
+        "y": 220,
+        "offset": [
+          -5.872799999999984,
+          1.1272000000000162,
+          6.127200000000016
+        ],
+        "extension": "Converge to body outside supported shadow Y50..90; not an OEM observation"
+      },
+      {
+        "y": 240,
+        "offset": [
+          -1.7192000000000007,
+          0.2807999999999993,
+          2.2807999999999993
+        ],
+        "extension": "Converge to body outside supported shadow Y50..90; not an OEM observation"
+      },
+      {
+        "y": 255,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "extension": "Converge to body outside supported shadow Y50..90; not an OEM observation"
+      }
+    ],
+    "highlight": [
+      {
+        "y": 0,
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "y": 28,
+        "offset": [
+          -0.9317999999999991,
+          0.06820000000000093,
+          2.068200000000001
+        ]
+      },
+      {
+        "y": 45,
+        "offset": [
+          -6.233799999999995,
+          0.7662000000000049,
+          10.766200000000005
+        ]
+      },
+      {
+        "y": 80,
+        "offset": [
+          -10.931815,
+          1.352985,
+          18.787385
+        ],
+        "equalIconCount": 3,
+        "sources": [
+          {
+            "name": "gallery",
+            "pixels": 182
+          },
+          {
+            "name": "bill",
+            "pixels": 33
+          },
+          {
+            "name": "user_center",
+            "pixels": 25
+          }
+        ]
+      },
+      {
+        "y": 100,
+        "offset": [
+          -13.059338,
+          1.940662,
+          19.230662
+        ],
+        "equalIconCount": 5,
+        "sources": [
+          {
+            "name": "setting",
+            "pixels": 51
+          },
+          {
+            "name": "gallery",
+            "pixels": 115
+          },
+          {
+            "name": "free_baike",
+            "pixels": 13
+          },
+          {
+            "name": "user_center",
+            "pixels": 18
+          },
+          {
+            "name": "video",
+            "pixels": 5
+          }
+        ]
+      },
+      {
+        "y": 130,
+        "offset": [
+          -13.380506,
+          2.155594,
+          18.047294
+        ],
+        "equalIconCount": 4,
+        "sources": [
+          {
+            "name": "setting",
+            "pixels": 11
+          },
+          {
+            "name": "gallery",
+            "pixels": 52
+          },
+          {
+            "name": "user_center",
+            "pixels": 25
+          },
+          {
+            "name": "video",
+            "pixels": 41
+          }
+        ]
+      },
+      {
+        "y": 160,
+        "offset": [
+          -13.639544,
+          2.356456,
+          16.820356
+        ],
+        "equalIconCount": 7,
+        "sources": [
+          {
+            "name": "setting",
+            "pixels": 20
+          },
+          {
+            "name": "gallery",
+            "pixels": 96
+          },
+          {
+            "name": "free_baike",
+            "pixels": 24
+          },
+          {
+            "name": "ac",
+            "pixels": 8
+          },
+          {
+            "name": "parking",
+            "pixels": 21
+          },
+          {
+            "name": "radio",
+            "pixels": 17
+          },
+          {
+            "name": "video",
+            "pixels": 12
+          }
+        ]
+      },
+      {
+        "y": 190,
+        "offset": [
+          -9.362837,
+          1.709363,
+          10.637163
+        ],
+        "equalIconCount": 8,
+        "sources": [
+          {
+            "name": "setting",
+            "pixels": 106
+          },
+          {
+            "name": "gallery",
+            "pixels": 102
+          },
+          {
+            "name": "bill",
+            "pixels": 103
+          },
+          {
+            "name": "free_baike",
+            "pixels": 131
+          },
+          {
+            "name": "ac",
+            "pixels": 223
+          },
+          {
+            "name": "parking",
+            "pixels": 41
+          },
+          {
+            "name": "radio",
+            "pixels": 55
+          },
+          {
+            "name": "video",
+            "pixels": 13
+          }
+        ]
+      },
+      {
+        "y": 220,
+        "offset": [
+          -4.976912,
+          0.950888,
+          5.235688
+        ],
+        "equalIconCount": 9,
+        "sources": [
+          {
+            "name": "setting",
+            "pixels": 51
+          },
+          {
+            "name": "gallery",
+            "pixels": 74
+          },
+          {
+            "name": "bill",
+            "pixels": 118
+          },
+          {
+            "name": "free_baike",
+            "pixels": 18
+          },
+          {
+            "name": "user_center",
+            "pixels": 9
+          },
+          {
+            "name": "ac",
+            "pixels": 8
+          },
+          {
+            "name": "parking",
+            "pixels": 45
+          },
+          {
+            "name": "radio",
+            "pixels": 53
+          },
+          {
+            "name": "video",
+            "pixels": 25
+          }
+        ]
+      },
+      {
+        "y": 240,
+        "offset": [
+          -1.752694,
+          0.283406,
+          2.353606
+        ],
+        "equalIconCount": 8,
+        "sources": [
+          {
+            "name": "gallery",
+            "pixels": 7
+          },
+          {
+            "name": "bill",
+            "pixels": 87
+          },
+          {
+            "name": "free_baike",
+            "pixels": 31
+          },
+          {
+            "name": "user_center",
+            "pixels": 6
+          },
+          {
+            "name": "ac",
+            "pixels": 11
+          },
+          {
+            "name": "parking",
+            "pixels": 43
+          },
+          {
+            "name": "radio",
+            "pixels": 33
+          },
+          {
+            "name": "video",
+            "pixels": 59
+          }
+        ]
+      },
+      {
+        "y": 255,
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

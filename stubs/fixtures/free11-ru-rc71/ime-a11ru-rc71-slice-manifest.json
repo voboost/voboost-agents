@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "sliceId": "a11ru-rc71-ime-identity-slice",
+  "profile": "free11-ru-rc71",
+  "application": "QGIME A11 RU (voyah-free-11-russian-20250510-rc7.1; the RU builds of the same QGIME code family; RU binaries are NOT shared with the CN A11 build per apk-index occurrences)",
+  "binaryIdentity": {
+    "primaryApkSha256": "b2082d9909af5216c5f8f35dc6201f3c98100b72381df8c2de7e586932c90af7",
+    "primaryApkSizeBytes": 15195687,
+    "primaryDexSha256": "4bb10dcfe06eb4da9b40acf6ab3223154e211191f9dff7ed71be957a5eea779f",
+    "secondApkSha256": "f55a9b107827692ef52cb9f9a3dbb1c94e7382af42a8a21783fdb64ecf41d5bb",
+    "secondApkSizeBytes": 15195691,
+    "secondDexSha256": "27cf31d46f968b4518ee0b5dc820ac0796c9c6d8d24cc257bd7a3c9f82ac34fe",
+    "primaryPackage": "com.qinggan.app.qgime",
+    "secondPackage": "com.qinggan.app.qgime.second",
+    "sharedUserId": "android.uid.system",
+    "androidProcess": "absent on application and every service in both APKs; process names default to the packages, one system UID",
+    "versionCode": 1,
+    "versionName": "1.0",
+    "sdkVersion": 26,
+    "targetSdkVersion": 28,
+    "compileSdkVersion": 28,
+    "hostAndroidApi": 30,
+    "hostAndroidApiNote": "the A11 RU head unit runs API30 (profile SDK30); the retained APKs target 28 — different axes, mirroring the stage-030 SystemService finding",
+    "firmware": "voyah-free-11-russian-20250510-rc7.1",
+    "retainedApkLocations": [
+      "voyah-source-images/voyah-free-11-russian-20250510-rc7.1/extracted-system/system/priv-app/QGIME-release-signed/QGIME-release-signed.apk",
+      "voyah-source-images/voyah-free-11-russian-20250510-rc7.1/extracted-system/system/priv-app/QGIME-second-signed/QGIME-second-signed.apk"
+    ],
+    "originRecords": [
+      "voyah-source/decompiled/QGIME-b2082d9909af-free-11-russian-20250510-rc7.1/APK_ORIGIN.md",
+      "voyah-source/decompiled/QGIME-second-signed-f55a9b107827-free-11-russian-20250510-rc7.1/APK_ORIGIN.md"
+    ],
+    "verifiedBy": "stage 055: rclone download from yd:voyah-images/qinggan/<fw>/extracted-system/system/priv-app/..., sha256 == pinned apk-index values for both, aapt2 xmltree manifest pair diff is exactly the package attribute"
+  },
+  "dexParity": {
+    "classCount": 4530,
+    "classSetsIdentical": true,
+    "normalizedDumpDiff": "stubs/oem-evidence/ime/task-055/dexdump-d-normalized-rc71.diff",
+    "onlyCodeDifferences": [
+      "BuildConfig.APPLICATION_ID: com.qinggan.app.qgime -> com.qinggan.app.qgime.second",
+      "BuildConfig.BUILD_TYPE: release -> second",
+      "QingganIME.getCurrentDisplayId:()I fallback branch: primary equals with different strings -> false -> 0; second build constants equal, dx dedupes into invoke-static {v0,v0} -> true -> 1 (35 -> 33 insns, 3 -> 2 registers, source line 3710)"
+    ],
+    "resourcesParity": "632 of 638 zip entries byte-identical CRC32; the 6 differing entries are AndroidManifest.xml, classes.dex, META-INF signature trio, resources.arsc; res/xml/method.xml is byte-identical within the pair AND equal to the A09 method.xml (single sha 8e42f6cb21558980d4f4c1895fa3bed160504ec8b772bb2197ed11037ef403c9)"
+  },
+  "chainParity": {
+    "member": "com.qinggan.app.qgime.EnglishInputProcessor (including the verbatim processKeyOriginal body the stage-031 slice carries)",
+    "claim": "this RU primary build's EnglishInputProcessor is SEMANTICALLY IDENTICAL to the A09 primary build's: instruction-level diff after stripping dex symbol-table indices and the source_file_idx is ZERO",
+    "evidence": [
+      "stubs/oem-evidence/ime/task-056/dexdump-d-EnglishInputProcessor-a09-semantic.txt",
+      "stubs/oem-evidence/ime/task-057/EnglishInputProcessor-semantic-a09-vs-rc71.diff"
+    ],
+    "rawDelta": "the un-normalized diff contains ONLY dex-wide method@/field@ index renumbering and the source_file_idx"
+  },
+  "imeServices": [
+    "com.qinggan.app.qgime.QingganIME",
+    "com.qinggan.app.qgime.thirdscreen.ThirdScreenIMEService"
+  ],
+  "identitySlice": {
+    "member": "com.qinggan.app.qgime.QingganIME.getCurrentDisplayId:()I fallback branch",
+    "mode": "branch-limited-dex-translation",
+    "carrier": "test-owned com.qinggan.app.qgime.SecondImeIdentity in stubs/ime-oem/src/main (the SAME carrier as the A09/A11 CN second-IME slices: the identity strings and the fallback mechanism were re-verified on the RU binaries; not present in any origin DEX)",
+    "constants": {
+      "primaryApplicationId": "com.qinggan.app.qgime",
+      "secondApplicationId": "com.qinggan.app.qgime.second",
+      "imeSecondName": "com.qinggan.app.qgime.second",
+      "primaryBuildType": "release",
+      "secondBuildType": "second"
+    },
+    "fallbackDisplayIds": {
+      "primary": 0,
+      "second": 1
+    },
+    "fallbackSourceLineDex": 3710,
+    "claim": "ONLY the fallback branch TextUtils.equals(IME_SECOND_NAME, APPLICATION_ID) ? 1 : 0 is raised as the identity discriminator; the live mSkbContainer.getDisplay().getDisplayId() path is NOT carried"
+  },
+  "processKeyChainReuse": {
+    "member": "com.qinggan.app.qgime.EnglishInputProcessor.processKey(InputConnection, KeyEvent, boolean, boolean)",
+    "claim": "the stage-031 verbatim processKey slice and the production KeyboardRuAgent chain apply to this RU primary build unchanged because the RU build's EnglishInputProcessor is semantically identical to the A09 one (chainParity above); the four InputConnection states re-run at the profile SDK (30) with the RU-profile identity assertions attached",
+    "primaryManifest": "stubs/fixtures/free09-cn-603/ime-a09-slice-manifest.json"
+  },
+  "declaredAdaptations": [
+    "SecondImeIdentity is a test-owned non-OEM carrier shared across generations; the origin identity method lives on QingganIME, which must stay ABSENT from the slice (contract runtime slice gate invariant)",
+    "the fallback translation uses android.text.TextUtils.equals exactly as the origin branch; the live display path and everything behind QingganIME remain untranslated",
+    "the single RU test class selects THIS fixture through the oemProfile system property the gate passes per profile; the pinned A09/A11-CN test classes are left untouched",
+    "the RU profile suite runs ONLY the RU class (gradle --tests filter): A09/A11-CN leaves are NOT RU evidence and must not land in the RU suite XML"
+  ],
+  "unproven": [
+    "the live display path of getCurrentDisplayId (real Display/SkbContainer attachment)",
+    "runtime behavior of com.qinggan.app.qgime.thirdscreen.ThirdScreenIMEService and the RU builds' full public lifecycle",
+    "coexistence of the two processes on a real A11 RU device (manifest-derived, not device-proven)",
+    "RU-vs-CN locale/content resource differences between generations (only within-pair identity is proven here)",
+    "oat/arm64 odex/vdex artifacts next to the retained APKs",
+    "everything covered by the stage-055 unproven list"
+  ],
+  "status": "host-ci-beta1: green/red host-JVM identity+chain slice evidence at the profile SDK only — NOT full CI contract acceptance and NOT a device/process claim"
+}

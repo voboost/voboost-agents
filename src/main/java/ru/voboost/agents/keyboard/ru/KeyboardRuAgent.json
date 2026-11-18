@@ -1,0 +1,50 @@
+{
+    "id": "keyboard-ru",
+    "startupPriority": "applications",
+    "category": "interface",
+    "status": "stable",
+    "order": 1,
+    "class": "ru.voboost.agents.keyboard.ru.KeyboardRuAgent",
+    "target": [
+        "com.qinggan.app.qgime",
+        "com.qinggan.app.qgime.second"
+    ],
+    "activation": {
+        "type": "checkbox",
+        "default": false
+    },
+    "disables": [
+        "keyboard-en"
+    ],
+    "title": {
+        "en": "Russian keyboard",
+        "ru": "Русская клавиатура",
+        "zh": "俄语键盘"
+    },
+    "description": {
+        "en": "Replaces Chinese with Russian and keeps English available.",
+        "ru": "Заменяет китайскую раскладку русской, сохраняя английскую.",
+        "zh": "用俄语替换中文键盘布局，并保留英语。"
+    },
+    "applicability": {
+        "chip": [
+            "8155",
+            "nxp"
+        ],
+        "vehicle": [
+            "free",
+            "dreamer"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china"
+        ]
+    }
+}

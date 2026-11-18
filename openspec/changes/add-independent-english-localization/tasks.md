@@ -1,0 +1,6 @@
+- [x] Validate and apply the resource and agent contract before implementation.
+- [x] Generate only native English corrections from existing prepared inputs; retain native English wording and RU values-ru fallback.
+- [x] Implement the English lifecycle and one shared Settings locale-entry guard.
+- [x] Extend existing signed delivery, bootstrap, probes and cleanup to the exact second owner.
+- [x] Verify independent activation, concurrent probes, selected locale preservation and isolated cleanup with focused host tests.
+- [ ] Review the complete diff independently; preserve explicit A9/A11 runtime evidence gaps until the agreed source cut.

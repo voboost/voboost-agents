@@ -1,0 +1,1 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/authored_background_fixture"/><foreground android:drawable="@drawable/authored_ring_vector_fixture"/></adaptive-icon>

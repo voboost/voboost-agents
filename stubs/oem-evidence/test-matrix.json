@@ -1,0 +1,3495 @@
+{
+  "schema": 1,
+  "scope": "User-confirmed: Free A09 6.0.3 CN, Free A11 7.2.0 CN, Free A11 RU rc7.1, Free A11 RU rc1 Sport+.",
+  "androidPlatforms": [
+    28,
+    30
+  ],
+  "agentRoster": [
+    "settings",
+    "launcher-apps",
+    "keyboard-ru",
+    "keyboard-en",
+    "font-cyrillic",
+    "vehicle-drive-forced-ev",
+    "vehicle-drive-pedestrian-warning"
+  ],
+  "cases": [
+    {
+      "id": "FIX-01",
+      "group": "Точность fixture",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "source+slice",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Source manifest с hashes и explicit adaptations",
+      "action": "Повторить детерминированный импорт OEM slice",
+      "expected": "Exact copy совпадает; extracted-method/XML-node hashes совпадают с выбранным оригиналом; каждое изменение перечислено",
+      "control": "Изменение OEM input или незаявленная правка slice делает check красным",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FIX-02",
+      "group": "Точность fixture",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Original stock trace/expected properties до агента",
+      "action": "Выполнить slice без Voboost и без hook emulation",
+      "expected": "Штатный результат, topology и callbacks совпадают с origin oracle для данного профиля",
+      "control": "Неверный stub orientation, искусственный ready или неверная registration signature обнаруживаются",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FIX-03",
+      "group": "Точность fixture",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Adapters только на объявленных внешних boundaries",
+      "action": "Вызвать неописанный внешний путь",
+      "expected": "Explicit unsupported/unexpected-call failure с именем boundary; не default 0/null success",
+      "control": "Объявленный сценарий с scripted result проходит",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FIX-04",
+      "group": "Точность fixture",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "build",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Compile API stubs и OEM behavioral classes существуют отдельно",
+      "action": "Проверить resolved class origins и production DEX closure",
+      "expected": "Каждый FQCN в runtime имеет одного владельца; production не содержит fixture/support classes/resources",
+      "control": "Подмешанный compile-only QGRadioGroup или дубликат State/Events отвергается",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FIX-05",
+      "group": "Точность fixture",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "build+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Manifest/profiles и dependency lock из OEM metadata",
+      "action": "Прочитать manifest и PackageManager effective properties fixture APK",
+      "expected": "Package/process/targetSdk/ABI/library profile соответствует выбранному OEM; adaptations явны",
+      "control": "targetSdk33 из старого stub не проходит за OEM target30/31/28",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FIX-06",
+      "group": "Точность fixture",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Host hook seam tests and real native hook tests have distinct labels",
+      "action": "Verify the route used by a claimed integration test",
+      "expected": "Direct HookParam/private callback invocation remains component evidence; full hooked OEM call chain runs with actual native bridge",
+      "control": "A test that bypasses HookEngine/AgentEntry cannot close native/public-bootstrap acceptance",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LIFE-01",
+      "group": "Общий lifecycle",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-native",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Valid exact profile, AgentEntry generation/module registration",
+      "action": "Применить desired через штатный entry и вызвать реальное OEM событие",
+      "expected": "Выбран ровно нужный agent/executor; наблюдаемый effect соответствует отдельному case; status привязан generation",
+      "control": "Wrong process либо missing mandatory capability не ставит частичных hooks",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LIFE-02",
+      "group": "Общий lifecycle",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Агент активен, stock trace зафиксирован",
+      "action": "Disable → дождаться bounded cleanup → повторить OEM событие",
+      "expected": "OEM behavior восстановлен, own hooks/listeners/tasks/views отсутствуют; чужие ресурсы сохранены",
+      "control": "Обычный active event показывает ожидаемое изменение до disable",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LIFE-03",
+      "group": "Общий lifecycle",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Один полный enable/disable уже выполнен",
+      "action": "Повторить 20 lifecycle циклов с разными event ordering seeds",
+      "expected": "Нет удвоения callback/effect; owned-resource ledger возвращается к baseline каждый цикл",
+      "control": "Контрольный leak в test adapter обнаруживается ledger и semantic assertion",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LIFE-04",
+      "group": "Общий lifecycle",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Во время старта возможны N registration steps",
+      "action": "Внести отказ после каждой registration и повторить stop",
+      "expected": "No false ready; partial resources либо сняты, либо retained for retry; успешный retry снимает всё",
+      "control": "Normal full start/stop проходит с теми же fixture inputs",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LIFE-05",
+      "group": "Общий lifecycle",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Callback захвачен до stop/replacement",
+      "action": "Удержать callback → stop → новая generation → отпустить старый",
+      "expected": "Old callback не мутирует OEM/новое состояние; новая generation работает",
+      "control": "Callback в active generation выполняется один раз",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LIFE-06",
+      "group": "Общий lifecycle",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Реальный cleanup API может бросить до удаления",
+      "action": "Fail-first unregister/unhook → повторный stop",
+      "expected": "Ownership сохраняется до физического освобождения, error не выдаётся за cleanup complete",
+      "control": "Unregister-after-removal failure отдельно не приводит к удалению чужого handle",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LIFE-07",
+      "group": "Общий lifecycle",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-native",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Текущая generation A в target process",
+      "action": "Подготовить B; проверить retained A, затем естественный restart target",
+      "expected": "До предусмотренного restart нет смешения A/B; после него общий ABI и callbacks принадлежат B",
+      "control": "Два процесса одновременно сохраняют независимые runtime contexts",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LIFE-08",
+      "group": "Общий lifecycle",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Точный fault producer после ready",
+      "action": "Вызвать terminal fault, удержать desired неизменным, затем replacement",
+      "expected": "Logical fence соблюдён; cleanup debt наблюдаем и не объявлен released; replacement завершает cleanup",
+      "control": "Нельзя вызывать private fault методом reflection вместо реального producer и считать это reachability",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "UI-01",
+      "group": "Общий UI",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "OEM layout_menu_with_icon и exact widgets/resources",
+      "action": "Открыть штатный Settings, затем mount Voboost",
+      "expected": "Сохраняются stock children/order/IDs/geometry; новая вкладка в требуемом месте с OEM widget type",
+      "control": "Без агента остаётся ровно stock menu; неверная orientation fixture падает",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "UI-02",
+      "group": "Общий UI",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "OEM focus/selected-tab code, resource-backed IDs",
+      "action": "Выбрать вкладку → потерять/вернуть focus",
+      "expected": "getResourceName и OEM re-check корректны, selected marker соответствует content",
+      "control": "generatedViewId без требуемого resource identity не становится зеленой baseline",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "UI-03",
+      "group": "Общий UI",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Выбрана одна own contribution, есть stock и другая own",
+      "action": "Withdraw выбранную и затем невыбранную contribution",
+      "expected": "Нет null lookup или alias ID чужой вкладки; определённый fallback selection; чужой content сохранён",
+      "control": "Stable order при обновлении title/config без withdraw",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "UI-04",
+      "group": "Общий UI",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Реальный mount через публичный registry, Activity создана OEM flow",
+      "action": "Close → main queue drain",
+      "expected": "Own views и listeners исчезли; stock siblings остались; repeated close идемпотентен",
+      "control": "Bound stock removal control; не создавать только private HookSetting fields",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "UI-05",
+      "group": "Общий UI",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Два поколения одной mount identity",
+      "action": "Close старый handle после публикации нового",
+      "expected": "Новый Mount/Fragment/factory остаётся тем же объектом, старый не удаляет replacement",
+      "control": "Обычный текущий close снимает текущую публикацию",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "UI-06",
+      "group": "Общий UI",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Panel/Dialog с action callbacks",
+      "action": "Открыть → изменить → Back/dismiss/destroyView",
+      "expected": "Listeners/observers/tasks освобождены, поздний click не вызывает action",
+      "control": "До dismiss action вызывается один раз",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "UI-07",
+      "group": "Общий UI",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "OEM theme manager adapter и реальные drawable selectors",
+      "action": "Переключить light/dark при открытом Panel и Dialog",
+      "expected": "Text/background/selector/slider/checkbox остаются OEM-consistent, state не сброшен, listeners не дублируются",
+      "control": "Stock соседний control проходит ту же theme смену",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "UI-08",
+      "group": "Общий UI",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Точный resource profile и pinned viewport/density/fontScale",
+      "action": "Сравнить mounted geometry и screenshot crop controls",
+      "expected": "Mount не обнуляет OEM-derived margins; baseline alignment, hit regions, selected/disabled states соответствуют эталону",
+      "control": "Golden получен независимо от Voboost renderer; update-golden не автоматический",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "UI-09",
+      "group": "Общий UI",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "SavedState от выбранной own вкладки; OEM dependency profile",
+      "action": "Activity recreation/config change",
+      "expected": "Tab/config/fragment arguments сохраняются согласно контракту; нет SuperNotCalledException и повторных listeners",
+      "control": "Нормальное OEM stock fragment recreation проходит",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "UI-10",
+      "group": "Общий UI",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "device-native",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Cold target process, module child loaders, savedState",
+      "action": "Убить target → daemon reinject → восстановить Activity",
+      "expected": "Injected fragment восстанавливается через корректную текущую generation, без ClassNotFound/старого cache class",
+      "control": "Warm cache и cold cache отдельные cases; flat Robolectric classpath этот gate не закрывает",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "UI-11",
+      "group": "Общий UI",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "device-native",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "A fragment сохранён; новый module B с тем же FQCN",
+      "action": "Restart/rebind/restoration B",
+      "expected": "Fragment classloader/behavior принадлежит B, общие State/Events единственны",
+      "control": "Явный class identity probe отличает A и B, не только одинаковый class name",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "UI-12",
+      "group": "Общий UI",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Один OEM symbolic anchor отсутствует либо два похожих",
+      "action": "Запустить executor discovery",
+      "expected": "Отказ до mutation, stock menu остается intact, no false ready",
+      "control": "Exact unmodified profile успешно выбирается",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "UI-13",
+      "group": "Общий UI",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "XML resources, language/theme/config меняются",
+      "action": "Повторить open/select/close в допустимых configurations",
+      "expected": "Стабильные IDs, размеры и cleanup; неподдержанная variant даёт диагностированный отказ",
+      "control": "Resources другого firmware не подмешиваются для зеленого теста",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "SET-01",
+      "group": "settings",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Real daemon canonical plan и injected Settings",
+      "action": "UI checkbox/options click → E → commit → D/A → render",
+      "expected": "Confirmed UI совпадает с canonical persisted state и target agent state; trace связывает request/generation",
+      "control": "Изменение напрямую daemon CLI также републикует UI без local stale state",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "SET-02",
+      "group": "settings",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Отказ commit/transport либо нет ACK",
+      "action": "Нажать control, recreate только view, дождаться deadline",
+      "expected": "Pending/rejected отражены честно, последний confirmed state не подменён optimistic spec",
+      "control": "Успешный ACK переводит именно нужный request в confirmed",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "SET-03",
+      "group": "settings",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Настоящий poller/controller, A10 уже прочитан",
+      "action": "Удержать A10 → применить D11 → отпустить A10",
+      "expected": "Runtime11 не остановлен/не откатан; request acknowledgement не применяет старый desired повторно",
+      "control": "Foreign identity/catalog, invalid doc и same-generation conflict остаются rejected",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "SET-04",
+      "group": "settings",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "CLI и Settings читают один predecessor",
+      "action": "Одновременно language edit и startup mode edit",
+      "expected": "Оба intent сохранены либо конфликт явно rejected до ACK; нет ложного accepted lost update",
+      "control": "Последовательный control даёт тот же набор независимых полей",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "SET-05",
+      "group": "settings",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Серия быстрых edits и delayed/coalesced replies",
+      "action": "Отправить N изменений, переставить допустимые deliveries",
+      "expected": "Финальное confirmed значение совпадает с последним принятым intent; deadlines ограничены от submit",
+      "control": "Без response наступает определённый timeout, не N бесконечных очередей",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "SET-06",
+      "group": "settings",
+      "agents": [
+        "settings",
+        "keyboard-ru",
+        "keyboard-en"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Catalog содержит mutually exclusive keyboard choices",
+      "action": "Выбрать RU, затем EN, затем выключить",
+      "expected": "Демон/controller не оставляют одновременно конфликтующие hooks; UI соответствует выбранному набору",
+      "control": "Invalid conflicting plan не превращается в частичный successful apply",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LAU-01",
+      "group": "launcher-apps",
+      "agents": [
+        "launcher-apps"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "OEM AllAppDataManager/AccountManager/adapter, stock apps и launchable third-party",
+      "action": "OEM refresh/bind с активным агентом",
+      "expected": "Штатные apps сохраняются, допустимые сторонние добавлены по product policy с корректными label/icon",
+      "control": "Stock-only проход и no-launch-intent/system/disabled negatives",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LAU-02",
+      "group": "launcher-apps",
+      "agents": [
+        "launcher-apps"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Три candidate items, stock and third-party views",
+      "action": "Повторить все реально используемые bind overloads и recycle",
+      "expected": "Нет stale icon/title/listener; item identity и account ownership корректны",
+      "control": "Fixture без application icon обнаруживает missing input, не product bug",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LAU-03",
+      "group": "launcher-apps",
+      "agents": [
+        "launcher-apps"
+      ],
+      "minimumEvidence": "device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Приложение-мишень фиксирует launch Intent и display",
+      "action": "Нажать реальную OEM card",
+      "expected": "Запущен правильный package/component/display; single click — один launch",
+      "control": "Stale/recycled view не запускает прошлое приложение",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LAU-04",
+      "group": "launcher-apps",
+      "agents": [
+        "launcher-apps"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Package install/remove/change и delayed rescan",
+      "action": "Переставить callbacks, сменить lifecycle generation",
+      "expected": "Catalog converges к актуальному PackageManager view; старый scan не заменяет новый",
+      "control": "No-op refresh не дублирует items",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LAU-05",
+      "group": "launcher-apps",
+      "agents": [
+        "launcher-apps"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Две OEM account/owner contexts",
+      "action": "Сменить owner во время projection и остановить агент",
+      "expected": "Восстанавливаются только собственные edits соответствующего owner; чужая projection не удалена",
+      "control": "Последовательный same-owner rollback возвращает stock baseline",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LAU-06",
+      "group": "launcher-apps",
+      "agents": [
+        "launcher-apps"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Реальный callback terminal producer, один failed unregister/unhook",
+      "action": "Fault после ready → unchanged desired → stop/replacement",
+      "expected": "Logical fence и physical cleanup state различены; после успешного retry registrations baseline",
+      "control": "Успешная cleanup control не оставляет debt",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "LAU-07",
+      "group": "launcher-apps",
+      "agents": [
+        "launcher-apps"
+      ],
+      "minimumEvidence": "device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "API28/API30, точный OEM targetSdk/domain/queries",
+      "action": "Сравнить launcher roster с видимыми разрешёнными PackageManager entries",
+      "expected": "Отсутствие пакета из-за visibility не маскируется fake PM; tests фиксируют реальные видимые inputs и intended additions",
+      "control": "Diagnostic targetSdk30 toggle-run отдельно от OEM acceptance profile",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "KEY-01",
+      "group": "keyboard-ru/en",
+      "agents": [
+        "keyboard-ru",
+        "keyboard-en"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Оригинальные InputModeSwitcher/SkbPool/SoftKeyboard/XML для primary и second APK отдельно",
+      "action": "Старт IME → открыть keyboard → переключить режим",
+      "expected": "Точный required layout/mode сохраняет OEM rows/options; настоящий key output соответствует выбранной раскладке",
+      "control": "Stock language/layout oracle до агента; каждый APK отдельная positive fixture",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "KEY-02",
+      "group": "keyboard-ru/en",
+      "agents": [
+        "keyboard-ru"
+      ],
+      "minimumEvidence": "device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Real IME/InputConnection; normal/shift/symbol pages",
+      "action": "Нажать объявленные русские keys, shift, symbol, backspace, selection replacement",
+      "expected": "InputConnection получает ожидаемые буквы/регистр/delete без double commit; EN/Symbol behavior по контракту",
+      "control": "Expected char table задана из требования, не вычисляется самим layout patcher",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "KEY-03",
+      "group": "keyboard-ru/en",
+      "agents": [
+        "keyboard-en"
+      ],
+      "minimumEvidence": "device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "OEM пытается восстановить Chinese/input mode через обычные callbacks",
+      "action": "Open/reopen/mode change после enable EN",
+      "expected": "Разрешённые English/symbol modes и key events; заблокированный mode не возвращается через другой callback",
+      "control": "После disable stock mode behavior восстановлено",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "KEY-04",
+      "group": "keyboard-ru/en",
+      "agents": [
+        "keyboard-ru",
+        "keyboard-en"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Все используемые drawables/hitboxes/theme assets загружены",
+      "action": "Theme/size/config change и cache invalidation",
+      "expected": "Glyph labels, pressed/disabled states и hitboxes согласованы; не остаются старые cached layout objects",
+      "control": "Repeated same-config access использует допустимый cache без duplicate resources",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "KEY-05",
+      "group": "keyboard-ru/en",
+      "agents": [
+        "keyboard-ru",
+        "keyboard-en"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Captured key/mode callback до stop/replacement",
+      "action": "Stop/re-enable либо RU→EN при удержанном callback",
+      "expected": "Старый callback не меняет новый layout/commit; owned hooks/textures/caches сняты по контракту",
+      "control": "Нормальная активная клавиша выдаёт один commit",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "KEY-06",
+      "group": "keyboard-ru/en",
+      "agents": [
+        "keyboard-ru",
+        "keyboard-en"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Hook installation fails на каждом N, getter/setter throws",
+      "action": "Start failure и повтор stop",
+      "expected": "Не повреждён штатный mode, no partial active; cleanup retry возможен",
+      "control": "Клон OEM со missing/ambiguous method отклоняется до mutation",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "KEY-07",
+      "group": "keyboard-ru/en",
+      "agents": [
+        "keyboard-ru",
+        "keyboard-en"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Primary и second IME работают разными процессами",
+      "action": "Переключить desired RU/EN и перезапустить только один process",
+      "expected": "Оба процесса получают правильную policy, но не делят Java singleton/resources; restarted process reattaches",
+      "control": "Не перезапущенный process сохраняет свою valid generation до предусмотренной смены",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FNT-01",
+      "group": "font-cyrillic",
+      "agents": [
+        "font-cyrillic"
+      ],
+      "minimumEvidence": "unit+slice",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Точные known defective font bytes/hash",
+      "action": "Запросить шрифт реальным OEM font loader",
+      "expected": "Меняются только разрешённые cmap/glyph/metric элементы; font структура валидна; expected mapping независим",
+      "control": "Well-formed unknown font и уже корректный font побайтно неизменны",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FNT-02",
+      "group": "font-cyrillic",
+      "agents": [
+        "font-cyrillic"
+      ],
+      "minimumEvidence": "device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "OEM BoldText/BoldRadio font path + real Android Typeface",
+      "action": "Отрисовать контрольные Cyrillic/Latin/digits строки",
+      "expected": "Исправлены нужные glyph/metrics, Latin и layout baseline не ухудшены; no tofu",
+      "control": "Stock defective screenshot показывает исходный симптом в том же environment",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FNT-03",
+      "group": "font-cyrillic",
+      "agents": [
+        "font-cyrillic"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Resources/id и profile-qualified asset identity",
+      "action": "Запросить same/different qualifiers и заменить legal backing profile",
+      "expected": "Cache не применяет verified patch к непроверенным bytes; unknown остаётся stock",
+      "control": "Synthetic same-id/different-bytes property не заменяет найденный OEM qualifier trigger",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FNT-04",
+      "group": "font-cyrillic",
+      "agents": [
+        "font-cyrillic"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Malformed/truncated/oversize/unknown font",
+      "action": "Вызвать loader",
+      "expected": "Fail closed без corrupt Typeface, patch/write чужих bytes отсутствует",
+      "control": "Valid known asset остаётся рабочим",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FNT-05",
+      "group": "font-cyrillic",
+      "agents": [
+        "font-cyrillic"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Typeface создан до disable, ещё один запрос после disable",
+      "action": "Stop/re-enable/replacement",
+      "expected": "Новые loader calls после stop stock; существующий immutable Typeface не выдаётся за уничтоженный; retained hooks освобождены",
+      "control": "Normal active callback получает patched font",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FNT-06",
+      "group": "font-cyrillic",
+      "agents": [
+        "font-cyrillic"
+      ],
+      "minimumEvidence": "build+slice",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Все 42 catalog target package rows",
+      "action": "Сгенерировать package→APK→font loader/resource matrix",
+      "expected": "Каждый target имеет конкретное evidence или explicit missing coverage; identical input groups дедуплицированы по bytes/loader",
+      "control": "Нельзя объявить все42 проверенными по одному Settings font",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FNT-07",
+      "group": "font-cyrillic",
+      "agents": [
+        "font-cyrillic"
+      ],
+      "minimumEvidence": "device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "API28/API30 и обоих ABI процесса по факту профиля",
+      "action": "Повторить real loader/create/render positive-negative cases",
+      "expected": "Runtime не крашится и не меняет unknown resource; визуальные goldens разделены по platform/profile",
+      "control": "Native host Typeface mock не закрывает Android rasterization",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FEV-01",
+      "group": "vehicle-drive-forced-ev",
+      "agents": [
+        "vehicle-drive-forced-ev"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Complete current OEM state continuous-up; persisted intent",
+      "action": "Выполнить public startAsync без transport boundary",
+      "expected": "Нет restore write только из-за startup; readiness/status соответствует контракту",
+      "control": "Наблюдённый разрешённый reset/down-up в следующем case действительно открывает restore",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FEV-02",
+      "group": "vehicle-drive-forced-ev",
+      "agents": [
+        "vehicle-drive-forced-ev"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Known applicable Free profile, confirmed armed intent",
+      "action": "OEM reset/down→up → action ACK0 → delayed readback forced=5",
+      "expected": "Ровно разрешённый restore; completion только после правильного feedback, не одного ACK",
+      "control": "ACK reject/timeout/wrong readback не считается restored",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FEV-03",
+      "group": "vehicle-drive-forced-ev",
+      "agents": [
+        "vehicle-drive-forced-ev"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Forced state подтверждён в текущей activation",
+      "action": "Ручной disarm в гонке с admission action",
+      "expected": "После fence нет новой restore; уже admitted action корректно drain; intent durably disarmed",
+      "control": "Stale previous activation disarm не перезаписывает новый rearm",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FEV-04",
+      "group": "vehicle-drive-forced-ev",
+      "agents": [
+        "vehicle-drive-forced-ev"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Action callback синхронно вызывает stop/disarm",
+      "action": "Выполнить reentrant action и затем cleanup retry",
+      "expected": "Нет self-deadlock; pending cleanup разрешается после выхода OEM call; stop не пишет CAN",
+      "control": "Нереентрантный action завершает тот же lifecycle",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FEV-05",
+      "group": "vehicle-drive-forced-ev",
+      "agents": [
+        "vehicle-drive-forced-ev"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Durable intent store fail-before/fail-after/late completion",
+      "action": "Переставить disarm persistence и rearm",
+      "expected": "Старый retry не возвращает restore authority; failure не скрыт",
+      "control": "Normal persistence сохраняется после реального fixture process restart в device tier",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FEV-07",
+      "group": "vehicle-drive-forced-ev",
+      "agents": [
+        "vehicle-drive-forced-ev"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Missing/ambiguous capability, wrong facts либо transport unavailable",
+      "action": "Start/reconcile/stop",
+      "expected": "No side effect до полного admission; unknown fact outcome фиксируется по принятому contract, не guessed supported",
+      "control": "Exact supported profile и resumed transport дают достижимый positive path",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "FEV-08",
+      "group": "vehicle-drive-forced-ev",
+      "agents": [
+        "vehicle-drive-forced-ev"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Settings desired + daemon durable state + SystemService OEM wrapper",
+      "action": "Enable→arm from feedback→process crash→reattach→boundary→restore→disable",
+      "expected": "Intent/episode semantics сохраняются через IPC/restart; disable/stop без CAN writes",
+      "control": "Cold process restart не подменён новым объектом в той же JVM",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PED-01",
+      "group": "vehicle-drive-pedestrian-warning",
+      "agents": [
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "OEM HUM_VSP value1 disabled authoritative",
+      "action": "Public startAsync, без private flag writes",
+      "expected": "Readiness завершается по контракту; write не нужен для уже disabled; no pending dead loop",
+      "control": "Stock getInstance unavailable затем available проверяет реальный init callback",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PED-02",
+      "group": "vehicle-drive-pedestrian-warning",
+      "agents": [
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Confirmed disabled armed; observe true transport down/up",
+      "action": "При feedback enabled2 выполнить restore",
+      "expected": "Set exact verified OEM identity/value1; ACK0 и immediate direct readback1 завершают попытку",
+      "control": "ACK0/readback2 не success; reject требует bounded policy retry",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PED-03",
+      "group": "vehicle-drive-pedestrian-warning",
+      "agents": [
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Confirmed disabled, без transport boundary",
+      "action": "Manual OEM enable1→2",
+      "expected": "Принять выбор пользователя и disarm; no compensating write",
+      "control": "Тот же2 после разрешённого down/up относится другому transition",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PED-04",
+      "group": "vehicle-drive-pedestrian-warning",
+      "agents": [
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Read -1/unknown value, stale callback",
+      "action": "Poll/feedback/start retry",
+      "expected": "Unknown не записывается как authoritative disabled/enabled; no unsupported write",
+      "control": "Values1/2 проходят exact normal branches",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PED-05",
+      "group": "vehicle-drive-pedestrian-warning",
+      "agents": [
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Clean stop vs abrupt process loss на armed state",
+      "action": "Restart по обоим путям",
+      "expected": "Clean restart принимает первый current authoritative выбор; abrupt loss сохраняет confirmed intent по контракту",
+      "control": "Stop не выполняет setVehicleState",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PED-06",
+      "group": "vehicle-drive-pedestrian-warning",
+      "agents": [
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Fence persistence/unregister failures",
+      "action": "Stop → failed cleanup → restart attempt → successful retry",
+      "expected": "Restart blocked до завершения cleanup authority, затем нет stale listener",
+      "control": "Normal stop освобождает observer/binding и task ledger",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PED-07",
+      "group": "vehicle-drive-pedestrian-warning",
+      "agents": [
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Transport flaps, late init, duplicate listener delivery",
+      "action": "Доставить permutations с bounded retry clock",
+      "expected": "Один разрешённый restore attempt/episode; нет duplicate command после принятого feedback",
+      "control": "Новый настоящий episode может дать новое разрешённое действие",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PED-08",
+      "group": "vehicle-drive-pedestrian-warning",
+      "agents": [
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "UI toggle→daemon→SystemService и реальный AgentState IPC",
+      "action": "Пройти enable/feedback/restart/disable",
+      "expected": "Уровни enabled, ready, armed, restored различены по observables; durable bytes согласованы",
+      "control": "Не устанавливать restoreAuthorized reflection для получения green",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PLT-01",
+      "group": "Android9/11 platform",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-native",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "API28/API30 exact image+ABI+OEM manifest",
+      "action": "Start fixture и считать actual UID/domain/targetSdk/class origins",
+      "expected": "Recorded facts совпадают с объявленным acceptance profile; иначе gate blocked/failed",
+      "control": "Diagnostic altered targetSdk — отдельный профиль, не подмена OEM",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PLT-02",
+      "group": "Android9/11 platform",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-native",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Actual native bridge/LSPlant/ART, common+module DEX",
+      "action": "Поставить before/after/replacement hooks и вызвать OEM original",
+      "expected": "Результат/throw/arguments/original-call-count/unhook соответствуют contract на обеих OS",
+      "control": "No bridge emulation или direct HookParam invocation в native receipt",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PLT-03",
+      "group": "Android9/11 platform",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-native",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Hook становится callable между prepare и publish",
+      "action": "Удержать границу публикации backup на реальном API",
+      "expected": "Callback не видит отсутствующий original; no deadlock/default-success",
+      "control": "Control после полного publication вызывает original ровно раз",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PLT-04",
+      "group": "Android9/11 platform",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-native",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Настоящие module child classloaders",
+      "action": "Загрузить две generations и сверить common State/Events/AgentExecutor identity",
+      "expected": "Common единый, OEM module classes distinct; retained generation не получает чужой registry",
+      "control": "Дубликат common класса обнаруживается до признания native suite green",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PLT-05",
+      "group": "Android9/11 platform",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-native",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Legitimate fixture app/target в actual SELinux contexts",
+      "action": "Log/OTA connect, native pipes/replies и memfd load при Enforcing",
+      "expected": "Разрешены только нужные runtime paths; отказ не объявлен successful attach",
+      "control": "Permissive либо emulator-skip не закрывает Enforcing gate",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PLT-06",
+      "group": "Android9/11 platform",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-native",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "OEM targetSdk values и Android visibility/reflection restrictions",
+      "action": "Выполнить PM/reflection/IPC tests на API28/API30",
+      "expected": "Нет скрытой нормализации к latest targetSdk; реальные permission/access errors отражены",
+      "control": "Compat-toggle diagnostics отмечены отдельно, default OEM profile повторён после них",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PLT-07",
+      "group": "Android9/11 platform",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-native",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "IME/Activity configuration lifecycle и реальные package processes",
+      "action": "Recreate Activity, сменить input target, убить только один target",
+      "expected": "Agent bootstrap/restoration/cleanup сохраняют contract для каждой OS",
+      "control": "Не использовать одну Robolectric VM как доказательство process death",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "PLT-08",
+      "group": "Android9/11 platform",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-native",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Native ABI каждого действительного target profile",
+      "action": "Прогнать actual hook/DEX bridge на arm64 и armeabi-v7a там, где такие processes заявлены",
+      "expected": "Каждая применимая ABI имеет отдельный result; x86 mock не закрывает ARM ABI",
+      "control": "Отсутствующая нужная image/toolchain — blocked, не passed",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "CHAIN-01",
+      "group": "Сквозные цепочки",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Rooted isolated image28/30; fixture Settings; complete test product",
+      "action": "Installer install → real daemon/injector/implant → Settings UI → disable/re-enable",
+      "expected": "Одновременно доказаны public bootstrap, visible menu и cleanup через реальные boundaries",
+      "control": "Stock run/invalid contract negative до injection",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "CHAIN-02",
+      "group": "Сквозные цепочки",
+      "agents": [
+        "settings",
+        "keyboard-ru",
+        "keyboard-en"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Settings и оба IME APK в отдельных processes",
+      "action": "RU select→type primary+second→EN select→type→restart one IME",
+      "expected": "UI confirmed plan, обе реальные раскладки и процессный lifecycle согласованы",
+      "control": "Reject/timeout не выдаёт local optimistic success",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "CHAIN-03",
+      "group": "Сквозные цепочки",
+      "agents": [
+        "settings",
+        "font-cyrillic"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Settings с original broken font и another verified font target",
+      "action": "Enable font→open OEM text→theme→disable→new loader call",
+      "expected": "Правильные glyph/metrics и UI appearance, новые requests после disable stock",
+      "control": "Unknown-font second target не меняется",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "CHAIN-04",
+      "group": "Сквозные цепочки",
+      "agents": [
+        "settings",
+        "launcher-apps"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Settings, Launcher, two dummy launchable apps",
+      "action": "Enable→OEM refresh→click→package removal→disable",
+      "expected": "Plan, launcher contents, actual launch Intent/display и rollback совпадают",
+      "control": "Hidden/nonlaunchable fixture не появляется случайно",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "CHAIN-05",
+      "group": "Сквозные цепочки",
+      "agents": [
+        "settings",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "OEM SystemService wrapper+scripted backend; daemon durable state",
+      "action": "Enable→confirmed user feedback→down/up→ACK/readback→restart→disable",
+      "expected": "Каждый агент соблюдает свой intent/episode контракт, не вмешивается в канал другого",
+      "control": "Backend записывает отсутствие любых writes в stop/disarm/unknown cases",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "CHAIN-06",
+      "group": "Сквозные цепочки",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Settings root, VehicleSetting editor и VehicleAir service, реальные IPC",
+      "action": "Editor edit→daemon commit→VehicleAir delayed event→effect→late callback stop",
+      "expected": "Трёхпроцессный policy path и physical-command request trace корректны; no shared JVM shortcut",
+      "control": "Одна остановленная target process не создаёт false global ready",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "CHAIN-08",
+      "group": "Сквозные цепочки",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Generation A active, code-identifiable B staged",
+      "action": "Apply B→retained A→restart→savedState→stop all",
+      "expected": "Нет mixed class identity/config, B active after promised transition, resources reclaimed",
+      "control": "Foreign catalog/generation rejected; unchanged A idempotent",
+      "priority": "core-reference",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "CHAIN-09",
+      "group": "Сквозные цепочки",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Actual installer lifecycle owner и точный fixture/product snapshot",
+      "action": "Install→exercise→uninstall через готовый strict observer",
+      "expected": "Stock host снова работает; device-owned cleanup/absence receipt проверен отдельно",
+      "control": "Exit0/пустое дерево UI не подменяют полный uninstall proof",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "CHAIN-10",
+      "group": "Сквозные цепочки",
+      "agents": [
+        "settings",
+        "launcher-apps",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        28,
+        30
+      ],
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "status": "designed-not-implemented",
+      "preconditions": "Все тесты одного profile с clean initial baseline",
+      "action": "Повторить whole smoke на втором OS/OEM profile",
+      "expected": "API28 и API30 имеют независимые named receipts/fixtures/results",
+      "control": "A09 source на API30 помечен diagnostic cross-run, не proof A11 OEM",
+      "priority": "targeted-regression-backlog",
+      "ruBehavior": "For China-only agent assert non-selection/stock preservation; for other agents reuse only applicable profile scenario with RU-specific OEM inputs.",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "RU-01",
+      "group": "RU applicability",
+      "agents": [
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "launcher-apps"
+      ],
+      "minimumEvidence": "device-chain",
+      "requiredAndroidApi": [
+        30
+      ],
+      "profiles": [
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "priority": "RU-core-extension",
+      "status": "designed-not-implemented",
+      "preconditions": "Trusted RU/global profile and complete current catalog",
+      "action": "Apply plan with China-only agents requested",
+      "expected": "These four agents are not selected/active and are not offered as supported UI controls; stock behavior unchanged",
+      "control": "The same agents can activate in exact supported CN profile",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "RU-02",
+      "group": "RU stock preservation",
+      "agents": [
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "launcher-apps"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        30
+      ],
+      "profiles": [
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "priority": "RU-core-extension",
+      "status": "designed-not-implemented",
+      "preconditions": "Exact RU IME/font/Launcher stock baseline",
+      "action": "Enable allowed Voboost agents, type/navigate/render, disable all",
+      "expected": "RU keyboard/font/launcher retain original behavior without double translation/patching",
+      "control": "Compare to same RU stock baseline, not CN golden",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "RU-03",
+      "group": "RU UI",
+      "agents": [
+        "settings"
+      ],
+      "minimumEvidence": "slice+device",
+      "requiredAndroidApi": [
+        30
+      ],
+      "profiles": [
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "priority": "RU-core-extension",
+      "status": "designed-not-implemented",
+      "preconditions": "Exact RU layouts/resources and product Russian text",
+      "action": "Open/select/dialog/theme/recreate/close",
+      "expected": "Geometry and click targets work with long Russian captions; no CN-only anchor assumptions",
+      "control": "Separate stock RU baseline and missing/ambiguous anchor negative",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "RU-04",
+      "group": "RU functional agents",
+      "agents": [
+        "settings",
+        "vehicle-drive-forced-ev",
+        "vehicle-drive-pedestrian-warning"
+      ],
+      "minimumEvidence": "slice+device-chain",
+      "requiredAndroidApi": [
+        30
+      ],
+      "profiles": [
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "priority": "RU-core-extension",
+      "status": "designed-not-implemented",
+      "preconditions": "Confirmed applicable facts plus RU OEM contract",
+      "action": "Run matching CORE groups with same semantic events",
+      "expected": "Same product invariants but exact RU source/bindings; unsupported capability is not silently called a positive pass",
+      "control": "Required positive fails if claimed supported RU fixture cannot bind",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    },
+    {
+      "id": "RU-05",
+      "group": "RU isolation",
+      "agents": [
+        "settings",
+        "keyboard-ru",
+        "keyboard-en",
+        "font-cyrillic",
+        "vehicle-drive-pedestrian-warning",
+        "vehicle-drive-forced-ev",
+        "launcher-apps"
+      ],
+      "minimumEvidence": "device-native",
+      "requiredAndroidApi": [
+        30
+      ],
+      "profiles": [
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "priority": "RU-core-extension",
+      "status": "designed-not-implemented",
+      "preconditions": "Clean RU fixture process, generation with global facts",
+      "action": "Load/restart/replace and inspect selected agents/classes",
+      "expected": "CN fixture state does not leak into RU; no mixed resource/class origin",
+      "control": "Switching locale text alone on CN firmware is not RU acceptance",
+      "activationPolicy": "Use marketApplicability for each listed agent: required functional positive for eligible agent/profile; explicit non-selection and stock-preservation for ineligible RU China-only agents. Do not skip a required positive as unsupported."
+    }
+  ],
+  "executionPolicy": "24 core scenario groups include all four fixed profiles with applicability-specific expectations. No multiplication of targetSdk/library/domain variants; detailed cases are regression backlog, not a custom runtime DSL.",
+  "core": [
+    {
+      "id": "CORE-01",
+      "title": "Штатное меню и добавление Voboost",
+      "caseRefs": [
+        "UI-01",
+        "FIX-02"
+      ],
+      "minimumEvidence": "slice",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-02",
+      "title": "Выбор вкладки и focus",
+      "caseRefs": [
+        "UI-02",
+        "UI-03"
+      ],
+      "minimumEvidence": "slice",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-03",
+      "title": "Disable → drain → re-enable",
+      "caseRefs": [
+        "UI-04",
+        "LIFE-02"
+      ],
+      "minimumEvidence": "slice",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-04",
+      "title": "Dialog dismiss освобождает callbacks",
+      "caseRefs": [
+        "UI-06"
+      ],
+      "minimumEvidence": "slice",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-05",
+      "title": "Theme и OEM geometry",
+      "caseRefs": [
+        "UI-07",
+        "UI-08"
+      ],
+      "minimumEvidence": "slice",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-06",
+      "title": "Activity recreation",
+      "caseRefs": [
+        "UI-09"
+      ],
+      "minimumEvidence": "slice",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-07",
+      "title": "Settings click → confirmed state",
+      "caseRefs": [
+        "SET-01",
+        "SET-02"
+      ],
+      "minimumEvidence": "device-chain",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-08",
+      "title": "Поздний ACK не ломает новое состояние",
+      "caseRefs": [
+        "SET-03"
+      ],
+      "minimumEvidence": "slice",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-09",
+      "title": "Launcher: merge и bind",
+      "caseRefs": [
+        "LAU-01",
+        "LAU-02"
+      ],
+      "minimumEvidence": "slice",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-10",
+      "title": "Launcher: click и disable rollback",
+      "caseRefs": [
+        "LAU-03",
+        "LAU-05"
+      ],
+      "minimumEvidence": "device",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-11",
+      "title": "RU: настоящий ввод в обоих IME",
+      "caseRefs": [
+        "KEY-01",
+        "KEY-02"
+      ],
+      "minimumEvidence": "device",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-12",
+      "title": "EN и переключение RU↔EN",
+      "caseRefs": [
+        "KEY-03",
+        "KEY-05"
+      ],
+      "minimumEvidence": "device",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-13",
+      "title": "Font: known и unknown bytes",
+      "caseRefs": [
+        "FNT-01",
+        "FNT-04"
+      ],
+      "minimumEvidence": "slice",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-14",
+      "title": "Font: настоящий Typeface/текст",
+      "caseRefs": [
+        "FNT-02"
+      ],
+      "minimumEvidence": "device",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-15",
+      "title": "ForcedEV: startup без лишней записи",
+      "caseRefs": [
+        "FEV-01"
+      ],
+      "minimumEvidence": "slice",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-16",
+      "title": "ForcedEV: boundary, ACK/readback, disarm",
+      "caseRefs": [
+        "FEV-02",
+        "FEV-03"
+      ],
+      "minimumEvidence": "slice",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-17",
+      "title": "Pedestrian: readiness и уже disabled",
+      "caseRefs": [
+        "PED-01"
+      ],
+      "minimumEvidence": "slice",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-18",
+      "title": "Pedestrian: recovery vs manual enable",
+      "caseRefs": [
+        "PED-02",
+        "PED-03"
+      ],
+      "minimumEvidence": "slice",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-23",
+      "title": "Настоящее внедрение и classloader",
+      "caseRefs": [
+        "LIFE-01",
+        "PLT-02",
+        "PLT-04"
+      ],
+      "minimumEvidence": "device-native",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    },
+    {
+      "id": "CORE-24",
+      "title": "Cold process restore новой generation",
+      "caseRefs": [
+        "UI-10",
+        "UI-11",
+        "CHAIN-08"
+      ],
+      "minimumEvidence": "device-native",
+      "profiles": [
+        "free09-cn-603",
+        "free11-cn-720",
+        "free11-ru-rc71",
+        "free11-ru-rc1"
+      ],
+      "ruVariant": "User confirmed both RU profiles. China-only agents use RU-01/RU-02 negative admission/stock control; eligible agents use same semantic core with exact RU inputs."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "free09-cn-603",
+      "firmware": "voyah-free-09-chinese-20260106-6.0.3",
+      "androidApi": 28,
+      "market": "china",
+      "scope": "confirmed-by-user",
+      "label": "6.0.3 CN"
+    },
+    {
+      "id": "free11-cn-720",
+      "firmware": "voyah-free-11-chinese-20260530-7.2.0",
+      "androidApi": 30,
+      "market": "china",
+      "scope": "confirmed-by-user",
+      "label": "7.2.0 CN"
+    },
+    {
+      "id": "free11-ru-rc71",
+      "firmware": "voyah-free-11-russian-20250510-rc7.1",
+      "androidApi": 30,
+      "market": "global",
+      "scope": "confirmed-by-user",
+      "label": "RU rc7.1"
+    },
+    {
+      "id": "free11-ru-rc1",
+      "firmware": "voyah-free-11-russian-20260318-rc1",
+      "androidApi": 30,
+      "market": "global",
+      "scope": "confirmed-by-user",
+      "label": "RU rc1 / Sport+"
+    }
+  ],
+  "marketApplicability": {
+    "font-cyrillic": {
+      "status": "stable",
+      "allowedMarkets": [
+        "china"
+      ],
+      "RU_expected": "not-selected-stock-unchanged"
+    },
+    "keyboard-en": {
+      "status": "stable",
+      "allowedMarkets": [
+        "china"
+      ],
+      "RU_expected": "not-selected-stock-unchanged"
+    },
+    "keyboard-ru": {
+      "status": "stable",
+      "allowedMarkets": [
+        "china"
+      ],
+      "RU_expected": "not-selected-stock-unchanged"
+    },
+    "launcher-apps": {
+      "status": "stable",
+      "allowedMarkets": [
+        "china"
+      ],
+      "RU_expected": "not-selected-stock-unchanged"
+    },
+    "settings": {
+      "status": "unstable",
+      "allowedMarkets": [
+        "china",
+        "global"
+      ],
+      "RU_expected": "functional-if-other-facts-and-contract-match"
+    },
+    "vehicle-drive-forced-ev": {
+      "status": "stable",
+      "allowedMarkets": [
+        "china",
+        "global"
+      ],
+      "RU_expected": "functional-if-other-facts-and-contract-match"
+    },
+    "vehicle-drive-pedestrian-warning": {
+      "status": "stable",
+      "allowedMarkets": [
+        "china",
+        "global"
+      ],
+      "RU_expected": "functional-if-other-facts-and-contract-match"
+    }
+  },
+  "offlineAcceptance": [
+    {
+      "caseId": "CORE-01",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-01",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-01",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-01",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-02",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-02",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-02",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-02",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-03",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-03",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-03",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-03",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-04",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-04",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-04",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-04",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-05",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-05",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-05",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-05",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-06",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-06",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-06",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-06",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-07",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-07",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-07",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-07",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-08",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-08",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-08",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-08",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-09",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-09",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-09",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-09",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-10",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-10",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-10",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-10",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-11",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-11",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-11",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-11",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-12",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-12",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-12",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-12",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-13",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-13",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-13",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-13",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-14",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-14",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-14",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-14",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-15",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-15",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-15",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-15",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-16",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-16",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-16",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-16",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-17",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-17",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-17",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-17",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-18",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-18",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-18",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-18",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-23",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-23",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-23",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-23",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "CORE-24",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "CORE-24",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "CORE-24",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "CORE-24",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "FIX-01",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "FIX-01",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "FIX-01",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "FIX-01",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "FIX-02",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "FIX-02",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "FIX-02",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "FIX-02",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "FIX-03",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "FIX-03",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "FIX-03",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "FIX-03",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "FIX-04",
+      "profile": "free09-cn-603"
+    },
+    {
+      "caseId": "FIX-04",
+      "profile": "free11-cn-720"
+    },
+    {
+      "caseId": "FIX-04",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "FIX-04",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "RU-01",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "RU-01",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "RU-02",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "RU-02",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "RU-03",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "RU-03",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "RU-04",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "RU-04",
+      "profile": "free11-ru-rc1"
+    },
+    {
+      "caseId": "RU-05",
+      "profile": "free11-ru-rc71"
+    },
+    {
+      "caseId": "RU-05",
+      "profile": "free11-ru-rc1"
+    }
+  ],
+  "offlineAcceptancePolicy": {
+    "comment": "Mandatory offline tuple list for verifyOemOffline. A tuple is green only with its named leaves executed without failure/skip in the correct suite: per-profile leaves in that profile's own settings-oem run (own slice + own SDK), shared component leaves once in the shared suite. Old design-tier minimumEvidence does not govern this validator.",
+    "levels": {
+      "S": "component-with-slice",
+      "I": "integration-through-test-only-transport",
+      "N": "negative-control",
+      "FIX": "fixture-checker-negative-control",
+      "RU": "ru-market-scenario"
+    },
+    "originalGeometry": "CORE24x4 + FIX4x4 + RU5x2 = 122 (review F7: the earlier 132-item list was an accidental widening — RU-market cases run on the RU profiles only; the CN dups were the same leaves counted twice)"
+  },
+  "offlineSupplementalRequired": {
+    "free09-cn-603": [
+      "ru.voboost.agents.keyboard.ru.KeyboardRuImeOemProcessKeySliceTest.hardwareShiftThenLetterUppercasesSingleJcukenGlyph",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuImeOemProcessKeySliceTest.backspaceUnderRuHookDeletesThroughRealInputConnection",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuImeOemProcessKeySliceTest.unhookRestoresStockRoutingAfterHookedPresses",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuImeOemProcessKeySliceTest.originalBodyRunsExactlyOncePerUnhookedCall",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuImeOemProcessKeySliceTest.clearedRegistryReturnsDispatchToPureStockSemantics",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuImeOemProcessKeySliceTest.wrongTargetKeyOutsideRuMapPassesThroughToStockOemBody",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuImeOemProcessKeySliceTest.nonRealActionUnderRuHookCommitsNothing",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuImeOemProcessKeySliceTest.stockOemEnglishKeyCommitsEnglishGlyphInRealEditor",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuImeOemProcessKeySliceTest.upperFlagUnderRuHookCommitsUppercaseJcukenGlyph",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuImeOemProcessKeySliceTest.hookedRuLayoutCommitsJcukenGlyphThroughRealInputConnection",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemPublicLifecyclePositiveTest.publicStartAsyncReachesReadyInstallsAllHooksAndCommitsTheRuGlyph",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemPublicLifecyclePositiveTest.cancelOnlyPathIsIdempotentAfterReady",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuImeOemPublicLifecycleStartTest.fixtureEntryCarriesPublicStartAsyncToTerminalOutcomeOnSecondInstance",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuImeOemPublicLifecycleStartTest.productionSelectorProbeObservesRealSliceSwitcherOnSameClassLoader",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuImeOemPublicLifecycleStartTest.cancelOnlyPathIsIdempotentWithoutStopSideEffects",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuImeOemPublicLifecycleStartTest.publicStartAgainstRealSliceFailsClosedWithSingleTerminalOutcomeAndZeroHooks",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitchModeForUserKeyChainTest.withoutRegistrationOemEntryStockSavesRequestedChinese",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitchModeForUserKeyChainTest.onlyPasswordFieldIsExactOriginAbiDescriptor",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitchModeForUserKeyChainTest.onlyPasswordTrueFailsClosedBeforeSaveAndResetRestoresPositive",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitchModeForUserKeyChainTest.afterUnhookOemEntryIsStockAgain",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitchModeForUserKeyChainTest.unsupportedStartModeFailsClosed",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitchModeForUserKeyChainTest.switchModeForUserKeyIsExactInstanceOemDescriptor",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitchModeForUserKeyChainTest.wrongMemberRegistrationIsNotUsedBySaveEntry",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitchModeForUserKeyChainTest.symbol1CnStartRequestsChineseHookRewritesToEnglishFirst",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitchModeForUserKeyChainTest.unsupportedModeKeyFailsClosed",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitchModeForUserKeyChainTest.longPressVariantFailsClosed",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitchModeForUserKeyChainTest.chineseStartRequestEnglishLowerEndsEnglishLowerThroughHookedSave",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSaveInputModeHookBackupLegTest.mutationOfArgsHappensBeforeBackupCallNotAfter",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSaveInputModeHookBackupLegTest.withoutRegistrationStockMemberSavesChineseModeUnchanged",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSaveInputModeHookBackupLegTest.hkbChineseRequestIsAlsoCoercedToEnglishFirst",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSaveInputModeHookBackupLegTest.missingBackupFailsTerminalInsteadOfFalseGreenOrRecursion",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSaveInputModeHookBackupLegTest.chineseRequestIsBackedUpOnceAsEnglishFirstOnSameReceiver",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSaveInputModeHookBackupLegTest.englishRequestedModePassesThroughUnrewritten",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSaveInputModeHookBackupLegTest.clearedRegistrationRestoresStockChineseSave",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSaveInputModeHookBackupLegTest.englishLowerRequestedModeIsAlsoPreserved",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSkbPoolSliceTest.clearedSentinelsAreUnreachableAfterReset",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSkbPoolSliceTest.bothCacheVectorsInitiallyEmpty",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSkbPoolSliceTest.repeatedResetIsIdempotent",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSkbPoolSliceTest.getInstanceReturnsSameNonNullSingletonOnRepeatedCalls",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSkbPoolSliceTest.resetCachedSkbClearsBothCachesInPlaceKeepingVectorAndSingletonIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSecondImeIdentitySliceTest.secondImeFixturePinsBinaryDexAndResourceIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSecondImeIdentitySliceTest.identityConstantsMatchExactOriginDexStrings",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSecondImeIdentitySliceTest.fallbackDisplayIdSecondIsOneAndPrimaryIsZero",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSecondImeIdentitySliceTest.stockUnhookedProcessKeyCommitsStockGlyphUnderSecondIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSecondImeIdentitySliceTest.hookedRuProcessKeyCommitsJcukenUnderSecondIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSecondImeIdentitySliceTest.wrongTargetKeyPassesThroughToStockUnderSecondIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSecondImeIdentitySliceTest.clearedRegistryRestoresStockUnderSecondIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSecondImeIdentitySliceTest.throwingHookFailsClosedWithoutSilentStockDegrade",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitcherMembersTest.holderGetInstanceReturnsOneLazilyCreatedInstance",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitcherMembersTest.isQwertyFirstModeIsTrueOnlyForEnglishFirst",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitcherMembersTest.fieldAbiMatchesOriginDexAccessFlags",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitcherMembersTest.toggleStatesInnerAbiMatchesOriginDexAndIsLive",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSwitcherMembersTest.getTooggleStateForCnCandUsesExactOriginSpelling",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSkbLoaderTest.loadKeyboardParsesRealNumberCorpusRowsAndKeys",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSkbLoaderTest.loadKeyboardParsesQwertyMassKeysAndTemplateDefaults",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSkbLoaderTest.toggleStatesChainIsCarriedFromTheCorpus",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSkbLoaderTest.templateReferenceResolvesThroughSkbPoolCache",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSkbLoaderTest.skbPoolCachesSoftKeyboardsByIdAndResetClears",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSkbLoaderTest.themeFaceIsPinnedToSimpleWithOriginConstants",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSkbLoaderTest.qwertySwitchFlipsSingleLetterLabelsOnly",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemSkbLoaderTest.skbContainerShellFailsClosedOnTheUiPipeline",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemQingganImeFaceTest.selectorFailsClosedOnIncompleteVariant",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemQingganImeFaceTest.selectorSelectsOnCompleteVariant",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemQingganImeFaceTest.qingganImeClassAbiMatchesOriginDex",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemQingganImeFaceTest.qingganImeGetCurrentDisplayIdFallsBackToZeroOnPrimaryIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemQingganImeFaceTest.responseSoftKeyEventCarriesNullGuardAndFailsClosedDispatch",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuOemQingganImeFaceTest.pateoBindingFacesResolveAndFailClosed",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuVisibleKeyboardChainTest.oneLanguageKeyEntryBuildsAndShowsTheVisibleRussianKeyboard",
+      "ru.voboost.agents.keyboard.en.KeyboardEnPublicOemLifecycleChainTest.realSlicePositiveLifecycleFromDefaultConstructorToStockAfterStop",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSecondTargetVisibleKeyboardChainTest.secondProcessStartsReadyBuildsTheVisibleRuKeyboardAndLeavesStockAfterStop",
+      "ru.voboost.agents.keyboard.en.KeyboardEnPublicOemLifecycleChainSecondTargetTest.secondProcessRealSlicePositiveLifecycleFromDefaultConstructorToStockAfterStop",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSecondTargetIdentityBoundaryTest.secondApplicationWithPrimaryProcessNameFailsClosedWithZeroHooks",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuPrimaryTargetIdentityBoundaryTest.primaryApplicationWithSecondProcessNameFailsClosedWithZeroHooks",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSecondTargetControllerOwnershipTest.controllerFlipsEnRuEnOwnershipThroughRealAgentsFailClosedPerFlip",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuSecondTargetControllerOwnershipPositiveTest.controllerFlipsEnRuEnOwnershipWithUnhookBeforeInstallAndWorkingOemInput"
+    ],
+    "free11-cn-720": [
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11CnImeIdentitySliceTest.a11CnFixturePinsBinaryDexChainParityAndEvidence",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11CnImeIdentitySliceTest.identityConstantsMatchExactOriginDexStrings",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11CnImeIdentitySliceTest.fallbackDisplayIdSecondIsOneAndPrimaryIsZero",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11CnImeIdentitySliceTest.stockUnhookedProcessKeyCommitsStockGlyphUnderA11CnIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11CnImeIdentitySliceTest.hookedRuProcessKeyCommitsJcukenUnderA11CnIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11CnImeIdentitySliceTest.wrongTargetKeyPassesThroughToStockUnderA11CnIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11CnImeIdentitySliceTest.clearedRegistryRestoresStockUnderA11CnIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11CnImeIdentitySliceTest.throwingHookFailsClosedWithoutSilentStockDegrade"
+    ],
+    "free11-ru-rc71": [
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.ruFixturePinsBinaryDexChainParityAndEvidence",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.identityConstantsMatchExactOriginDexStrings",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.fallbackDisplayIdSecondIsOneAndPrimaryIsZero",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.stockUnhookedProcessKeyCommitsStockGlyphUnderRuIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.hookedRuProcessKeyCommitsJcukenUnderRuIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.wrongTargetKeyPassesThroughToStockUnderRuIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.clearedRegistryRestoresStockUnderRuIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.throwingHookFailsClosedWithoutSilentStockDegrade"
+    ],
+    "free11-ru-rc1": [
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.ruFixturePinsBinaryDexChainParityAndEvidence",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.identityConstantsMatchExactOriginDexStrings",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.fallbackDisplayIdSecondIsOneAndPrimaryIsZero",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.stockUnhookedProcessKeyCommitsStockGlyphUnderRuIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.hookedRuProcessKeyCommitsJcukenUnderRuIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.wrongTargetKeyPassesThroughToStockUnderRuIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.clearedRegistryRestoresStockUnderRuIdentity",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuA11RuImeIdentitySliceTest.throwingHookFailsClosedWithoutSilentStockDegrade"
+    ]
+  }
+}
