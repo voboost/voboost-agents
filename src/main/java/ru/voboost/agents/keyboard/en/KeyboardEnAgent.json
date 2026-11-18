@@ -1,0 +1,50 @@
+{
+    "id": "keyboard-en",
+    "startupPriority": "applications",
+    "category": "interface",
+    "status": "stable",
+    "order": 2,
+    "class": "ru.voboost.agents.keyboard.en.KeyboardEnAgent",
+    "target": [
+        "com.qinggan.app.qgime",
+        "com.qinggan.app.qgime.second"
+    ],
+    "activation": {
+        "type": "checkbox",
+        "default": false
+    },
+    "disables": [
+        "keyboard-ru"
+    ],
+    "title": {
+        "en": "English keyboard",
+        "ru": "Английская клавиатура",
+        "zh": "英语键盘"
+    },
+    "description": {
+        "en": "Keeps only the English keyboard layout.",
+        "ru": "Оставляет в клавиатуре только английскую раскладку.",
+        "zh": "键盘仅保留英语布局。"
+    },
+    "applicability": {
+        "chip": [
+            "8155",
+            "nxp"
+        ],
+        "vehicle": [
+            "free",
+            "dreamer"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china"
+        ]
+    }
+}

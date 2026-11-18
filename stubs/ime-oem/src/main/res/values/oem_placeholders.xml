@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stage-062 (059b) PLACEHOLDER resources: the decoded A09 skb corpus
+     references these through @color/@string/@drawable; the module carries
+     declared placeholder values (1x1 drawables, named colors/strings) so the
+     loader resolves them. NOT the OEM art/copy. -->
+<resources>
+    <color name="balloon_color">#ff202020</color>
+    <color name="candidate_color">#ff303030</color>
+    <color name="label_color">#ffffffff</color>
+    <color name="label_color_hl0">#ff404040</color>
+    <string name="completion">完成</string>
+    <string name="completion_en">Done</string>
+    <string name="disable_done">完成</string>
+    <string name="go">去</string>
+    <string name="go_en">Go</string>
+    <string name="hand_write">手写</string>
+    <string name="next">下一步</string>
+    <string name="next_en">Next</string>
+    <string name="search">搜索</string>
+    <string name="search_en">Search</string>
+    <string name="sent">发送</string>
+    <string name="sent_en">Send</string>
+    <string name="toggle_cn_cand">cn_cand</string>
+    <string name="toggle_en_first">en_first</string>
+    <string name="toggle_en_lower">en_lower</string>
+    <string name="toggle_en_upper">en_upper</string>
+    <string name="toggle_enter_done">enter_done</string>
+    <string name="toggle_enter_go">enter_go</string>
+    <string name="toggle_enter_next">enter_next</string>
+    <string name="toggle_enter_search">enter_search</string>
+    <string name="toggle_enter_send">enter_send</string>
+    <string name="toggle_row_cn">row_cn</string>
+    <string name="toggle_row_emailaddress">row_email</string>
+    <string name="toggle_row_en">row_en</string>
+    <string name="toggle_row_uri">row_uri</string>
+    <string name="toggle_smiley">smiley</string>
+</resources>

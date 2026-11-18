@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="language">Язык</string>
+  <string name="set_system_language">Язык</string>
+  <string name="set_system_language_chinese">中文</string>
+  <string name="set_system_language_english">English</string>
+  <string name="system_version_x37">Версия системы</string>
+</resources>

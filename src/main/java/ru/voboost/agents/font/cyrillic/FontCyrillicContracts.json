@@ -1,0 +1,85 @@
+{
+    "schemaVersion": 1,
+    "feature": "font-cyrillic",
+    "contracts": [
+        {
+            "id": "system-semibold-runtime-v1",
+            "match": {
+                "allOf": [
+                    {
+                        "method": {
+                            "owner": "android.content.res.Resources",
+                            "name": "getFont",
+                            "descriptor": "(I)Landroid/graphics/Typeface;"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "android.content.res.TypedArray",
+                            "name": "getFont",
+                            "descriptor": "(I)Landroid/graphics/Typeface;"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "android.content.res.TypedArray",
+                            "name": "getResourceId",
+                            "descriptor": "(II)I"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "android.content.res.TypedArray",
+                            "name": "getResources",
+                            "descriptor": "()Landroid/content/res/Resources;"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "android.graphics.Typeface",
+                            "name": "createFromAsset",
+                            "descriptor": "(Landroid/content/res/AssetManager;Ljava/lang/String;)Landroid/graphics/Typeface;"
+                        }
+                    }
+                ]
+            },
+            "bindings": {
+                "resources-get-font": {
+                    "method": {
+                        "owner": "android.content.res.Resources",
+                        "name": "getFont",
+                        "descriptor": "(I)Landroid/graphics/Typeface;"
+                    }
+                },
+                "typed-array-get-font": {
+                    "method": {
+                        "owner": "android.content.res.TypedArray",
+                        "name": "getFont",
+                        "descriptor": "(I)Landroid/graphics/Typeface;"
+                    }
+                },
+                "typed-array-get-resource-id": {
+                    "method": {
+                        "owner": "android.content.res.TypedArray",
+                        "name": "getResourceId",
+                        "descriptor": "(II)I"
+                    }
+                },
+                "typed-array-get-resources": {
+                    "method": {
+                        "owner": "android.content.res.TypedArray",
+                        "name": "getResources",
+                        "descriptor": "()Landroid/content/res/Resources;"
+                    }
+                },
+                "assets-create-font": {
+                    "staticMethod": {
+                        "owner": "android.graphics.Typeface",
+                        "name": "createFromAsset",
+                        "descriptor": "(Landroid/content/res/AssetManager;Ljava/lang/String;)Landroid/graphics/Typeface;"
+                    }
+                }
+            }
+        }
+    ]
+}

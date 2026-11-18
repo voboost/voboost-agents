@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "fixtureId": "setting-free11-ru-rc71-mainactivity",
+  "profile": "free11-ru-rc71",
+  "firmware": "voyah-free-11-russian-20250510-rc7.1",
+  "androidApi": 30,
+  "packageName": "com.qinggan.app.setting",
+  "processes": [
+    "com.qinggan.app.setting",
+    "com.qinggan.app.setting:remote"
+  ],
+  "apkSha256": "0b0e95b0121e3e0196c431665679969e1c15a063e04d03c4a128ae71d5c4fafe",
+  "decompiledProject": "Setting-0b0e95b0121e-free-11-russian-20250510-rc7.1",
+  "originRecord": "/decompiled/Setting-0b0e95b0121e-free-11-russian-20250510-rc7.1/APK_ORIGIN.md",
+  "retainedApkLocation": "extracted-system/system/priv-app/Setting-release-signed/Setting-release-signed.apk",
+  "targetSdk": {
+    "declared": 30,
+    "effective": 30,
+    "evidence": "app/src/main/AndroidManifest.xml android:targetSdkVersion=\"30\"; minSdkVersion 26; compileSdkVersion 30"
+  },
+  "imports": [
+    {
+      "originPath": "Setting-0b0e95b0121e-free-11-russian-20250510-rc7.1/app/src/main/java/com/qinggan/app/setting/activity/MainActivity.java",
+      "sourceSha256": "5121aff76a48eae796151184e48c869a98337b58a8ef73f2ffe3d4e83baf95a1",
+      "mode": "method-extract",
+      "selectedMembers": [
+        "MAIN_NAV_IDS",
+        "MAIN_BTNS",
+        "radioGroup",
+        "performMenuOpen",
+        "changeOrCreateFragment",
+        "createFragmentByTag",
+        "updateTheme",
+        "onWindowFocusChanged"
+      ],
+      "outputPath": "stubs/settings-oem/src/free11-ru-rc71/java/com/qinggan/app/setting/activity/MainActivity.java",
+      "outputSha256": "8a0d993e989b4b2be6958abf5a61aac6ff1e02df99b324500aa6a5f350b537d4",
+      "transformations": [
+        "strip-unsupported-imports",
+        "stub-fragment-instantiation",
+        "keep-menu-radio-buttons-creation-and-listener-firing"
+      ],
+      "criticalControlFlowBytecodeEvidence": "JADX hybrid; MainActivity.java simple=1 fallback=0 unresolved=0 per APK_ORIGIN.md. critical members kept verbatim per source",
+      "sourceSha256Note": "hash of retained decompile MainActivity.java",
+      "resourceOutputPath": "stubs/settings-oem/src/free11-ru-rc71/res/layout/activity_root.xml",
+      "resourceOutputSha256": "9780d0de97f935925cc86db948a00a3ed39ee53d49daa972515038d1117b5a92",
+      "resourceIdsEvidence": {
+        "main_contentView": "0x7f0a0291",
+        "menu_radio_display": "0x7f0a02a3",
+        "menu_radio_group": "0x7f0a02a4",
+        "menu_radio_network": "0x7f0a02a5",
+        "menu_radio_privacy": "0x7f0a02a6",
+        "menu_radio_recommend": "0x7f0a02a7",
+        "menu_radio_sound": "0x7f0a02a8",
+        "menu_radio_system": "0x7f0a02a9",
+        "menu_radio_vehicle": "0x7f0a02aa",
+        "menu_radio_voice": "0x7f0a02ab",
+        "root_layout": "0x7f0a03f6"
+      },
+      "adapterOutputSha256": "be9691235dac495de91ae46e01fbbc17d0c67db25015e927c769e160938b50bc",
+      "adapterOutputPath": "stubs/settings-oem/src/free11-ru-rc71/java/com/qinggan/app/setting/activity/OemHookAdapter.java",
+      "menuLayoutOutputPath": "stubs/settings-oem/src/free11-ru-rc71/res/layout/layout_menu_with_icon.xml",
+      "menuLayoutOutputSha256": "9bb46067ec9a14579ca383eef6463e04d33cdbec4e7689623ec88e3df600eea9"
+    }
+  ],
+  "dependencyOrigins": [
+    "com.pateo.material.widgets.QGRadioGroup (host ProfileMarker stubs/settings)",
+    "com.pateo.material.widgets.BoldRadioButton (host ProfileMarker stubs/settings)"
+  ],
+  "status": "fixture-refreshed"
+}

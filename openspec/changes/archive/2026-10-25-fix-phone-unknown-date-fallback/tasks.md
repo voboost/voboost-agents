@@ -1,0 +1,5 @@
+- [x] Inspect actual A9/A11 source and retain bounded A9 raw instructions.
+- [x] Validate and apply the contract before production changes.
+- [x] Implement optional phone-only correction and meaningful hostile/lifecycle tests.
+- [x] Run focused host gates and independent review.
+- [x] Archive the source contract, preserving guest Unverified scope.

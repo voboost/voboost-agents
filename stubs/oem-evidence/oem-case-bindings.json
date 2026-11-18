@@ -1,0 +1,622 @@
+{
+  "schema": 1,
+  "comment": "Beta1 case/profile bindings for the seven stable agents and their required core, OEM and executor contracts.",
+  "bindings": {
+    "CORE-01@free09-cn-603": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockMenuHasEightOemTabsAndNoVoboost",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt",
+      "ru.voboost.agents.HookOemBoundaryTest.unhookedOriginalRunsUnchanged",
+      "ru.voboost.ui.qinggan.OemProfileSdkProbeTest.robolectricResolvesExactlyTheProfileSdk"
+    ],
+    "CORE-01@free11-cn-720": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockMenuHasEightOemTabsAndNoVoboost",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt",
+      "ru.voboost.agents.HookOemBoundaryTest.unhookedOriginalRunsUnchanged",
+      "ru.voboost.ui.qinggan.OemProfileSdkProbeTest.robolectricResolvesExactlyTheProfileSdk"
+    ],
+    "CORE-01@free11-ru-rc71": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockMenuHasEightOemTabsAndNoVoboost",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt",
+      "ru.voboost.agents.HookOemBoundaryTest.unhookedOriginalRunsUnchanged",
+      "ru.voboost.ui.qinggan.OemProfileSdkProbeTest.robolectricResolvesExactlyTheProfileSdk"
+    ],
+    "CORE-01@free11-ru-rc1": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockMenuHasEightOemTabsAndNoVoboost",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt",
+      "ru.voboost.agents.HookOemBoundaryTest.unhookedOriginalRunsUnchanged",
+      "ru.voboost.ui.qinggan.OemProfileSdkProbeTest.robolectricResolvesExactlyTheProfileSdk"
+    ],
+    "CORE-02@free09-cn-603": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockClickDrivesOemListenerToSystemFragment"
+    ],
+    "CORE-02@free11-cn-720": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockClickDrivesOemListenerToSystemFragment"
+    ],
+    "CORE-02@free11-ru-rc71": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockClickDrivesOemListenerToSystemFragment"
+    ],
+    "CORE-02@free11-ru-rc1": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockClickDrivesOemListenerToSystemFragment"
+    ],
+    "CORE-03@free09-cn-603": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt"
+    ],
+    "CORE-03@free11-cn-720": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt"
+    ],
+    "CORE-03@free11-ru-rc71": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt"
+    ],
+    "CORE-03@free11-ru-rc1": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt"
+    ],
+    "FIX-01@free09-cn-603": [
+      "ru.voboost.agents.HookOemFixturesTest.fix01CorruptedSliceFailsVerify",
+      "ru.voboost.agents.HookOemFixturesTest.fix01PristineFixturesVerify"
+    ],
+    "FIX-01@free11-cn-720": [
+      "ru.voboost.agents.HookOemFixturesTest.fix01CorruptedSliceFailsVerify",
+      "ru.voboost.agents.HookOemFixturesTest.fix01PristineFixturesVerify"
+    ],
+    "FIX-01@free11-ru-rc71": [
+      "ru.voboost.agents.HookOemFixturesTest.fix01CorruptedSliceFailsVerify",
+      "ru.voboost.agents.HookOemFixturesTest.fix01PristineFixturesVerify"
+    ],
+    "FIX-01@free11-ru-rc1": [
+      "ru.voboost.agents.HookOemFixturesTest.fix01CorruptedSliceFailsVerify",
+      "ru.voboost.agents.HookOemFixturesTest.fix01PristineFixturesVerify"
+    ],
+    "FIX-02@free09-cn-603": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockMenuHasEightOemTabsAndNoVoboost",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockClickDrivesOemListenerToSystemFragment"
+    ],
+    "FIX-02@free11-cn-720": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockMenuHasEightOemTabsAndNoVoboost",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockClickDrivesOemListenerToSystemFragment"
+    ],
+    "FIX-02@free11-ru-rc71": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockMenuHasEightOemTabsAndNoVoboost",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockClickDrivesOemListenerToSystemFragment"
+    ],
+    "FIX-02@free11-ru-rc1": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockMenuHasEightOemTabsAndNoVoboost",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockClickDrivesOemListenerToSystemFragment"
+    ],
+    "FIX-03@free09-cn-603": [
+      "ru.voboost.agents.HookOemFixturesTest.fix03UndeclaredAdaptationFailsVerify"
+    ],
+    "FIX-03@free11-cn-720": [
+      "ru.voboost.agents.HookOemFixturesTest.fix03UndeclaredAdaptationFailsVerify"
+    ],
+    "FIX-03@free11-ru-rc71": [
+      "ru.voboost.agents.HookOemFixturesTest.fix03UndeclaredAdaptationFailsVerify"
+    ],
+    "FIX-03@free11-ru-rc1": [
+      "ru.voboost.agents.HookOemFixturesTest.fix03UndeclaredAdaptationFailsVerify"
+    ],
+    "FIX-04@free09-cn-603": [
+      "ru.voboost.agents.HookOemFixturesTest.fix04FixtureClassesAbsentFromProductionClosure"
+    ],
+    "FIX-04@free11-cn-720": [
+      "ru.voboost.agents.HookOemFixturesTest.fix04FixtureClassesAbsentFromProductionClosure"
+    ],
+    "FIX-04@free11-ru-rc71": [
+      "ru.voboost.agents.HookOemFixturesTest.fix04FixtureClassesAbsentFromProductionClosure"
+    ],
+    "FIX-04@free11-ru-rc1": [
+      "ru.voboost.agents.HookOemFixturesTest.fix04FixtureClassesAbsentFromProductionClosure"
+    ],
+    "CORE-07@free09-cn-603": [
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.clickCommitsThroughDaemonAndConfirmsInThePublishedRow",
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.pendingRowFencesASecondClickUntilTerminal",
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.unknownAgentClickIsRejectedFailClosedAndPlanUnchanged",
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.undeliveredAckExpiresAtTheBoundedDeadlineWithoutFabrication"
+    ],
+    "CORE-07@free11-cn-720": [
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.clickCommitsThroughDaemonAndConfirmsInThePublishedRow",
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.pendingRowFencesASecondClickUntilTerminal",
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.unknownAgentClickIsRejectedFailClosedAndPlanUnchanged",
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.undeliveredAckExpiresAtTheBoundedDeadlineWithoutFabrication"
+    ],
+    "CORE-07@free11-ru-rc71": [
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.clickCommitsThroughDaemonAndConfirmsInThePublishedRow",
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.pendingRowFencesASecondClickUntilTerminal",
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.unknownAgentClickIsRejectedFailClosedAndPlanUnchanged",
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.undeliveredAckExpiresAtTheBoundedDeadlineWithoutFabrication"
+    ],
+    "CORE-07@free11-ru-rc1": [
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.clickCommitsThroughDaemonAndConfirmsInThePublishedRow",
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.pendingRowFencesASecondClickUntilTerminal",
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.unknownAgentClickIsRejectedFailClosedAndPlanUnchanged",
+      "ru.voboost.agents.settings.SettingsOemCore07ChainTest.undeliveredAckExpiresAtTheBoundedDeadlineWithoutFabrication"
+    ],
+    "CORE-04@free09-cn-603": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core04DismissReleasesWiringOnceLateClickIsNoop"
+    ],
+    "CORE-04@free11-cn-720": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core04DismissReleasesWiringOnceLateClickIsNoop"
+    ],
+    "CORE-04@free11-ru-rc71": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core04DismissReleasesWiringOnceLateClickIsNoop"
+    ],
+    "CORE-04@free11-ru-rc1": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core04DismissReleasesWiringOnceLateClickIsNoop"
+    ],
+    "CORE-05@free09-cn-603": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core05ThemeRerunKeepsStateAndOemGeometry"
+    ],
+    "CORE-05@free11-cn-720": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core05ThemeRerunKeepsStateAndOemGeometry"
+    ],
+    "CORE-05@free11-ru-rc71": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core05ThemeRerunKeepsStateAndOemGeometry"
+    ],
+    "CORE-05@free11-ru-rc1": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core05ThemeRerunKeepsStateAndOemGeometry"
+    ],
+    "CORE-06@free09-cn-603": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core06RecreationRemountsOnceWithNoDuplicateListeners"
+    ],
+    "CORE-06@free11-cn-720": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core06RecreationRemountsOnceWithNoDuplicateListeners"
+    ],
+    "CORE-06@free11-ru-rc71": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core06RecreationRemountsOnceWithNoDuplicateListeners"
+    ],
+    "CORE-06@free11-ru-rc1": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core06RecreationRemountsOnceWithNoDuplicateListeners"
+    ],
+    "CORE-08@free09-cn-603": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core08LateTerminalOfSupersededIdentityDoesNotClearNewFence",
+      "ru.voboost.agents.AgentOemDaemonDriverContractTest.core07ChainCommitsAndCorrelatesThroughProductionGuards"
+    ],
+    "CORE-08@free11-cn-720": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core08LateTerminalOfSupersededIdentityDoesNotClearNewFence",
+      "ru.voboost.agents.AgentOemDaemonDriverContractTest.core07ChainCommitsAndCorrelatesThroughProductionGuards"
+    ],
+    "CORE-08@free11-ru-rc71": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core08LateTerminalOfSupersededIdentityDoesNotClearNewFence",
+      "ru.voboost.agents.AgentOemDaemonDriverContractTest.core07ChainCommitsAndCorrelatesThroughProductionGuards"
+    ],
+    "CORE-08@free11-ru-rc1": [
+      "ru.voboost.ui.qinggan.AgentOemSettingsUiSuiteTest.core08LateTerminalOfSupersededIdentityDoesNotClearNewFence",
+      "ru.voboost.agents.AgentOemDaemonDriverContractTest.core07ChainCommitsAndCorrelatesThroughProductionGuards"
+    ],
+    "CORE-15@free09-cn-603": [
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentTest.startupNeverDispatchesRestoreBeforeAnObservedBoundary",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentTest.startupRecoveryFencesLifecycleAndIntentBeforeClearingPendingMarker",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvDeferredReadbackAndroidTest.restoreWaitsForDeferredVehicleFeedbackAndWritesAtMostOnce",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvDeferredReadbackAndroidTest.stoppedAgentNeverWritesAfterwards"
+    ],
+    "CORE-15@free11-cn-720": [
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentTest.startupNeverDispatchesRestoreBeforeAnObservedBoundary",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentTest.startupRecoveryFencesLifecycleAndIntentBeforeClearingPendingMarker"
+    ],
+    "CORE-15@free11-ru-rc71": [
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentTest.startupNeverDispatchesRestoreBeforeAnObservedBoundary",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentTest.startupRecoveryFencesLifecycleAndIntentBeforeClearingPendingMarker"
+    ],
+    "CORE-15@free11-ru-rc1": [
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentTest.startupNeverDispatchesRestoreBeforeAnObservedBoundary",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentTest.startupRecoveryFencesLifecycleAndIntentBeforeClearingPendingMarker"
+    ],
+    "CORE-16@free09-cn-603": [
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentReconcileScenarioTest.anAccOffSampleBecomesAnObservedResetBoundaryWithoutAnyMutation",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentReconcileScenarioTest.aRestorePermittedAfterAnObservedBoundaryExecutesTheVerifiedRestore",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentTest.userDisarmRetriesEachFencePhaseAndLateRetryCannotOverwriteRearm",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvDeferredReadbackAndroidTest.wrongProcessAndUnknownFactsNeverBindNorWrite"
+    ],
+    "CORE-16@free11-cn-720": [
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentReconcileScenarioTest.anAccOffSampleBecomesAnObservedResetBoundaryWithoutAnyMutation",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentReconcileScenarioTest.aRestorePermittedAfterAnObservedBoundaryExecutesTheVerifiedRestore",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentTest.userDisarmRetriesEachFencePhaseAndLateRetryCannotOverwriteRearm"
+    ],
+    "CORE-16@free11-ru-rc71": [
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentReconcileScenarioTest.anAccOffSampleBecomesAnObservedResetBoundaryWithoutAnyMutation",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentReconcileScenarioTest.aRestorePermittedAfterAnObservedBoundaryExecutesTheVerifiedRestore",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentTest.userDisarmRetriesEachFencePhaseAndLateRetryCannotOverwriteRearm"
+    ],
+    "CORE-16@free11-ru-rc1": [
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentReconcileScenarioTest.anAccOffSampleBecomesAnObservedResetBoundaryWithoutAnyMutation",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentReconcileScenarioTest.aRestorePermittedAfterAnObservedBoundaryExecutesTheVerifiedRestore",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentTest.userDisarmRetriesEachFencePhaseAndLateRetryCannotOverwriteRearm"
+    ],
+    "CORE-17@free09-cn-603": [
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningStartScenarioTest.armedRestartWithAuthoritativeDisabledSoundBecomesReadyWithoutCanWriteOrRestoreAuthority",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentStartScenarioTest.theRetryBudgetExhaustsAgainstAnAbsentCanSurfaceAndFailsOnce",
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningDeferredReadbackAndroidTest.restoreWaitsForDeferredVehicleFeedbackBeforeReadiness",
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningDeferredReadbackAndroidTest.disabledObservationArmsAndUserEnableDisarmsWithoutAnyWrite"
+    ],
+    "CORE-17@free11-cn-720": [
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningStartScenarioTest.armedRestartWithAuthoritativeDisabledSoundBecomesReadyWithoutCanWriteOrRestoreAuthority",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentStartScenarioTest.theRetryBudgetExhaustsAgainstAnAbsentCanSurfaceAndFailsOnce"
+    ],
+    "CORE-17@free11-ru-rc71": [
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningStartScenarioTest.armedRestartWithAuthoritativeDisabledSoundBecomesReadyWithoutCanWriteOrRestoreAuthority",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentStartScenarioTest.theRetryBudgetExhaustsAgainstAnAbsentCanSurfaceAndFailsOnce"
+    ],
+    "CORE-17@free11-ru-rc1": [
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningStartScenarioTest.armedRestartWithAuthoritativeDisabledSoundBecomesReadyWithoutCanWriteOrRestoreAuthority",
+      "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentStartScenarioTest.theRetryBudgetExhaustsAgainstAnAbsentCanSurfaceAndFailsOnce"
+    ],
+    "CORE-18@free09-cn-603": [
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningAgentTest.ambiguousEnabledValueNeverManufacturesDisarmAuthority",
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningAgentTest.restartRecoveryWithDurableFenceFinishesWithoutReopeningTheFence",
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningDeferredReadbackAndroidTest.wrongProcessFactsNeverBindNorWrite"
+    ],
+    "CORE-18@free11-cn-720": [
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningAgentTest.ambiguousEnabledValueNeverManufacturesDisarmAuthority",
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningAgentTest.restartRecoveryWithDurableFenceFinishesWithoutReopeningTheFence"
+    ],
+    "CORE-18@free11-ru-rc71": [
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningAgentTest.ambiguousEnabledValueNeverManufacturesDisarmAuthority",
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningAgentTest.restartRecoveryWithDurableFenceFinishesWithoutReopeningTheFence"
+    ],
+    "CORE-18@free11-ru-rc1": [
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningAgentTest.ambiguousEnabledValueNeverManufacturesDisarmAuthority",
+      "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningAgentTest.restartRecoveryWithDurableFenceFinishesWithoutReopeningTheFence"
+    ],
+    "CORE-09@free09-cn-603": [
+      "ru.voboost.agents.launcher.apps.LauncherAppsCapabilityFixtureTest.contractSelectsTheExactBaseAndSecondaryGridFamily",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.productionContractSelectorBindsExactLauncherFlavorAndRejectsWrongProcess",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.productionLauncherAgentReconcilesReadyAndUnhooksEveryOwnedTarget",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.recycledBindingTargetResetsAndAppliesOnlyOwnedState"
+    ],
+    "CORE-10@free09-cn-603": [
+      "ru.voboost.agents.launcher.apps.LauncherAppsBindClickTest.managedAppBindsThroughTheCapturedHolderAndClickShortCircuitsTheOemBar",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.launchIntentResolverRequiresTheCatalogsExactCurrentComponent",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAccountRollbackTest.accountTransitionRollsBothScreensBackToStockAndReconciles"
+    ],
+    "CORE-09@free11-cn-720": [
+      "ru.voboost.agents.launcher.apps.LauncherAppsCapabilityFixtureTest.contractSelectsTheExactBaseAndSecondaryGridFamily",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.productionContractSelectorBindsExactLauncherFlavorAndRejectsWrongProcess",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.productionLauncherAgentReconcilesReadyAndUnhooksEveryOwnedTarget",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.recycledBindingTargetResetsAndAppliesOnlyOwnedState"
+    ],
+    "CORE-10@free11-cn-720": [
+      "ru.voboost.agents.launcher.apps.LauncherAppsBindClickTest.managedAppBindsThroughTheCapturedHolderAndClickShortCircuitsTheOemBar",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.launchIntentResolverRequiresTheCatalogsExactCurrentComponent",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAccountRollbackTest.accountTransitionRollsBothScreensBackToStockAndReconciles"
+    ],
+    "CORE-09@free11-ru-rc71": [
+      "ru.voboost.agents.launcher.apps.LauncherAppsCapabilityFixtureTest.contractSelectsTheExactBaseAndSecondaryGridFamily",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.productionContractSelectorBindsExactLauncherFlavorAndRejectsWrongProcess",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.productionLauncherAgentReconcilesReadyAndUnhooksEveryOwnedTarget",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.recycledBindingTargetResetsAndAppliesOnlyOwnedState"
+    ],
+    "CORE-10@free11-ru-rc71": [
+      "ru.voboost.agents.launcher.apps.LauncherAppsBindClickTest.managedAppBindsThroughTheCapturedHolderAndClickShortCircuitsTheOemBar",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.launchIntentResolverRequiresTheCatalogsExactCurrentComponent",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAccountRollbackTest.accountTransitionRollsBothScreensBackToStockAndReconciles"
+    ],
+    "CORE-09@free11-ru-rc1": [
+      "ru.voboost.agents.launcher.apps.LauncherAppsCapabilityFixtureTest.contractSelectsTheExactBaseAndSecondaryGridFamily",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.productionContractSelectorBindsExactLauncherFlavorAndRejectsWrongProcess",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.productionLauncherAgentReconcilesReadyAndUnhooksEveryOwnedTarget",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.recycledBindingTargetResetsAndAppliesOnlyOwnedState"
+    ],
+    "CORE-10@free11-ru-rc1": [
+      "ru.voboost.agents.launcher.apps.LauncherAppsBindClickTest.managedAppBindsThroughTheCapturedHolderAndClickShortCircuitsTheOemBar",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAndroidAdaptersTest.launchIntentResolverRequiresTheCatalogsExactCurrentComponent",
+      "ru.voboost.agents.launcher.apps.LauncherAppsAccountRollbackTest.accountTransitionRollsBothScreensBackToStockAndReconciles"
+    ],
+    "CORE-11@free09-cn-603": [
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.keyUpCommitsExactCaseAndUpdatesLastKey",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.precedingHardwareShiftUppercasesMappedLetter",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.exactCallbackCombinesSoftAndPriorHardwareShiftState",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.missingInputConnectionPassesThroughStock",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuExactOemMethodTest.declarativeCatalogPinsCanonicalFree603Descriptors"
+    ],
+    "CORE-12@free09-cn-603": [
+      "ru.voboost.agents.keyboard.ru.KeyboardRuBuildFailureFallbackTest.russianBuildFailureReturnsStockQwertyWithEnglishInputSemantics",
+      "ru.voboost.agents.keyboard.en.KeyboardEnModeCoercionTest.ambiguousLanguageSwitchIsInterceptedBeforeEnglishPostcondition",
+      "ru.voboost.agents.keyboard.en.KeyboardEnModeCoercionTest.exactNumericAndPhoneModesArePreservedWithoutLanguageSwitch",
+      "ru.voboost.agents.keyboard.en.KeyboardEnModeCoercionTest.unrelatedSpecialModeIsNotCoerced",
+      "ru.voboost.agents.keyboard.KeyboardHookCallbacksTest.englishHooksCoerceChineseBlockVoicePassOtherLayoutsAndUnhookInCleanup"
+    ],
+    "CORE-13@free09-cn-603": [
+      "ru.voboost.agents.font.cyrillic.FontCyrillicAndroidCallbackTest.driftedValidRawFontResolvesToStockAndIsCachedAsStock",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicFixtureCommitmentTest.aHostileDriftedAssetMatchesNeitherCommittedFixtureAndStaysUnknownToThePatch",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicFixtureCommitmentTest.committedFixturesCarryThePinnedA09Identity",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.correctedFixtureIsAnIdempotentNoOp",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.deterministicHostileBitFlipsNeverMutateTheCandidate",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.exactDefectiveFixtureProducesTheCommittedCorrectedFont",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.exactPlanRejectsUnknownBytesWithoutPartialMutation",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.nullShortMalformedAndOversizedInputsFailClosedWithoutMutation"
+    ],
+    "CORE-14@free09-cn-603": [
+      "ru.voboost.agents.font.cyrillic.FontCyrillicFixtureCommitmentTest.anIndependentOracleRederivesTheCorrectedMetricsFromTheDefectiveBytes",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicIdentityCacheTest.fixedTypefaceValueIsWeakAndCanBeRebuiltAfterCollection",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicIdentityCacheTest.stableUnsupportedIdentityIsRememberedButUsesCurrentStockTypeface",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.exactPatchPlanAndStructuralPatcherProduceIdenticalBytes",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTypefaceFactoryTest.fdBackedCreationWritesThroughTheCacheDirAndFailsClosedOnTheStubBuild",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTypefaceFactoryTest.structuralCreationOnTheStubBootClasspathFailsClosedWithoutLeakingState"
+    ],
+    "CORE-11@free11-cn-720": [
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.keyUpCommitsExactCaseAndUpdatesLastKey",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.precedingHardwareShiftUppercasesMappedLetter",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.exactCallbackCombinesSoftAndPriorHardwareShiftState",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.missingInputConnectionPassesThroughStock",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuExactOemMethodTest.declarativeCatalogPinsCanonicalFree603Descriptors"
+    ],
+    "CORE-12@free11-cn-720": [
+      "ru.voboost.agents.keyboard.ru.KeyboardRuBuildFailureFallbackTest.russianBuildFailureReturnsStockQwertyWithEnglishInputSemantics",
+      "ru.voboost.agents.keyboard.en.KeyboardEnModeCoercionTest.ambiguousLanguageSwitchIsInterceptedBeforeEnglishPostcondition",
+      "ru.voboost.agents.keyboard.en.KeyboardEnModeCoercionTest.exactNumericAndPhoneModesArePreservedWithoutLanguageSwitch",
+      "ru.voboost.agents.keyboard.en.KeyboardEnModeCoercionTest.unrelatedSpecialModeIsNotCoerced",
+      "ru.voboost.agents.keyboard.KeyboardHookCallbacksTest.englishHooksCoerceChineseBlockVoicePassOtherLayoutsAndUnhookInCleanup"
+    ],
+    "CORE-13@free11-cn-720": [
+      "ru.voboost.agents.font.cyrillic.FontCyrillicAndroidCallbackTest.driftedValidRawFontResolvesToStockAndIsCachedAsStock",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicFixtureCommitmentTest.aHostileDriftedAssetMatchesNeitherCommittedFixtureAndStaysUnknownToThePatch",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicFixtureCommitmentTest.committedFixturesCarryThePinnedA09Identity",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.correctedFixtureIsAnIdempotentNoOp",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.deterministicHostileBitFlipsNeverMutateTheCandidate",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.exactDefectiveFixtureProducesTheCommittedCorrectedFont",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.exactPlanRejectsUnknownBytesWithoutPartialMutation",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.nullShortMalformedAndOversizedInputsFailClosedWithoutMutation"
+    ],
+    "CORE-14@free11-cn-720": [
+      "ru.voboost.agents.font.cyrillic.FontCyrillicFixtureCommitmentTest.anIndependentOracleRederivesTheCorrectedMetricsFromTheDefectiveBytes",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicIdentityCacheTest.fixedTypefaceValueIsWeakAndCanBeRebuiltAfterCollection",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicIdentityCacheTest.stableUnsupportedIdentityIsRememberedButUsesCurrentStockTypeface",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.exactPatchPlanAndStructuralPatcherProduceIdenticalBytes",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTypefaceFactoryTest.fdBackedCreationWritesThroughTheCacheDirAndFailsClosedOnTheStubBuild",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTypefaceFactoryTest.structuralCreationOnTheStubBootClasspathFailsClosedWithoutLeakingState"
+    ],
+    "CORE-11@free11-ru-rc71": [
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.keyUpCommitsExactCaseAndUpdatesLastKey",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.precedingHardwareShiftUppercasesMappedLetter",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.exactCallbackCombinesSoftAndPriorHardwareShiftState",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.missingInputConnectionPassesThroughStock",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuExactOemMethodTest.declarativeCatalogPinsCanonicalFree603Descriptors"
+    ],
+    "CORE-12@free11-ru-rc71": [
+      "ru.voboost.agents.keyboard.ru.KeyboardRuBuildFailureFallbackTest.russianBuildFailureReturnsStockQwertyWithEnglishInputSemantics",
+      "ru.voboost.agents.keyboard.en.KeyboardEnModeCoercionTest.ambiguousLanguageSwitchIsInterceptedBeforeEnglishPostcondition",
+      "ru.voboost.agents.keyboard.en.KeyboardEnModeCoercionTest.exactNumericAndPhoneModesArePreservedWithoutLanguageSwitch",
+      "ru.voboost.agents.keyboard.en.KeyboardEnModeCoercionTest.unrelatedSpecialModeIsNotCoerced",
+      "ru.voboost.agents.keyboard.KeyboardHookCallbacksTest.englishHooksCoerceChineseBlockVoicePassOtherLayoutsAndUnhookInCleanup"
+    ],
+    "CORE-13@free11-ru-rc71": [
+      "ru.voboost.agents.font.cyrillic.FontCyrillicAndroidCallbackTest.driftedValidRawFontResolvesToStockAndIsCachedAsStock",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicFixtureCommitmentTest.aHostileDriftedAssetMatchesNeitherCommittedFixtureAndStaysUnknownToThePatch",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicFixtureCommitmentTest.committedFixturesCarryThePinnedA09Identity",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.correctedFixtureIsAnIdempotentNoOp",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.deterministicHostileBitFlipsNeverMutateTheCandidate",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.exactDefectiveFixtureProducesTheCommittedCorrectedFont",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.exactPlanRejectsUnknownBytesWithoutPartialMutation",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.nullShortMalformedAndOversizedInputsFailClosedWithoutMutation"
+    ],
+    "CORE-14@free11-ru-rc71": [
+      "ru.voboost.agents.font.cyrillic.FontCyrillicFixtureCommitmentTest.anIndependentOracleRederivesTheCorrectedMetricsFromTheDefectiveBytes",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicIdentityCacheTest.fixedTypefaceValueIsWeakAndCanBeRebuiltAfterCollection",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicIdentityCacheTest.stableUnsupportedIdentityIsRememberedButUsesCurrentStockTypeface",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.exactPatchPlanAndStructuralPatcherProduceIdenticalBytes",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTypefaceFactoryTest.fdBackedCreationWritesThroughTheCacheDirAndFailsClosedOnTheStubBuild",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTypefaceFactoryTest.structuralCreationOnTheStubBootClasspathFailsClosedWithoutLeakingState"
+    ],
+    "CORE-11@free11-ru-rc1": [
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.keyUpCommitsExactCaseAndUpdatesLastKey",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.precedingHardwareShiftUppercasesMappedLetter",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.exactCallbackCombinesSoftAndPriorHardwareShiftState",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.missingInputConnectionPassesThroughStock",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuExactOemMethodTest.declarativeCatalogPinsCanonicalFree603Descriptors"
+    ],
+    "CORE-12@free11-ru-rc1": [
+      "ru.voboost.agents.keyboard.ru.KeyboardRuBuildFailureFallbackTest.russianBuildFailureReturnsStockQwertyWithEnglishInputSemantics",
+      "ru.voboost.agents.keyboard.en.KeyboardEnModeCoercionTest.ambiguousLanguageSwitchIsInterceptedBeforeEnglishPostcondition",
+      "ru.voboost.agents.keyboard.en.KeyboardEnModeCoercionTest.exactNumericAndPhoneModesArePreservedWithoutLanguageSwitch",
+      "ru.voboost.agents.keyboard.en.KeyboardEnModeCoercionTest.unrelatedSpecialModeIsNotCoerced",
+      "ru.voboost.agents.keyboard.KeyboardHookCallbacksTest.englishHooksCoerceChineseBlockVoicePassOtherLayoutsAndUnhookInCleanup"
+    ],
+    "CORE-13@free11-ru-rc1": [
+      "ru.voboost.agents.font.cyrillic.FontCyrillicAndroidCallbackTest.driftedValidRawFontResolvesToStockAndIsCachedAsStock",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicFixtureCommitmentTest.aHostileDriftedAssetMatchesNeitherCommittedFixtureAndStaysUnknownToThePatch",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicFixtureCommitmentTest.committedFixturesCarryThePinnedA09Identity",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.correctedFixtureIsAnIdempotentNoOp",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.deterministicHostileBitFlipsNeverMutateTheCandidate",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.exactDefectiveFixtureProducesTheCommittedCorrectedFont",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.exactPlanRejectsUnknownBytesWithoutPartialMutation",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.nullShortMalformedAndOversizedInputsFailClosedWithoutMutation"
+    ],
+    "CORE-14@free11-ru-rc1": [
+      "ru.voboost.agents.font.cyrillic.FontCyrillicFixtureCommitmentTest.anIndependentOracleRederivesTheCorrectedMetricsFromTheDefectiveBytes",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicIdentityCacheTest.fixedTypefaceValueIsWeakAndCanBeRebuiltAfterCollection",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicIdentityCacheTest.stableUnsupportedIdentityIsRememberedButUsesCurrentStockTypeface",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.exactPatchPlanAndStructuralPatcherProduceIdenticalBytes",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTypefaceFactoryTest.fdBackedCreationWritesThroughTheCacheDirAndFailsClosedOnTheStubBuild",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTypefaceFactoryTest.structuralCreationOnTheStubBootClasspathFailsClosedWithoutLeakingState"
+    ],
+    "CORE-23@free09-cn-603": [
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.twoGenerationsOfTheSameFqcnHaveDistinctIdentityButOneCommon",
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.foreignDuplicateGenerationIsRejectedByIdentityNotByName",
+      "ru.voboost.agents.AgentEntryRegistrationExecutorsTest.moduleRegistrationRejectsHostileIdentity",
+      "ru.voboost.agents.AgentEntryRegistrationExecutorsTest.registrationClosedAfterInit",
+      "ru.voboost.agents.AgentEntryRegistrationExecutorsTest.executorRegistrationCreatesFreshInstancesForDeclaredProcesses",
+      "ru.voboost.agents.AgentEntryExecutorLifecycleTest.validInitStartsExecutorBeforeCustomerAndOwnsItUntilStop",
+      "ru.voboost.agents.AgentEntryExecutorLifecycleTest.replacementStopsOldExecutorBeforeStartingTheNextRuntime",
+      "ru.voboost.agents.AgentEntryProcessResolutionTailsTest.theDefaultResolverProbesTheRealPlatformProcessNameDegradingGracefully",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockMenuHasEightOemTabsAndNoVoboost",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt"
+    ],
+    "CORE-24@free09-cn-603": [
+      "ru.voboost.agents.AgentEntryExecutorLifecycleTest.asyncCleanupAcknowledgementGatesReplacementExecutorStart",
+      "ru.voboost.agents.AgentEntryLifecycleHandoffTest.latestInitStartsOnlyAfterPriorCleanupAcknowledgement",
+      "ru.voboost.agents.AgentEntryLifecycleHandoffTest.unavailableProcessKeepsLatestInitRetryableWithoutAdvancingGeneration",
+      "ru.voboost.agents.AgentEntryStartupFailureTailsTest.aMissingGenerationIdentityFailsClosedAndThenRecovers",
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.coldRecreationBindsTheNewGenerationMountThroughTheProductionWriter",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.authority_ForeignSavedIdentityIsNotAdoptedAsThePublishedTab",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.authority_OurSavedIdentityThroughTheSameChainIsAdopted",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.mutationControl_RemovingSavedFragmentStateBreaksTheRestore",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.negativeControl_ForeignSavedIdentityIsNotThePositiveHost",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.negativeControl_RestoreWithoutSavedStateFailsClosed",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.route_ForeignRestoredFragmentIsNotShownByTheOemClick",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.route_OurRestoredPageIsShownByTheOemClick",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.route_PagelessRestoredOccupantIsRecoveredBeforeTheOemClick",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.saveInstanceStateRestoresOurPanelFragmentIntoTheNewGeneration",
+      "ru.voboost.ui.qinggan.AgentOemCrossLoaderFragmentManagerRestoreTest.p3_bFragmentManagerOwnsTheIdentityRestoredFromTheAWire",
+      "ru.voboost.ui.qinggan.AgentOemCrossLoaderFragmentManagerRestoreTest.p4_theOldGenerationProbeStaysInertOnceGenerationBIsLive",
+      "ru.voboost.ui.qinggan.AgentOemCrossLoaderFragmentManagerRestoreTest.p5_callbackQueuedInGenerationAIsInertAfterTheBLiveRelease"
+    ],
+    "CORE-23@free11-cn-720": [
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.twoGenerationsOfTheSameFqcnHaveDistinctIdentityButOneCommon",
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.foreignDuplicateGenerationIsRejectedByIdentityNotByName",
+      "ru.voboost.agents.AgentEntryRegistrationExecutorsTest.moduleRegistrationRejectsHostileIdentity",
+      "ru.voboost.agents.AgentEntryRegistrationExecutorsTest.registrationClosedAfterInit",
+      "ru.voboost.agents.AgentEntryRegistrationExecutorsTest.executorRegistrationCreatesFreshInstancesForDeclaredProcesses",
+      "ru.voboost.agents.AgentEntryExecutorLifecycleTest.validInitStartsExecutorBeforeCustomerAndOwnsItUntilStop",
+      "ru.voboost.agents.AgentEntryExecutorLifecycleTest.replacementStopsOldExecutorBeforeStartingTheNextRuntime",
+      "ru.voboost.agents.AgentEntryProcessResolutionTailsTest.theDefaultResolverProbesTheRealPlatformProcessNameDegradingGracefully",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockMenuHasEightOemTabsAndNoVoboost",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt"
+    ],
+    "CORE-24@free11-cn-720": [
+      "ru.voboost.agents.AgentEntryExecutorLifecycleTest.asyncCleanupAcknowledgementGatesReplacementExecutorStart",
+      "ru.voboost.agents.AgentEntryLifecycleHandoffTest.latestInitStartsOnlyAfterPriorCleanupAcknowledgement",
+      "ru.voboost.agents.AgentEntryLifecycleHandoffTest.unavailableProcessKeepsLatestInitRetryableWithoutAdvancingGeneration",
+      "ru.voboost.agents.AgentEntryStartupFailureTailsTest.aMissingGenerationIdentityFailsClosedAndThenRecovers",
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.coldRecreationBindsTheNewGenerationMountThroughTheProductionWriter",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.authority_ForeignSavedIdentityIsNotAdoptedAsThePublishedTab",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.authority_OurSavedIdentityThroughTheSameChainIsAdopted",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.mutationControl_RemovingSavedFragmentStateBreaksTheRestore",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.negativeControl_ForeignSavedIdentityIsNotThePositiveHost",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.negativeControl_RestoreWithoutSavedStateFailsClosed",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.route_ForeignRestoredFragmentIsNotShownByTheOemClick",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.route_OurRestoredPageIsShownByTheOemClick",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.route_PagelessRestoredOccupantIsRecoveredBeforeTheOemClick",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.saveInstanceStateRestoresOurPanelFragmentIntoTheNewGeneration",
+      "ru.voboost.ui.qinggan.AgentOemCrossLoaderFragmentManagerRestoreTest.p3_bFragmentManagerOwnsTheIdentityRestoredFromTheAWire",
+      "ru.voboost.ui.qinggan.AgentOemCrossLoaderFragmentManagerRestoreTest.p4_theOldGenerationProbeStaysInertOnceGenerationBIsLive",
+      "ru.voboost.ui.qinggan.AgentOemCrossLoaderFragmentManagerRestoreTest.p5_callbackQueuedInGenerationAIsInertAfterTheBLiveRelease"
+    ],
+    "CORE-23@free11-ru-rc71": [
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.twoGenerationsOfTheSameFqcnHaveDistinctIdentityButOneCommon",
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.foreignDuplicateGenerationIsRejectedByIdentityNotByName",
+      "ru.voboost.agents.AgentEntryRegistrationExecutorsTest.moduleRegistrationRejectsHostileIdentity",
+      "ru.voboost.agents.AgentEntryRegistrationExecutorsTest.registrationClosedAfterInit",
+      "ru.voboost.agents.AgentEntryRegistrationExecutorsTest.executorRegistrationCreatesFreshInstancesForDeclaredProcesses",
+      "ru.voboost.agents.AgentEntryExecutorLifecycleTest.validInitStartsExecutorBeforeCustomerAndOwnsItUntilStop",
+      "ru.voboost.agents.AgentEntryExecutorLifecycleTest.replacementStopsOldExecutorBeforeStartingTheNextRuntime",
+      "ru.voboost.agents.AgentEntryProcessResolutionTailsTest.theDefaultResolverProbesTheRealPlatformProcessNameDegradingGracefully",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockMenuHasEightOemTabsAndNoVoboost",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt"
+    ],
+    "CORE-24@free11-ru-rc71": [
+      "ru.voboost.agents.AgentEntryExecutorLifecycleTest.asyncCleanupAcknowledgementGatesReplacementExecutorStart",
+      "ru.voboost.agents.AgentEntryLifecycleHandoffTest.latestInitStartsOnlyAfterPriorCleanupAcknowledgement",
+      "ru.voboost.agents.AgentEntryLifecycleHandoffTest.unavailableProcessKeepsLatestInitRetryableWithoutAdvancingGeneration",
+      "ru.voboost.agents.AgentEntryStartupFailureTailsTest.aMissingGenerationIdentityFailsClosedAndThenRecovers",
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.coldRecreationBindsTheNewGenerationMountThroughTheProductionWriter",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.authority_ForeignSavedIdentityIsNotAdoptedAsThePublishedTab",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.authority_OurSavedIdentityThroughTheSameChainIsAdopted",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.mutationControl_RemovingSavedFragmentStateBreaksTheRestore",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.negativeControl_ForeignSavedIdentityIsNotThePositiveHost",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.negativeControl_RestoreWithoutSavedStateFailsClosed",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.route_ForeignRestoredFragmentIsNotShownByTheOemClick",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.route_OurRestoredPageIsShownByTheOemClick",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.route_PagelessRestoredOccupantIsRecoveredBeforeTheOemClick",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.saveInstanceStateRestoresOurPanelFragmentIntoTheNewGeneration",
+      "ru.voboost.ui.qinggan.AgentOemCrossLoaderFragmentManagerRestoreTest.p3_bFragmentManagerOwnsTheIdentityRestoredFromTheAWire",
+      "ru.voboost.ui.qinggan.AgentOemCrossLoaderFragmentManagerRestoreTest.p4_theOldGenerationProbeStaysInertOnceGenerationBIsLive",
+      "ru.voboost.ui.qinggan.AgentOemCrossLoaderFragmentManagerRestoreTest.p5_callbackQueuedInGenerationAIsInertAfterTheBLiveRelease"
+    ],
+    "CORE-23@free11-ru-rc1": [
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.twoGenerationsOfTheSameFqcnHaveDistinctIdentityButOneCommon",
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.foreignDuplicateGenerationIsRejectedByIdentityNotByName",
+      "ru.voboost.agents.AgentEntryRegistrationExecutorsTest.moduleRegistrationRejectsHostileIdentity",
+      "ru.voboost.agents.AgentEntryRegistrationExecutorsTest.registrationClosedAfterInit",
+      "ru.voboost.agents.AgentEntryRegistrationExecutorsTest.executorRegistrationCreatesFreshInstancesForDeclaredProcesses",
+      "ru.voboost.agents.AgentEntryExecutorLifecycleTest.validInitStartsExecutorBeforeCustomerAndOwnsItUntilStop",
+      "ru.voboost.agents.AgentEntryExecutorLifecycleTest.replacementStopsOldExecutorBeforeStartingTheNextRuntime",
+      "ru.voboost.agents.AgentEntryProcessResolutionTailsTest.theDefaultResolverProbesTheRealPlatformProcessNameDegradingGracefully",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockMenuHasEightOemTabsAndNoVoboost",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt"
+    ],
+    "CORE-24@free11-ru-rc1": [
+      "ru.voboost.agents.AgentEntryExecutorLifecycleTest.asyncCleanupAcknowledgementGatesReplacementExecutorStart",
+      "ru.voboost.agents.AgentEntryLifecycleHandoffTest.latestInitStartsOnlyAfterPriorCleanupAcknowledgement",
+      "ru.voboost.agents.AgentEntryLifecycleHandoffTest.unavailableProcessKeepsLatestInitRetryableWithoutAdvancingGeneration",
+      "ru.voboost.agents.AgentEntryStartupFailureTailsTest.aMissingGenerationIdentityFailsClosedAndThenRecovers",
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.coldRecreationBindsTheNewGenerationMountThroughTheProductionWriter",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.authority_ForeignSavedIdentityIsNotAdoptedAsThePublishedTab",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.authority_OurSavedIdentityThroughTheSameChainIsAdopted",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.mutationControl_RemovingSavedFragmentStateBreaksTheRestore",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.negativeControl_ForeignSavedIdentityIsNotThePositiveHost",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.negativeControl_RestoreWithoutSavedStateFailsClosed",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.route_ForeignRestoredFragmentIsNotShownByTheOemClick",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.route_OurRestoredPageIsShownByTheOemClick",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.route_PagelessRestoredOccupantIsRecoveredBeforeTheOemClick",
+      "ru.voboost.ui.qinggan.AgentOemColdRecreateTest.saveInstanceStateRestoresOurPanelFragmentIntoTheNewGeneration",
+      "ru.voboost.ui.qinggan.AgentOemCrossLoaderFragmentManagerRestoreTest.p3_bFragmentManagerOwnsTheIdentityRestoredFromTheAWire",
+      "ru.voboost.ui.qinggan.AgentOemCrossLoaderFragmentManagerRestoreTest.p4_theOldGenerationProbeStaysInertOnceGenerationBIsLive",
+      "ru.voboost.ui.qinggan.AgentOemCrossLoaderFragmentManagerRestoreTest.p5_callbackQueuedInGenerationAIsInertAfterTheBLiveRelease"
+    ],
+    "RU-01@free11-ru-rc71": [
+      "ru.voboost.agents.AgentOemRuMarketGateTest.chinaOnlyInterfaceAgentsCannotActivateOnTheRuGlobalMarket"
+    ],
+    "RU-02@free11-ru-rc71": [
+      "ru.voboost.agents.AgentOemRuMarketGateTest.ruAndCnRunsShareExactlyOneProcessStateSingleton",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.unmappedKeyPassesThroughStock",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.correctedFixtureIsAnIdempotentNoOp"
+    ],
+    "RU-03@free11-ru-rc71": [
+      "ru.voboost.agents.AgentOemRuMarketGateTest.longRussianCaptionsSurviveTheProductionUiAbi",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt"
+    ],
+    "RU-04@free11-ru-rc71": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockMenuHasEightOemTabsAndNoVoboost",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt",
+      "ru.voboost.agents.AgentOemRuMarketGateTest.ruAndCnRunsShareExactlyOneProcessStateSingleton",
+      "ru.voboost.agents.AgentOemDaemonDriverContractTest.core07ChainCommitsAndCorrelatesThroughProductionGuards"
+    ],
+    "RU-05@free11-ru-rc71": [
+      "ru.voboost.agents.AgentOemRuMarketGateTest.marketIsAnAxisNotALocale",
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.twoGenerationsOfTheSameFqcnHaveDistinctIdentityButOneCommon",
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.foreignDuplicateGenerationIsRejectedByIdentityNotByName"
+    ],
+    "RU-01@free11-ru-rc1": [
+      "ru.voboost.agents.AgentOemRuMarketGateTest.chinaOnlyInterfaceAgentsCannotActivateOnTheRuGlobalMarket"
+    ],
+    "RU-02@free11-ru-rc1": [
+      "ru.voboost.agents.AgentOemRuMarketGateTest.ruAndCnRunsShareExactlyOneProcessStateSingleton",
+      "ru.voboost.agents.keyboard.ru.KeyboardRuKeyDecisionTest.unmappedKeyPassesThroughStock",
+      "ru.voboost.agents.font.cyrillic.FontCyrillicTrueTypeAdvanceFixTest.correctedFixtureIsAnIdempotentNoOp"
+    ],
+    "RU-03@free11-ru-rc1": [
+      "ru.voboost.agents.AgentOemRuMarketGateTest.longRussianCaptionsSurviveTheProductionUiAbi",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt"
+    ],
+    "RU-04@free11-ru-rc1": [
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.stockMenuHasEightOemTabsAndNoVoboost",
+      "ru.voboost.ui.qinggan.OemSettingsHookRouteTest.hookedRouteMountsVoboostTabAndClickSelectsIt",
+      "ru.voboost.agents.AgentOemRuMarketGateTest.ruAndCnRunsShareExactlyOneProcessStateSingleton",
+      "ru.voboost.agents.AgentOemDaemonDriverContractTest.core07ChainCommitsAndCorrelatesThroughProductionGuards"
+    ],
+    "RU-05@free11-ru-rc1": [
+      "ru.voboost.agents.AgentOemRuMarketGateTest.marketIsAnAxisNotALocale",
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.twoGenerationsOfTheSameFqcnHaveDistinctIdentityButOneCommon",
+      "ru.voboost.agents.AgentOemClassloaderIsolationTest.foreignDuplicateGenerationIsRejectedByIdentityNotByName"
+    ]
+  },
+  "pendingImplementation": [],
+  "leafScope": {
+    "comment": "Shared leaves run in component suites; per-profile leaves run under the selected OEM slice and SDK. Exact per-profile classes override shared prefixes.",
+    "sharedClassPrefixes": [
+      "ru.voboost.agents.vehicle.drive.",
+      "ru.voboost.agents.keyboard.",
+      "ru.voboost.agents.font.cyrillic.",
+      "ru.voboost.agents.launcher.",
+      "ru.voboost.agents.AgentEntry",
+      "ru.voboost.agents.AgentOemClassloaderIsolation",
+      "ru.voboost.agents.AgentOemRuMarketGate"
+    ],
+    "perProfileClassPrefixes": [
+      "ru.voboost.ui.qinggan.",
+      "ru.voboost.agents.HookOem",
+      "ru.voboost.agents.AgentOemDaemonDriver",
+      "ru.voboost.agents.settings."
+    ],
+    "sdkProbeLeaf": "ru.voboost.ui.qinggan.OemProfileSdkProbeTest.robolectricResolvesExactlyTheProfileSdk"
+  }
+}

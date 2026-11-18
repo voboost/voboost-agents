@@ -1,0 +1,45 @@
+{
+    "activation": {
+        "default": false,
+        "type": "checkbox"
+    },
+    "applicability": {
+        "chip": [
+            "8155",
+            "nxp"
+        ],
+        "vehicle": [
+            "free",
+            "dreamer"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china",
+            "global"
+        ]
+    },
+    "category": "interface",
+    "class": "ru.voboost.agents.steering.mediaappswitcher.SteeringMediaAppSwitcherAgent",
+    "description": {
+        "en": "Uses steering-wheel controls to switch between media applications.",
+        "ru": "Переключает медиаприложения органами управления на руле.",
+        "zh": "使用方向盘控制键切换媒体应用。"
+    },
+    "id": "steering-media-app-switcher",
+    "order": 17,
+    "startupPriority": "applications",
+    "status": "stable",
+    "target": "com.qinggan.keymanager.service",
+    "title": {
+        "en": "Steering-wheel media app switcher",
+        "ru": "Переключение медиаприложений на руле",
+        "zh": "方向盘切换媒体应用"
+    }
+}

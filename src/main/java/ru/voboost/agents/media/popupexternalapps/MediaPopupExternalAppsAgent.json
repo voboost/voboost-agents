@@ -1,0 +1,44 @@
+{
+    "activation": {
+        "default": false,
+        "type": "checkbox"
+    },
+    "applicability": {
+        "chip": [
+            "8155"
+        ],
+        "vehicle": [
+            "free",
+            "dreamer"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china",
+            "global"
+        ]
+    },
+    "category": "interface",
+    "class": "ru.voboost.agents.media.popupexternalapps.MediaPopupExternalAppsAgent",
+    "description": {
+        "en": "Shows the stock media popup for third-party applications.",
+        "ru": "Показывает штатный медиапопап для сторонних приложений.",
+        "zh": "为第三方应用显示原车媒体弹窗。"
+    },
+    "id": "media-popup-external-apps",
+    "order": 13,
+    "startupPriority": "applications",
+    "status": "stable",
+    "target": "com.qinggan.app.islandapp",
+    "title": {
+        "en": "External media popup",
+        "ru": "Попап стороннего медиа",
+        "zh": "第三方媒体弹窗"
+    }
+}

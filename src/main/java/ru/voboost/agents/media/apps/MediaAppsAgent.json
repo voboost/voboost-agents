@@ -1,0 +1,45 @@
+{
+    "activation": {
+        "default": false,
+        "type": "checkbox"
+    },
+    "applicability": {
+        "chip": [
+            "8155"
+        ],
+        "vehicle": [
+            "free"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "hybrid"
+        ],
+        "market": [
+            "china",
+            "global"
+        ]
+    },
+    "category": "interface",
+    "class": "ru.voboost.agents.media.apps.MediaAppsAgent",
+    "description": {
+        "en": "Integrates supported third-party media applications with the stock media interface.",
+        "ru": "Интегрирует поддерживаемые сторонние медиаприложения со штатным медиаинтерфейсом.",
+        "zh": "将支持的第三方媒体应用程序集成到原车媒体界面。"
+    },
+    "id": "media-apps",
+    "order": 12,
+    "startupPriority": "applications",
+    "status": "stable",
+    "target": [
+        "com.qinggan.app.launcher",
+        "com.qinggan.media"
+    ],
+    "title": {
+        "en": "Media applications",
+        "ru": "Медиаприложения",
+        "zh": "媒体应用"
+    }
+}

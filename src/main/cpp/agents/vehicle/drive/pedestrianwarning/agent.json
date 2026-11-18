@@ -1,0 +1,1 @@
+{"id":"vehicle-drive-pedestrian-warning","domain":"cluster","platform":"qnx","entryAbi":"voboost-agent3-v1","entry":"vbc_native_agent_v3","file":"libagent-vehicle-drive-pedestrian-warning.so","processes":["light"]}

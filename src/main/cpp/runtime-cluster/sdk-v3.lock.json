@@ -1,0 +1,27 @@
+{
+  "host_abi": 2,
+  "runtime_abi": 2,
+  "agent_abi": 3,
+  "headers": {
+    "voboost_cluster_v2.h": "a74f7cb36661c32f82ea2da85143b066e5b2abbe0650b88987d1956d2f53b8f4",
+    "voboost_cluster_agent_v3.h": "694605dbef52b276e5487df9ada48bb1499aa2dd57b67d6459eee85782d953b4",
+    "voboost_font_loader_v1.h": "2d79f6091e894880c8ac2de2fdf5bd9de871422eedc16f38d4d83ef62dd64327"
+  },
+  "source_headers": {
+    "voboost_locale_host_v1.h": {
+      "abi": 1
+    },
+    "voboost_locale_object_host_v1.h": {
+      "abi": 1
+    },
+    "voboost_pw_live_host_v1.h": {
+      "abi": 1
+    },
+    "voboost_pw_storage_host_v1.h": {
+      "abi": 1
+    },
+    "voboost_gnu_exception_host_v1.h": {
+      "abi": 1
+    }
+  }
+}

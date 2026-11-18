@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "sliceId": "a09-second-ime-identity-slice",
+  "profile": "free09-cn-603",
+  "application": "QGIME-second-signed (com.qinggan.app.qgime.second process; the second/third-screen build of the same QGIME code as the primary IME)",
+  "binaryIdentity": {
+    "apkSha256": "cd7c1dd6ae6fa9c28b1dbab674968e3b959c89a10270363c698d63ad37cdfaa6",
+    "apkSizeBytes": 15082552,
+    "dexSha256": "df938f670417248af40acff578aa9dbf0d80140763ff55720f822739539a6493",
+    "package": "com.qinggan.app.qgime.second",
+    "sharedUserId": "android.uid.system",
+    "androidProcess": "absent on application and every service; process name defaults to the package (com.qinggan.app.qgime.second), separate from the primary process com.qinggan.app.qgime, same system UID",
+    "versionCode": 1,
+    "versionName": "1.0",
+    "sdkVersion": 26,
+    "targetSdkVersion": 28,
+    "compileSdkVersion": 28,
+    "hostAndroidApi": 28,
+    "firmware": "voyah-free-09-chinese-20260106-6.0.3",
+    "retainedApkLocation": "extracted-system/system/priv-app/QGIME-second-signed/QGIME-second-signed.apk",
+    "originRecord": "decompiled/QGIME-second-signed-cd7c1dd6ae6f-free-09-chinese-20260106-6.0.3/APK_ORIGIN.md",
+    "verifiedBy": "stage 052: rclone download from qinggan/free-09-chinese-20260106-6.0.3/extracted-system/system/priv-app/QGIME-second-signed/QGIME-second-signed.apk, sha256 == pinned apk-index value, aapt2 xmltree manifest diff vs primary is exactly the package attribute"
+  },
+  "dexParity": {
+    "primaryApkSha256": "b4ed93c09a9ad42d8630e9628b8ce970a81376bfdb7ab6ede26d82bd513d0a2f",
+    "primaryDexSha256": "e7ef2b90bf3530083ed9e39c5a7977c2ca00c2dd2d95544c9b81ec4bda4e0c02",
+    "classCount": 4497,
+    "classSetsIdentical": true,
+    "normalizedDumpDiff": "stubs/oem-evidence/ime/task-052/dexdump-d-normalized.diff",
+    "onlyCodeDifferences": [
+      "BuildConfig.APPLICATION_ID: com.qinggan.app.qgime -> com.qinggan.app.qgime.second",
+      "BuildConfig.BUILD_TYPE: release -> second",
+      "QingganIME.getCurrentDisplayId:()I fallback branch: primary TextUtils.equals(IME_SECOND_NAME, APPLICATION_ID) with different strings -> false -> 0; second build constants equal, dx dedupes into invoke-static {v0,v0} -> true -> 1 (35 -> 33 insns, 3 -> 2 registers)"
+    ],
+    "resourcesParity": "618 of 624 zip entries byte-identical CRC32 (stubs/oem-evidence/ime/task-052/apk-crc.diff); the 6 differing entries are AndroidManifest.xml, classes.dex, META-INF signature trio, resources.arsc; resources.arsc differs only in the embedded package name; res/xml/method.xml is byte-identical, declares no <subtype> and a stale settingsActivity string com.android.inputmethod.pinyin.SettingsActivity"
+  },
+  "imeServices": [
+    "com.qinggan.app.qgime.QingganIME",
+    "com.qinggan.app.qgime.thirdscreen.ThirdScreenIMEService"
+  ],
+  "identitySlice": {
+    "member": "com.qinggan.app.qgime.QingganIME.getCurrentDisplayId:()I fallback branch",
+    "mode": "branch-limited-dex-translation",
+    "carrier": "test-owned com.qinggan.app.qgime.SecondImeIdentity in stubs/ime-oem/src/main (non-OEM FQCN, declared adaptation point like ImeHookAdapter; not present in either origin DEX)",
+    "dexEvidence": [
+      "stubs/oem-evidence/ime/task-052/dexdump-d-QingganIME-primary.txt",
+      "stubs/oem-evidence/ime/task-052/dexdump-d-QingganIME-second.txt"
+    ],
+    "constants": {
+      "primaryApplicationId": "com.qinggan.app.qgime",
+      "secondApplicationId": "com.qinggan.app.qgime.second",
+      "imeSecondName": "com.qinggan.app.qgime.second",
+      "primaryBuildType": "release",
+      "secondBuildType": "second"
+    },
+    "fallbackDisplayIds": {
+      "primary": 0,
+      "second": 1
+    },
+    "claim": "ONLY the fallback branch TextUtils.equals(IME_SECOND_NAME, APPLICATION_ID) ? 1 : 0 is raised as the second-IME identity discriminator; the live mSkbContainer.getDisplay().getDisplayId() path is NOT carried"
+  },
+  "processKeyChainReuse": {
+    "member": "com.qinggan.app.qgime.EnglishInputProcessor.processKey(InputConnection, KeyEvent, boolean, boolean)",
+    "claim": "the stage-031 verbatim processKey slice and the production KeyboardRuAgent chain apply to the second IME unchanged because the whole DEX is identical except the pinned deltas above (same FQNs com.qinggan.app.qgime.*); the four InputConnection states (stock / hooked RU positive / wrong-target pass-through / cleanup restore) plus a throwing-hook fail-closed control re-run on the same module with the second-identity assertions attached",
+    "primaryManifest": "stubs/fixtures/free09-cn-603/ime-a09-slice-manifest.json"
+  },
+  "declaredAdaptations": [
+    "SecondImeIdentity is a test-owned non-OEM carrier class; the origin identity method lives on QingganIME, which must stay ABSENT from the slice (contract runtime slice gate requires com.qinggan.app.qgime.QingganIME absent)",
+    "the fallback translation uses android.text.TextUtils.equals exactly as the origin branch; the live display path and everything behind QingganIME remain untranslated",
+    "the InputConnection suite mirrors the stage-031 arming fixture (production KeyboardRuAgent.installProcessKeyHook through the recording HookEngine fixture) without modifying the pinned stage-031 test class"
+  ],
+  "unproven": [
+    "the live display path of getCurrentDisplayId (real Display/SkbContainer attachment)",
+    "runtime behavior of com.qinggan.app.qgime.thirdscreen.ThirdScreenIMEService and the second build's full public lifecycle",
+    "coexistence of the two processes on a real A09 device (two processes, one system UID is manifest-derived, not device-proven)",
+    "oat/arm64 odex/vdex artifacts next to the retained APK",
+    "everything covered by the stage-052 unproven list"
+  ],
+  "status": "host-ci-beta1: green/red host-JVM identity+chain slice evidence only — NOT full CI contract acceptance and NOT a device/process claim"
+}

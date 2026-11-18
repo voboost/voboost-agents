@@ -1,0 +1,5 @@
+<resources>
+    <item name="tv_header_title" type="id" />
+    <item name="button1" type="id" />
+    <item name="button2" type="id" />
+</resources>

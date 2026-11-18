@@ -1,0 +1,50 @@
+{
+    "id": "i18n-ru",
+    "category": "interface",
+    "status": "stable",
+    "order": 30,
+    "class": "ru.voboost.agents.i18n.ru.I18nRuAgent",
+    "target": [
+        "com.qinggan.app.setting",
+        "com.qinggan.app.launcher",
+        "com.qinggan.app.vehiclesetting",
+        "com.qinggan.app.settingnewwork",
+        "com.qinggan.systemui",
+        "com.qinggan.bluetoothphone",
+        "com.qinggan.media"
+    ],
+    "activation": {
+        "type": "checkbox",
+        "default": false
+    },
+    "title": {
+        "en": "Russian language",
+        "ru": "Русский язык",
+        "zh": "俄语"
+    },
+    "description": {
+        "en": "Adds Russian to the system language selection without changing the current language. Untranslated text uses English.",
+        "ru": "Добавляет русский в штатный выбор языка без смены текущего языка. Непереведённые тексты остаются на английском.",
+        "zh": "在系统语言选项中添加俄语，不更改当前语言；未翻译的内容使用英语。"
+    },
+    "applicability": {
+        "chip": [
+            "8155"
+        ],
+        "vehicle": [
+            "free"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china"
+        ]
+    },
+    "startupPriority": "interface"
+}

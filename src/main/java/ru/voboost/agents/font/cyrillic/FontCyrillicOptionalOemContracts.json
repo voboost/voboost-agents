@@ -1,0 +1,25 @@
+{
+    "schemaVersion": 1,
+    "feature": "font-cyrillic-oem-guard",
+    "contracts": [
+        {
+            "id": "pateo-bold-text-view-v1",
+            "match": {
+                "staticMethod": {
+                    "owner": "com.pateo.material.widgets.BoldTextView",
+                    "name": "getTypeface",
+                    "descriptor": "(Landroid/content/Context;I)Landroid/graphics/Typeface;"
+                }
+            },
+            "bindings": {
+                "oem-typeface-getter": {
+                    "staticMethod": {
+                        "owner": "com.pateo.material.widgets.BoldTextView",
+                        "name": "getTypeface",
+                        "descriptor": "(Landroid/content/Context;I)Landroid/graphics/Typeface;"
+                    }
+                }
+            }
+        }
+    ]
+}

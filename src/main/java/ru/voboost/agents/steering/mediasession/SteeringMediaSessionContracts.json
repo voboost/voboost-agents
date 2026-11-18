@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "feature": "steering-media-session",
+  "contracts": [
+    {
+      "id": "qinggan-translator-sink-media-keys",
+      "match": {
+        "allOf": [
+          { "package": { "name": "com.qinggan.keymanager.service" } },
+          { "process": { "name": "com.qinggan.keymanager.service" } },
+          { "class": { "name": "com.qinggan.keymanager.service.sinks.TranslatorSink" } },
+          { "class": { "name": "com.qinggan.keymanager.service.engine.KeyManagerSink" } },
+          {
+            "method": {
+              "owner": "com.qinggan.keymanager.service.sinks.TranslatorSink",
+              "name": "translate",
+              "descriptor": "(Landroid/view/KeyEvent;)Ljava/util/List;"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.keymanager.service.sinks.TranslatorSink",
+              "name": "onKeyEvent",
+              "descriptor": "(Landroid/view/KeyEvent;)Z"
+            }
+          }
+        ]
+      },
+      "bindings": {
+        "translate": {
+          "method": {
+            "owner": "com.qinggan.keymanager.service.sinks.TranslatorSink",
+            "name": "translate",
+            "descriptor": "(Landroid/view/KeyEvent;)Ljava/util/List;"
+          }
+        }
+      }
+    }
+  ]
+}

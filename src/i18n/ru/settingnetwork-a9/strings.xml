@@ -1,0 +1,204 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources><array name="animator_duration_scale_entries">
+        <item>Анимация отключена</item>
+        <item>Масштаб анимации 0.5x</item>
+        <item>Масштаб анимации 1x</item>
+        <item>Масштаб анимации 1.5x</item>
+        <item>Масштаб анимации 2x</item>
+        <item>Масштаб анимации 5x</item>
+        <item>Масштаб анимации 10x</item>
+    </array><array name="app_process_limit_entries">
+        <item>Стандартное ограничение</item>
+        <item>Без фоновых процессов</item>
+        <item>Не более 1 процесса</item>
+        <item>Не более 2 процессов</item>
+        <item>Не более 3 процессов</item>
+        <item>Не более 4 процессов</item>
+    </array><array name="bluetooth_a2dp_codec_bits_per_sample_summaries">
+        <item>Системный выбор (по умолчанию)</item>
+        <item>16 бит/выборка</item>
+        <item>24 бита/выборка</item>
+        <item>32 бита/выборка</item>
+    </array><array name="bluetooth_a2dp_codec_bits_per_sample_titles">
+        <item>Системный выбор (по умолчанию)</item>
+        <item>16 бит/выборка</item>
+        <item>24 бита/выборка</item>
+        <item>32 бита/выборка</item>
+    </array><array name="bluetooth_a2dp_codec_channel_mode_summaries">
+        <item>Системный выбор (по умолчанию)</item>
+        <item>Моно</item>
+        <item>Стерео</item>
+    </array><array name="bluetooth_a2dp_codec_channel_mode_titles">
+        <item>Системный выбор (по умолчанию)</item>
+        <item>Моно</item>
+        <item>Стерео</item>
+    </array><array name="bluetooth_a2dp_codec_ldac_playback_quality_summaries">
+        <item>Приоритет качеству звука</item>
+        <item>Баланс качества звука и соединения</item>
+        <item>Приоритет качеству соединения</item>
+        <item>Наилучшее качество звука (адаптивный битрейт)</item>
+    </array><array name="bluetooth_a2dp_codec_ldac_playback_quality_titles">
+        <item>Приоритет качеству звука (990 кбит/с / 909 кбит/с)</item>
+        <item>Баланс качества звука и соединения (660 кбит/с / 606 кбит/с)</item>
+        <item>Приоритет качеству соединения (330 кбит/с / 303 кбит/с)</item>
+        <item>Наилучшее качество звука (адаптивный битрейт)</item>
+    </array><array name="bluetooth_a2dp_codec_sample_rate_summaries">
+        <item>Выбор системы (по умолчанию)</item>
+        <item>44,1 кГц</item>
+        <item>48,0 кГц</item>
+        <item>88,2 кГц</item>
+        <item>96,0 кГц</item>
+    </array><array name="bluetooth_a2dp_codec_sample_rate_titles">
+        <item>Выбор системы (по умолчанию)</item>
+        <item>44,1 кГц</item>
+        <item>48,0 кГц</item>
+        <item>88,2 кГц</item>
+        <item>96,0 кГц</item>
+    </array><array name="bluetooth_a2dp_codec_summaries">
+        <item>Выбор системы (по умолчанию)</item>
+        <item>SBC</item>
+        <item>AAC</item>
+        <item>Аудио Qualcomm® aptX™</item>
+        <item>Аудио Qualcomm® aptX™ HD</item>
+        <item>LDAC</item>
+        <item>Включить дополнительные кодеки</item>
+        <item>Отключить дополнительные кодеки</item>
+    </array><array name="bluetooth_a2dp_codec_titles">
+        <item>Выбор системы (по умолчанию)</item>
+        <item>SBC</item>
+        <item>AAC</item>
+        <item>Аудио Qualcomm® aptX™</item>
+        <item>Аудио Qualcomm® aptX™ HD</item>
+        <item>LDAC</item>
+        <item>Включить дополнительные кодеки</item>
+        <item>Отключить дополнительные кодеки</item>
+    </array><array name="bluetooth_avrcp_version_values">
+        <item>avrcp14</item>
+        <item>avrcp13</item>
+        <item>avrcp15</item>
+        <item>avrcp16</item>
+    </array><array name="bluetooth_avrcp_versions">
+        <item>AVRCP 1.4 (по умолчанию)</item>
+        <item>AVRCP 1.3</item>
+        <item>AVRCP 1.5</item>
+        <item>AVRCP 1.6</item>
+    </array><array name="debug_hw_overdraw_entries">
+        <item>Выкл.</item>
+        <item>Показывать области перерисовки</item>
+        <item>Показывать области для людей со сниженным восприятием зелёного</item>
+    </array><array name="debug_hw_renderer_entries">
+        <item>OpenGL (по умолчанию)</item>
+        <item>OpenGL (Skia)</item>
+    </array><array name="enable_opengl_traces_entries">
+        <item>Нет</item>
+        <item>Logcat</item>
+        <item>Systrace (графика)</item>
+        <item>Стек вызовов glGetError</item>
+    </array><array name="hdcp_checking_summaries">
+        <item>Никогда не проверять HDCP</item>
+        <item>Проверять HDCP только для контента с DRM</item>
+        <item>Всегда проверять HDCP</item>
+    </array><array name="hdcp_checking_titles">
+        <item>Никогда не проверять</item>
+        <item>Проверять только DRM-контент</item>
+        <item>Всегда проверять</item>
+    </array><array name="overlay_display_devices_entries">
+        <item>Нет</item>
+        <item>480p</item>
+        <item>480p (защищённый режим)</item>
+        <item>720p</item>
+        <item>720p (защищённый режим)</item>
+        <item>1080p</item>
+        <item>1080p (защищённый режим)</item>
+        <item>4K</item>
+        <item>4K (защищённый режим)</item>
+        <item>4K (с повышением качества)</item>
+        <item>4K (с повышением качества, защищённый режим)</item>
+        <item>720p, 1080p (два экрана)</item>
+    </array><array name="select_logd_size_lowram_titles">
+        <item>Отключено</item>
+        <item>64K</item>
+        <item>256K</item>
+        <item>1M</item>
+    </array><array name="select_logd_size_summaries">
+        <item>Отключено</item>
+        <item>64 КБ на буфер журнала</item>
+        <item>256 КБ на буфер журнала</item>
+        <item>1 МБ на буфер журнала</item>
+        <item>4 МБ на буфер журнала</item>
+        <item>16 МБ на буфер журнала</item>
+    </array><array name="select_logd_size_titles">
+        <item>Отключено</item>
+        <item>64K</item>
+        <item>256K</item>
+        <item>1M</item>
+        <item>4M</item>
+        <item>16M</item>
+    </array><array name="select_logpersist_summaries">
+        <item>Отключено</item>
+        <item>Все буферы журналов</item>
+        <item>Все буферы журналов, кроме радио</item>
+        <item>Только буфер журнала ядра</item>
+    </array><array name="select_logpersist_titles">
+        <item>Выкл.</item>
+        <item>Все</item>
+        <item>Все, кроме радио</item>
+        <item>Только ядро</item>
+    </array><array name="show_non_rect_clip_entries">
+        <item>Выкл.</item>
+        <item>Заливать непрямоугольную область обрезки синим</item>
+        <item>Выделять тестовые команды отрисовки зелёным</item>
+    </array><array name="track_frame_time_entries">
+        <item>Выкл.</item>
+        <item>На экране в виде полос</item>
+        <item>В adb shell dumpsys gfxinfo</item>
+    </array><array name="transition_animation_scale_entries">
+        <item>Анимация отключена</item>
+        <item>Масштаб анимации 0.5x</item>
+        <item>Масштаб анимации 1x</item>
+        <item>Масштаб анимации 1.5x</item>
+        <item>Масштаб анимации 2x</item>
+        <item>Масштаб анимации 5x</item>
+        <item>Масштаб анимации 10x</item>
+    </array><array name="usb_configuration_titles">
+        <item>Зарядка</item>
+        <item>MTP (протокол передачи мультимедиа)</item>
+        <item>PTP (протокол передачи изображений)</item>
+        <item>RNDIS (Ethernet через USB)</item>
+        <item>Источник звука</item>
+        <item>MIDI</item>
+    </array><array name="wifi_status">
+        <item />
+        <item>Поиск...</item>
+        <item>Подключение...</item>
+        <item>Аутентификация...</item>
+        <item>Получение IP-адреса...</item>
+        <item>Подключено</item>
+        <item>Приостановлено</item>
+        <item>Отключение...</item>
+        <item>Отключено</item>
+        <item>Ошибка</item>
+        <item>Деактивировано</item>
+        <item>Временно выключено (неудовлетворительное состояние сети)</item>
+    </array><array name="wifi_status_with_ssid">
+        <item />
+        <item>Поиск сетей…</item>
+        <item>Подключение к %1$s…</item>
+        <item>Аутентификация с %1$s…</item>
+        <item>Получение IP-адреса от %1$s…</item>
+        <item>Подключено к %1$s</item>
+        <item>Приостановлено</item>
+        <item>Отключение от %1$s…</item>
+        <item>Отключено</item>
+        <item>Ошибка</item>
+        <item>Неактивно</item>
+        <item>Временно выключено (неудовлетворительное состояние сети)</item>
+    </array><array name="window_animation_scale_entries">
+        <item>Отключить анимацию</item>
+        <item>Масштаб анимации 0.5x</item>
+        <item>Масштаб анимации 1x</item>
+        <item>Масштаб анимации 1.5x</item>
+        <item>Масштаб анимации 2x</item>
+        <item>Масштаб анимации 5x</item>
+        <item>Масштаб анимации 10x</item>
+    </array><string name="abc_action_bar_home_description">Перейти на главный экран</string><string name="abc_action_bar_up_description">Перейти вверх</string><string name="abc_action_menu_overflow_description">Ещё</string><string name="abc_action_mode_done">Готово</string><string name="abc_activity_chooser_view_see_all">Показать все</string><string name="abc_activitychooserview_choose_application">Выберите приложение</string><string name="abc_capital_off">ВЫКЛ</string><string name="abc_capital_on">ВКЛ</string><string name="abc_menu_alt_shortcut_label">Alt +</string><string name="abc_menu_ctrl_shortcut_label">Ctrl +</string><string name="abc_menu_delete_shortcut_label">Delete</string><string name="abc_menu_enter_shortcut_label">Ввод</string><string name="abc_menu_function_shortcut_label">Fn +</string><string name="abc_menu_meta_shortcut_label">Meta +</string><string name="abc_menu_shift_shortcut_label">Shift +</string><string name="abc_menu_space_shortcut_label">Пробел</string><string name="abc_menu_sym_shortcut_label">Sym +</string><string name="abc_prepend_shortcut_label">Меню +</string><string name="abc_search_hint">Введите запрос</string><string name="abc_searchview_description_clear">Удалить запрос</string><string name="abc_searchview_description_query">Поисковый запрос</string><string name="abc_searchview_description_search">Поиск</string><string name="abc_searchview_description_submit">Отправить запрос</string><string name="abc_searchview_description_voice">Голосовой поиск</string><string name="abc_shareactionprovider_share_with">Поделиться с помощью</string><string name="abc_shareactionprovider_share_with_application">Поделиться с помощью %s</string><string name="abc_toolbar_collapse_description">Свернуть</string><string name="ap_name_title">Имя точки доступа</string><string name="app_name">setting_network</string><string name="at_least_one_notnull_character">Минимум 1 символ, отличный от пробела</string><string name="auth_fail">Ошибка аутентификации</string><string name="auth_faild">Неверный пароль</string><string name="available">Доступно</string><string name="backlight_description">@progress(text=[背光灯],start=[1], end=[10], step=[1])</string><string name="bluetooth">Bluetooth</string><string name="bluetooth_connecting">Подключение…</string><string name="bluetooth_ear">Bluetooth-гарнитура</string><string name="bluetooth_short">Bluetooth</string><string name="bt_bonded">Сопряжено</string><string name="bt_bonded_hint">Завершите подтверждение сопряжения на телефоне</string><string name="bt_bonding">Сопряжение</string><string name="bt_delete">Удалить</string><string name="bt_disconnect_dialog_title">Отключить %s?</string><string name="bt_ignore">Игнорировать</string><string name="bt_is_scanning">Идёт поиск устройств Bluetooth, попробуйте позже</string><string name="bt_name_title">Имя</string><string name="camp_in_using">Редактирование недоступно в режиме кемпинга. Выйдите из него и попробуйте снова</string><string name="car_phone_tip">Используется HiCar, подключение других устройств Bluetooth временно недоступно</string><string name="closing_bt">Отключение функции Bluetooth-гарнитуры</string><string name="connect">Подключить</string><string name="connect_bt_second">Подключите Bluetooth-гарнитуру на экране переднего пассажира</string><string formatted="false" name="connect_description">@index(text=[连接第%s个],value =[%d])</string><string name="connect_faild">Не удалось подключиться</string><string name="connect_of">connection?</string><string name="connect_short">Подкл.</string><string name="connect_to_wifi_successfully">Подключение к Wi-Fi %s выполнено</string><string name="connected">Подключено</string><string name="connected_device">Подключённые устройства (%d)</string><string name="connecting">Подключение…</string><string name="connecting_to_wifi">Подключение к Wi-Fi %s</string><string name="conversation_description">@progress(text=[通话],start=[0], end=[30], step=[1])</string><string name="copilot_description">@progress(text=[副驾屏亮度],start=[0], end=[100], step=[1])</string><string name="device_name_setting">Настройка имени устройства</string><string name="device_name_setting_hint">Пожалуйста, введите имя устройства</string><string name="device_name_setting_title">Имя</string><string name="dialogCancel">Отмена</string><string name="dialogEnsure">Подтвердить</string><string name="dialog_btn_cancel">Отмена</string><string name="dialog_btn_ok">Подтвердить</string><string name="dialog_delete_bluetooth">Вы уверены, что хотите удалить Bluetooth-устройство %1$s?</string><string name="dialog_ignore_bluetooth">Вы уверены, что хотите проигнорировать Bluetooth-устройство %1$s?</string><string name="disconnect">Отключить</string><string name="disconnect_wifi">Вы уверены, что хотите отключить соединение с %1$s?</string><string name="doing_connect">Подключение…</string><string name="edit_fail">Введённые данные не соответствуют правилам. Пожалуйста, введите заново</string><string name="edit_success">Успешно настроено</string><string name="hicar_disable_modify_ap_config">Используется функция HiCar, временно невозможно изменить точку доступа AP</string><string name="hicar_disable_modify_device_name">Используется функция HiCar, временно невозможно изменить имя устройства</string><string name="hicar_disable_modify_wifi_state">Используется функция HiCar, временно невозможно включить/выключить Wi-Fi</string><string name="high_voice_description">@progress(text=[高音],start=[-10], end=[10], step=[1])</string><string name="hint_bluetooth_iOS">При подключении включите Bluetooth на телефоне и оставайтесь в разделе Bluetooth</string><string name="hint_device_edit">Изменить</string><string name="hint_edit_bluetooth_name">Не более 8 латинских символов или 4 китайских символов, специальные символы не допускаются</string><string name="hint_edit_bluetooth_name_h56">Не более 10 латинских символов или 5 китайских символов, специальные символы не допускаются</string><string name="hint_edit_bluetooth_name_h97a">Не более 12 латинских символов или 6 китайских символов, специальные символы не допускаются</string><string name="ignore">Игнорировать</string><string name="ignore_wifi">Игнорировать Wi-Fi сеть %1$s? Система больше не будет подключаться к этой беспроводной сети</string><string name="input_pwd_ap_hint">Минимум 8 символов</string><string name="input_pwd_hint">Введите пароль</string><string name="ivoka_input_error_fit_tips">Недопустимая команда пробуждения голосом. Пожалуйста, введите заново</string><string name="ivoka_input_error_less_than_four_char">Введенный текст должен содержать не менее 4 символов. Пожалуйста, введите заново</string><string name="ivoka_input_error_not_fit_tips">Введенные данные не соответствуют правилам. Пожалуйста, введите заново</string><string name="ivoka_input_error_repeat_tips">Два и более повторения символов могут снизить точность распознавания речи. Пожалуйста, введите заново</string><string name="ivoka_input_ok_fit_tips">Команда пробуждения голосом настроена успешно</string><string name="ivoka_input_text_description">Введите от 2 до 6 символов; цифры, знаки препинания, английские буквы и повторяющиеся символы не допускаются. Пример: 小岚小岚.</string><string name="ivoka_input_text_requirement">Рекомендуется вводить от 4 до 6 китайских символов; цифры, знаки препинания, английские буквы и повторяющиеся символы не допускаются. Рекомендуемый формат команды пробуждения: 你好XX.</string><string name="ivoka_input_tips">Введите команду пробуждения голосом</string><string name="ivoke_user_defined">Пользовательская команда пробуждения</string><string name="low_voice_description">@progress(text=[低音],start=[-10], end=[10], step=[1])</string><string name="lower_voice_description">@progress(text=[重低音],start=[-10], end=[10], step=[1])</string><string name="master_description">@progress(text=[主驾屏亮度],start=[0], end=[100], step=[1])</string><string name="media_description">@progress(text=[媒体],start=[0], end=[30], step=[1])</string><string name="meter_description">@progress(text=[仪表],start=[0], end=[100], step=[1])</string><string name="mid_voice_description">@progress(text=[中音],start=[-10], end=[10], step=[1])</string><string name="mobile_5g_switch">Мобильная сеть передачи данных</string><string name="mobile_5g_switch_desc">После включения в сети 5G будет автоматически использоваться 5G.</string><string name="mobile_5g_switch_title">Включить 5G</string><string name="module_name">QGMaterial</string><string name="nav_description">@progress(text=[导航],start=[0], end=[30], step=[1])</string><string name="no_scan_bt">Устройства Bluetooth не найдены</string><string name="no_scan_ear_bt">Устройства Bluetooth-гарнитуры не найдены</string><string name="no_scan_wifi">Доступные сети Wi-Fi не найдены</string><string name="obtaining_ipaddr">Получение IP…</string><string name="open_second_bt_tip">Сначала включите переключатель «Bluetooth-гарнитура»</string><string name="opening_bt">Включение функции Bluetooth-гарнитуры</string><string name="opening_bt_tip">После включения можно подключать устройства Bluetooth-гарнитуры</string><string name="password">Пароль</string><string name="password_title">Пароль для доступа</string><string name="please_disconnect_first">Сначала отключите текущее подключение</string><string name="psk">Ключ</string><string name="psk_less_than_8">Пароль менее 8 символов</string><string name="qgmaterial_sky_curtain_automatic">Авто</string><string name="qgmaterial_sky_curtain_close">Закрыть</string><string name="qgmaterial_sky_curtain_manual">Вручную</string><string name="qgmaterial_sky_curtain_title">Затемнение панорамной крыши</string><string name="qgmaterial_sky_curtain_transparency">Прозрачность</string><string name="re_scanner_x37">Повторное сканирование</string><string formatted="false" name="rel_loc_description">%s@show(text=[%s],loc=[%d,%d],mode=[%s])</string><string name="rescan">Повторное сканирование</string><string name="rest_in_using">Редактирование недоступно в режиме отдыха. Выйдите из него и попробуйте снова</string><string name="scanning">Сканирование</string><string name="search_menu_title">Поиск</string><string name="setting_connect_bluetooth_fail">Не удалось подключиться по Bluetooth к %1$s</string><string name="setting_connect_wifi_fail">Не удалось подключиться к Wi-Fi %1$s</string><string name="status_bar_notification_info_overflow">999+</string><string name="system_description">@progress(text=[系统],start=[0], end=[30], step=[1])</string><string name="system_no_new_package">Обновлений не обнаружено</string><string name="tbox_5g_config_failed_or_service_disabled">Не удалось выполнить настройку или сервис недоступен</string><string name="title_description">@hide_uc(value=[true])</string><string name="unconnected">Не подключено</string><string name="user_auth">Подключение без пароля</string><string name="voice_interaction_description">@progress(text=[语音交互],start=[0], end=[30], step=[1])</string><string name="voice_switcher">Голосовое пробуждение</string><string name="voice_switcher_hint">Если голосовое пробуждение выключено, команды «嗨岚图» и «嘿岚图» не активируют голосового помощника.</string><string name="wifi">Wi-Fi</string><string name="wifi_ap_auth_header_mode">Способ подключения:</string><string name="wifi_ap_auth_header_psk">Личный ключ</string><string name="wifi_ap_auth_header_user_auth">Аутентификация владельца автомобиля</string><string name="wifi_ap_auth_mode">Безопасность</string><string name="wifi_ap_device_x37">устр.</string><string name="wifi_ap_text">Точка доступа Wi-Fi</string><string name="wifi_connect_failured">Невозможно подключиться к этой сети</string><string name="wifi_failed_connect_message">Ошибка подключения</string><string name="wifi_security_eap">802.1x EAP</string><string name="wifi_security_none">Нет</string><string name="wifi_security_psk_generic">@string/wifi_security_wpa_wpa2</string><string name="wifi_security_wep">WEP</string><string name="wifi_security_wpa">WPA PSK</string><string name="wifi_security_wpa2">WPA2 PSK</string><string name="wifi_security_wpa_wpa2">WPA/WPA2 PSK</string><string name="wifi_x37_failure">Неверный пароль Wi-Fi</string></resources>

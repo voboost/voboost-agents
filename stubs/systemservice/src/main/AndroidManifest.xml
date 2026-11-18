@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@android:drawable/ic_menu_search"
+        android:label="System Service Stub"
+        android:theme="@android:style/Theme.Material.Light">
+
+        <activity
+            android:name="com.qinggan.systemservice.SystemServiceActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name="com.qinggan.systemservice.SystemServiceService"
+            android:exported="false" />
+
+        <receiver
+            android:name="com.qinggan.systemservice.SystemServiceBootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            Qinggan system settings provider (Forced EV fixture). The Forced EV
+            agent observes content://qinggan.settings/system for the
+            IVI_SOC_MODESET setting (selection name=?/value). It runs in this
+            same process, so exported=false is sufficient and matches the real
+            in-package provider. android:authorities and the queried path
+            (system) must match ForcedEvAgent.SYSTEM_SETTINGS_URI exactly.
+        -->
+        <provider
+            android:name="com.qinggan.systemservice.QingganSettingsProvider"
+            android:authorities="qinggan.settings"
+            android:exported="false" />
+    </application>
+
+</manifest>

@@ -1,0 +1,121 @@
+{
+    "schemaVersion": 1,
+    "feature": "login-activation-skip",
+    "contracts": [
+        {
+            "id": "qinggan-resume-check-v1",
+            "bindings": {
+                "root-activity": {
+                    "class": {
+                        "name": "com.qinggan.app.login.RootActivity"
+                    }
+                },
+                "activation-check": {
+                    "method": {
+                        "owner": "com.qinggan.app.login.RootActivity",
+                        "name": "checkActive",
+                        "descriptor": "()V"
+                    }
+                },
+                "on-stop": {
+                    "method": {
+                        "owner": "com.qinggan.app.login.RootActivity",
+                        "name": "onStop",
+                        "descriptor": "()V"
+                    }
+                },
+                "on-destroy": {
+                    "method": {
+                        "owner": "com.qinggan.app.login.RootActivity",
+                        "name": "onDestroy",
+                        "descriptor": "()V"
+                    }
+                },
+                "activation-read": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.app.common.utils.DeviceUtils",
+                        "name": "isActive",
+                        "descriptor": "()Z"
+                    }
+                },
+                "application-get": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.app.login.MyApp",
+                        "name": "getInstance",
+                        "descriptor": "()Lcom/qinggan/app/login/MyApp;"
+                    }
+                },
+                "launcher-open": {
+                    "staticMethod": {
+                        "owner": "com.qinggan.app.common.utils.AppUtils",
+                        "name": "goLauncher",
+                        "descriptor": "(Landroid/content/Context;)V"
+                    }
+                }
+            },
+            "match": {
+                "allOf": [
+                    {
+                        "package": {
+                            "name": "com.qinggan.app.login"
+                        }
+                    },
+                    {
+                        "process": {
+                            "name": "com.qinggan.app.login"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.login.RootActivity",
+                            "name": "checkActive",
+                            "descriptor": "()V"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.login.RootActivity",
+                            "name": "onStop",
+                            "descriptor": "()V"
+                        }
+                    },
+                    {
+                        "method": {
+                            "owner": "com.qinggan.app.login.RootActivity",
+                            "name": "onDestroy",
+                            "descriptor": "()V"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.app.common.utils.DeviceUtils",
+                            "name": "isActive",
+                            "descriptor": "()Z"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.app.login.MyApp",
+                            "name": "getInstance",
+                            "descriptor": "()Lcom/qinggan/app/login/MyApp;"
+                        }
+                    },
+                    {
+                        "staticMethod": {
+                            "owner": "com.qinggan.app.common.utils.AppUtils",
+                            "name": "goLauncher",
+                            "descriptor": "(Landroid/content/Context;)V"
+                        }
+                    },
+                    {
+                        "resource": {
+                            "package": "com.qinggan.app.login",
+                            "type": "layout",
+                            "name": "activity_root_blank"
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

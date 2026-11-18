@@ -1,0 +1,47 @@
+{
+    "id": "i18n-en",
+    "category": "interface",
+    "status": "stable",
+    "order": 31,
+    "class": "ru.voboost.agents.i18n.en.I18nEnAgent",
+    "target": [
+        "com.qinggan.app.setting",
+        "com.qinggan.app.launcher",
+        "com.qinggan.systemui",
+        "com.qinggan.media"
+    ],
+    "activation": {
+        "type": "checkbox",
+        "default": false
+    },
+    "title": {
+        "en": "English language",
+        "ru": "Английский язык",
+        "zh": "英语"
+    },
+    "description": {
+        "en": "Translates prepared Chinese leftovers in the native English interface. Select the display language in the system settings.",
+        "ru": "Переводит подготовленные китайские строки в штатном английском интерфейсе. Язык отображения выбирается в системных настройках.",
+        "zh": "翻译原生英语界面中已准备的残留中文文本。显示语言在系统设置中选择。"
+    },
+    "applicability": {
+        "chip": [
+            "8155"
+        ],
+        "vehicle": [
+            "free"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china"
+        ]
+    },
+    "startupPriority": "interface"
+}

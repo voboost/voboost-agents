@@ -1,0 +1,3 @@
+# Independent English localization
+
+English is a native language choice, but some strings remain Chinese. Add an independent agent using only prepared corrections for those native English leftovers, preserving already English wording, native Chinese, the chosen system locale and concurrent Russian support. Russian overlays retain their mixed Russian/English fallback inside values-ru and stop publishing a full values-en dictionary. Share the exact OEM locale-entry guard with the existing native fallback so enabled agents cannot race over one controller. Application launch locale belongs to Launcher and is outside this change.

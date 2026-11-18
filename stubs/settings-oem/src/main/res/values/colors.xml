@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Owning OEM colors, mirrored from the retained Setting APK Free A09 CN
+         93ecb87389b6 values/colors.xml. -->
+    <color name="color_ffffff">#ffffffff</color>
+    <color name="theme_80_title">#80ffffff</color>
+</resources>

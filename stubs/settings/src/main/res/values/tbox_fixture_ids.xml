@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="kv_tbox_vin_code" type="id" />
+    <item name="kv_tbox_mcu_res_version" type="id" />
+    <item name="kv_ai_driver" type="id" />
+    <item name="kv_tbox_mpu_res_version" type="id" />
+</resources>

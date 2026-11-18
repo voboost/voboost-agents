@@ -1,0 +1,42 @@
+{
+    "id": "vehicle-display-auto-lift",
+    "startupPriority": "vehicle",
+    "category": "vehicle",
+    "status": "stable",
+    "order": 25,
+    "class": "ru.voboost.agents.vehicle.display.autolift.VehicleDisplayAutoLiftAgent",
+    "target": "com.qinggan.app.vehiclesetting",
+    "activation": {
+        "type": "checkbox",
+        "default": false
+    },
+    "title": {
+        "en": "Automatic display lift",
+        "ru": "Автоматический подъём дисплеев",
+        "zh": "显示屏自动升降"
+    },
+    "description": {
+        "en": "Shows the stock automatic display movement setting.",
+        "ru": "Показывает штатную настройку автоматического движения дисплеев.",
+        "zh": "显示原车显示屏自动升降设置。"
+    },
+    "applicability": {
+        "chip": [
+            "8155"
+        ],
+        "vehicle": [
+            "free"
+        ],
+        "android": [
+            9
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china",
+            "global"
+        ]
+    }
+}

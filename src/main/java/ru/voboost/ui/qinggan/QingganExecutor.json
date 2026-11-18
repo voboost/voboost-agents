@@ -1,0 +1,14 @@
+{
+    "id": "ui-qinggan",
+    "startupPriority": "interface",
+    "kind": "executor",
+    "class": "ru.voboost.ui.qinggan.QingganExecutor",
+    "target": [
+        "com.qinggan.app.setting",
+        "com.qinggan.app.vehiclesetting"
+    ],
+    "surfaces": [
+        "settings",
+        "vehiclesetting"
+    ]
+}

@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "feature": "vehicle-drive-pedestrian-warning",
+  "contracts": [
+    {
+      "id": "vehiclesetting-pw-input-v1",
+      "bindings": {
+        "intent-state": {
+          "staticField": {
+            "owner": "com.qinggan.canbus.DFVehicleState",
+            "name": "HUM_VSP_FUNCTION_SW",
+            "descriptor": "Lcom/qinggan/canbus/VehicleState;"
+          }
+        },
+        "intent-click": {
+          "method": {
+            "owner": "com.qinggan.app.vehiclesetting.fragments.safetymaintenance.SafetyMaintenanceFragment",
+            "name": "onHintSwitchClick",
+            "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)V"
+          }
+        }
+      },
+      "match": {
+        "allOf": [
+          {
+            "package": {
+              "name": "com.qinggan.app.vehiclesetting"
+            }
+          },
+          {
+            "process": {
+              "name": "com.qinggan.app.vehiclesetting"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.app.vehiclesetting.fragments.safetymaintenance.SafetyMaintenanceFragment",
+              "name": "onHintSwitchClick",
+              "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)V"
+            }
+          },
+          {
+            "staticFieldValue": {
+              "owner": "com.qinggan.canbus.DFVehicleState",
+              "name": "HUM_VSP_FUNCTION_SW",
+              "descriptor": "Lcom/qinggan/canbus/VehicleState;",
+              "member": "getValue",
+              "memberDescriptor": "()I",
+              "equals": 665
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-pw-input-v1",
+      "bindings": {
+        "intent-state": {
+          "staticField": {
+            "owner": "com.qinggan.canbus.DFVehicleState",
+            "name": "HUM_VSP_FUNCTION_SW",
+            "descriptor": "Lcom/qinggan/canbus/VehicleState;"
+          }
+        },
+        "intent-click": {
+          "method": {
+            "owner": "com.qinggan.mainlauncher.hiboard.vehiclehiboard.widget.ComponentSmallView",
+            "name": "handlePEDAlarm",
+            "descriptor": "()V"
+          }
+        },
+        "intent-write": {
+          "method": {
+            "owner": "com.qinggan.mainlauncher.hiboard.CanBusTool",
+            "name": "setVehicleState",
+            "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)V"
+          }
+        },
+        "intent-write-back": {
+          "method": {
+            "owner": "com.qinggan.mainlauncher.hiboard.CanBusTool",
+            "name": "setVehicleStateBack",
+            "descriptor": "(Lcom/qinggan/canbus/VehicleState;IZ)V"
+          }
+        }
+      },
+      "match": {
+        "allOf": [
+          {
+            "package": {
+              "name": "com.qinggan.app.launcher"
+            }
+          },
+          {
+            "process": {
+              "name": "com.qinggan.app.launcher"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.mainlauncher.hiboard.vehiclehiboard.widget.ComponentSmallView",
+              "name": "handlePEDAlarm",
+              "descriptor": "()V"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.mainlauncher.hiboard.CanBusTool",
+              "name": "setVehicleState",
+              "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)V"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.mainlauncher.hiboard.CanBusTool",
+              "name": "setVehicleStateBack",
+              "descriptor": "(Lcom/qinggan/canbus/VehicleState;IZ)V"
+            }
+          },
+          {
+            "staticFieldValue": {
+              "owner": "com.qinggan.canbus.DFVehicleState",
+              "name": "HUM_VSP_FUNCTION_SW",
+              "descriptor": "Lcom/qinggan/canbus/VehicleState;",
+              "member": "getValue",
+              "memberDescriptor": "()I",
+              "equals": 665
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "canbus-command-v1",
+      "bindings": {
+        "command-current-thread": {
+          "staticMethod": {
+            "owner": "android.app.ActivityThread",
+            "name": "currentActivityThread",
+            "descriptor": "()Landroid/app/ActivityThread;"
+          }
+        },
+        "command-services": {
+          "field": {
+            "owner": "android.app.ActivityThread",
+            "name": "mServices",
+            "descriptor": "Landroid/util/ArrayMap;"
+          }
+        },
+        "command-service": {
+          "class": {
+            "name": "com.qinggan.canbus.service.CanBusService"
+          }
+        },
+        "command-component": {
+          "field": {
+            "owner": "com.qinggan.canbus.service.CanBusService",
+            "name": "mCanBusComponent",
+            "descriptor": "Lcom/qinggan/canbus/service/BaseCanBusComponent;"
+          }
+        },
+        "command-acc": {
+          "method": {
+            "owner": "com.qinggan.canbus.service.protocol.dongfeng.DongfengCanBusComponentImpl",
+            "name": "getAccStatus",
+            "descriptor": "()I"
+          }
+        },
+        "command-get": {
+          "method": {
+            "owner": "com.qinggan.canbus.service.protocol.dongfeng.DongfengCanBusComponentImpl",
+            "name": "getVehicleState",
+            "descriptor": "(Lcom/qinggan/canbus/VehicleState;)I"
+          }
+        },
+        "command-set": {
+          "method": {
+            "owner": "com.qinggan.canbus.service.protocol.dongfeng.DongfengCanBusComponentImpl",
+            "name": "setVehicleState",
+            "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)V"
+          }
+        },
+        "command-state": {
+          "staticField": {
+            "owner": "com.qinggan.canbus.DFVehicleState",
+            "name": "HUM_VSP_FUNCTION_SW",
+            "descriptor": "Lcom/qinggan/canbus/VehicleState;"
+          }
+        }
+      },
+      "match": {
+        "allOf": [
+          {
+            "package": {
+              "name": "com.qinggan.canbus.service"
+            }
+          },
+          {
+            "process": {
+              "name": "com.qinggan.canbus.service"
+            }
+          },
+          {
+            "staticMethod": {
+              "owner": "android.app.ActivityThread",
+              "name": "currentActivityThread",
+              "descriptor": "()Landroid/app/ActivityThread;"
+            }
+          },
+          {
+            "field": {
+              "owner": "android.app.ActivityThread",
+              "name": "mServices",
+              "descriptor": "Landroid/util/ArrayMap;"
+            }
+          },
+          {
+            "class": {
+              "name": "com.qinggan.canbus.service.CanBusService"
+            }
+          },
+          {
+            "field": {
+              "owner": "com.qinggan.canbus.service.CanBusService",
+              "name": "mCanBusComponent",
+              "descriptor": "Lcom/qinggan/canbus/service/BaseCanBusComponent;"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.canbus.service.protocol.dongfeng.DongfengCanBusComponentImpl",
+              "name": "getVehicleState",
+              "descriptor": "(Lcom/qinggan/canbus/VehicleState;)I"
+            }
+          },
+          {
+            "method": {
+              "owner": "com.qinggan.canbus.service.protocol.dongfeng.DongfengCanBusComponentImpl",
+              "name": "setVehicleState",
+              "descriptor": "(Lcom/qinggan/canbus/VehicleState;I)V"
+            }
+          },
+          {
+            "staticField": {
+              "owner": "com.qinggan.canbus.DFVehicleState",
+              "name": "HUM_VSP_FUNCTION_SW",
+              "descriptor": "Lcom/qinggan/canbus/VehicleState;"
+            }
+          },
+          {
+            "staticFieldValue": {
+              "owner": "com.qinggan.canbus.DFVehicleState",
+              "name": "HUM_VSP_FUNCTION_SW",
+              "descriptor": "Lcom/qinggan/canbus/VehicleState;",
+              "member": "getValue",
+              "memberDescriptor": "()I",
+              "equals": 665
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

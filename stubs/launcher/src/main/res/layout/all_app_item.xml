@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="280px" android:layout_height="189px" android:orientation="vertical">
+    <View android:id="@+id/item_icon" android:layout_width="150px" android:layout_height="150px"/>
+</LinearLayout>
