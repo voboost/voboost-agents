@@ -770,13 +770,12 @@ require(displayedCounts.getValue("vehicle") <= settingsVehicleCapacity) {
 require(displayedCounts.getValue("unstable") <= settingsUnstableCapacity) {
     "Displayed unstable agents exceed Settings capacity $settingsUnstableCapacity"
 }
+// Release-only build: development candidates stay declarative and never enter productAgents.
 val selectedAgentSet = providers.gradleProperty("voboostAgentSet").orElse("release").get()
-require(selectedAgentSet in setOf("release", "development")) {
-    "voboostAgentSet must be release or development"
+require(selectedAgentSet == "release") {
+    "voboostAgentSet must be release: the build is release-only"
 }
-val productAgents: List<AgentEntrySpec> = allMetadataAgents.filter {
-    it.id in stableAgentIds || (selectedAgentSet == "development" && it.id in developmentCandidateIds && it.status == "unstable")
-}
+val productAgents: List<AgentEntrySpec> = allMetadataAgents.filter { it.id in stableAgentIds }
 
 val productAndroidAgents = productAgents.filter { it.entryClassName != null }
 val productQnxAgents = productAgents.filter { it.entryClassName == null }
