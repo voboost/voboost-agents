@@ -20,7 +20,7 @@
     ],
     "activation": {
         "type": "checkbox",
-        "default": true
+        "default": false
     },
     "title": {
         "en": "Forced EV mode",

@@ -23,7 +23,7 @@
     ],
     "activation": {
         "type": "checkbox",
-        "default": true
+        "default": false
     },
     "title": {
         "en": "Disable pedestrian warning sound",
