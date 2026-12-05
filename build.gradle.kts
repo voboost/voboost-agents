@@ -5023,8 +5023,8 @@ val verifyReleaseCoverage =
                         (100.0 to 84.3),
                     "ru.voboost.agents.launcher.apps.LauncherAppsAgent" to (78.94 to 57.88),
                     "ru.voboost.agents.launcher.apps.LauncherAppsRuntime" to (66.26 to 49.01),
-                    "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvCanBusSession" to
-                        (82.5 to 50.0),
+                    // The native controller and the shared Java CAN command endpoint replace
+                    // the old FEV CAN session. Their behavior is gated below.
                     "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgent" to
                         (79.0 to 50.5),
                     "ru.voboost.agents.vehicle.drive.pedestrianwarning.VehicleDrivePedestrianWarningAgent" to
@@ -5057,20 +5057,26 @@ val verifyCriticalAgentBehavior =
     tasks.register("verifyCriticalAgentBehavior") {
         group = "verification"
         description =
-            "Require exact critical host/Robolectric seam tests even when JaCoCo cannot attribute sandbox classes."
+            "Require critical host, Robolectric, and native tests even when JaCoCo cannot attribute them."
         dependsOn(hostCoverageTestTasks)
+        dependsOn("testNativeAgents")
         doLast {
+            val parser = javax.xml.parsers.DocumentBuilderFactory.newInstance().apply {
+                setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
+            }.newDocumentBuilder()
+
             fun requireCases(report: File, className: String, methods: List<String>) {
                 require(report.isFile) { "Critical test report is missing: ${report.path}" }
-                val xml = report.readText()
+                val cases = parser.parse(report).getElementsByTagName("testcase")
+                val byMethod = (0 until cases.length)
+                    .map { cases.item(it) as org.w3c.dom.Element }
+                    .filter { it.getAttribute("classname") == className }
+                    .groupBy { it.getAttribute("name").removeSuffix("()") }
                 methods.forEach { method ->
-                    require(
-                        Regex(
-                            "<testcase name=\\\"" + Regex.escape(method) +
-                                "(?:\\(\\))?\\\" classname=\\\"" +
-                                Regex.escape(className) + "\\\"",
-                        ).containsMatchIn(xml),
-                    ) { "Critical test did not execute: $className.$method" }
+                    val testCase = byMethod[method]?.singleOrNull()
+                    require(testCase != null && listOf("skipped", "failure", "error").none {
+                        testCase.getElementsByTagName(it).length > 0
+                    }) { "Critical test did not pass: $className.$method" }
                 }
             }
 
@@ -5091,36 +5097,56 @@ val verifyCriticalAgentBehavior =
             )
             requireCases(
                 layout.buildDirectory.file(
-                    "test-results/test/TEST-ru.voboost.agents.vehicle.drive.forcedev." +
-                        "VehicleDriveForcedEvAgentTest.xml",
+                    "test-results/test/TEST-ru.voboost.agents.AgentCanCommandsSessionTestUnit.xml",
                 ).get().asFile,
-                "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentTest",
+                "ru.voboost.agents.AgentCanCommandsSessionTestUnit",
                 listOf(
-                    "activationPublicationIsFencedByExactGenerationAndContext",
-                    "restoreLoopNeverRepeatsAcceptedOrTerminallyRejectedMutation",
-                    "listenerRegistrationIsFencedBySameContractRevalidation",
+                    "anOfferOnlyClaimsAndExecutionIsExactlyOnceAcrossRepeatedDeliveries",
+                    "queuedCancellationIsTerminalAndALateExecuteCannotResurrectIt",
+                    "aGrantChangeWhileWaitingForTheComponentCannotExecuteTheOldChoice",
+                    "capabilityFailureIsKnownNotInvokedButASetterExceptionIsUnknownAndNotReplayed",
+                    "closeRetainsRealInFlightDebtAndANewReadyBarrierWaitsOnTheSameOemReceiver",
+                    "boundTargetUsesTheActualComponentAndExactOemSymbol",
                 ),
             )
             requireCases(
                 layout.buildDirectory.file(
                     "test-results/test/TEST-ru.voboost.agents.vehicle.drive.forcedev." +
-                        "VehicleDriveForcedEvMutationFenceTestUnit.xml",
+                        "VehicleDriveForcedEvIntentSessionTestUnit.xml",
                 ).get().asFile,
-                "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvMutationFenceTestUnit",
+                "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvIntentSessionTestUnit",
                 listOf(
-                    "sameThreadUserDisarmDefersDrainUntilOemMutationUnwindsAndRejectsStaleAction",
-                    "sameThreadLifecycleStopDefersCleanupUntilOemMutationUnwindsThenRetryDrains",
-                    "stopWaitsForAlreadyStartedMutationBeforeReturning",
+                    "exactConfirmedOnEventIsCapturedAndReachesOemController",
+                    "cycleRewritesBeforeOriginalAndExplicitOffWins",
+                    "rejectedDrawerOffBlocksCycleUntilNewSavedOnOrRebind",
+                    "explicitOffPreservesItsOemSetterAndSurvivesClose",
+                    "closedCallbackCannotBlockOemWhileUnhookNeedsRetry",
                 ),
             )
             requireCases(
                 layout.buildDirectory.file(
                     "test-results/test/TEST-ru.voboost.agents.vehicle.drive.forcedev." +
-                        "VehicleDriveForcedEvActivationCleanupDebtTestUnit.xml",
+                        "VehicleDriveForcedEvElectricClickTestUnit.xml",
                 ).get().asFile,
-                "ru.voboost.agents.vehicle.drive.forcedev." +
-                    "VehicleDriveForcedEvActivationCleanupDebtTestUnit",
-                listOf("unpublishedExecutorFailureRetainsRetryableCleanupAuthority"),
+                "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvElectricClickTestUnit",
+                listOf(
+                    "notSubmittedReplaysOnce",
+                    "newerCancelsAndFencesLateResults",
+                    "unknownAfterNewerDoesNotProjectOrReplayUntilTerminal",
+                    "drainedUncertainResultReleasesNewerWithoutReplayingElectric",
+                    "closeCancelsAndIgnoresLateResults",
+                ),
+            )
+            requireCases(
+                layout.buildDirectory.file(
+                    "test-results/test/TEST-ru.voboost.agents.vehicle.drive.forcedev." +
+                        "VehicleDriveForcedEvRoleSupportTestUnit.xml",
+                ).get().asFile,
+                "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvRoleSupportTestUnit",
+                listOf(
+                    "bothAndroidRolesRejectUnimplementedFamiliesWithoutChangingTheSavedChoice",
+                    "unknownRolesNeverInstallBeforeCapabilitySelection",
+                ),
             )
             requireCases(
                 layout.buildDirectory.file(
@@ -5275,13 +5301,77 @@ val verifyCriticalAgentBehavior =
                 "ru.voboost.agents.vehicle.drive.forcedev." +
                     "VehicleDriveForcedEvAndroidIntegrationTest",
                 listOf(
-                    "productionExecutorBindsMutatesVerifiesAndClosesTheFreeContract",
-                    "productionAgentStartsReadyAndStopsThroughInjectedStateBoundary",
-                    "wrongProcessAndUnknownVehicleFactFailBeforeMutation",
-                    "observedUserArmThenExplicitOffDurablyDisarmsWithoutInventingRestore",
-                    "accOffThenOnRestoresWhileTransportRemainsConnected",
-                    "pendingDurableDisarmFailurePublishesOnceAndStopDebtCanBeRetried",
-                    "activationCleanupDebtClosesOwnedSessionBeforeBindingAndIsIdempotent",
+                    "originalUiAbiDoesNotNeedAConnectedCanManagerOrStateEndpoint",
+                    "failedUnhookRemainsOwnedUntilARepeatedStopSucceeds",
+                ),
+            )
+            requireCases(
+                project(":stubs:systemservice").layout.buildDirectory.file(
+                    "test-results/testReleaseUnitTest/TEST-ru.voboost.agents.vehicle.drive." +
+                        "forcedev.VehicleDriveForcedEvAgentLifecycleTailsTest.xml",
+                ).get().asFile,
+                "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvAgentLifecycleTailsTest",
+                listOf(
+                    "wrongHostFailsWithoutCanAndCanBeRestartedOnTheUiHost",
+                    "staleCancellationDoesNotCloseAReplacementObserver",
+                    "fatalPartialInstallCleanupIsNotConvertedIntoAnOrdinaryFailure",
+                ),
+            )
+            requireCases(
+                project(":stubs:systemservice").layout.buildDirectory.file(
+                    "test-results/testReleaseUnitTest/TEST-ru.voboost.agents.vehicle.drive." +
+                        "forcedev.VehicleDriveForcedEvStickyIntentAndroidTest.xml",
+                ).get().asFile,
+                "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvStickyIntentAndroidTest",
+                listOf(
+                    "onThenOffRemainOrderedAndOrdinarySettersDoNotBecomeInput",
+                    "enteredOffCallbackKeepsFailedSetterCleanupOwnedForRepeatedStop",
+                ),
+            )
+            requireCases(
+                project(":stubs:systemservice").layout.buildDirectory.file(
+                    "test-results/testReleaseUnitTest/TEST-ru.voboost.agents.vehicle.drive." +
+                        "forcedev.VehicleDriveForcedEvDeferredReadbackAndroidTest.xml",
+                ).get().asFile,
+                "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvDeferredReadbackAndroidTest",
+                listOf(
+                    "acceptedOnIsHandedOffWithoutJavaReadbackOrApplicationClaim",
+                    "unavailableOwnedLaneReportsTheFeatureWithoutAnOemFallback",
+                ),
+            )
+            requireCases(
+                project(":stubs:settings").layout.buildDirectory.file(
+                    "test-results/testReleaseUnitTest/TEST-ru.voboost.agents.vehicle.drive." +
+                        "forcedev.VehicleDriveForcedEvSettingsElectricTest.xml",
+                ).get().asFile,
+                "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvSettingsElectricTest",
+                listOf(
+                    "acceptedProjectsAndNotSubmittedReplaysOnlyUserCallback",
+                    "offInvalidatesAnAcceptedProjectionStillQueuedOnTheMainThread",
+                    "newerModeAfterOffWaitsForDrainAndKeepsOnlyTheLastDriverChoice",
+                    "newerDriverChoiceSurvivesObserverCloseWhileDrainIsPending",
+                ),
+            )
+            requireCases(
+                project(":stubs:settings").layout.buildDirectory.file(
+                    "test-results/testReleaseUnitTest/TEST-ru.voboost.agents.vehicle.drive." +
+                        "forcedev.VehicleDriveForcedEvMemoryTest.xml",
+                ).get().asFile,
+                "ru.voboost.agents.vehicle.drive.forcedev.VehicleDriveForcedEvMemoryTest",
+                listOf("rejectedSettingsOffBlocksLateProfileRewriteUntilLocalOnIsConfirmed"),
+            )
+            requireCases(
+                layout.buildDirectory.file(
+                    "test-results/test/TEST-ru.voboost.agents.vehicle.drive.pedestrianwarning." +
+                        "VehicleDrivePedestrianWarningIntentSessionTestUnit.xml",
+                ).get().asFile,
+                "ru.voboost.agents.vehicle.drive.pedestrianwarning." +
+                    "VehicleDrivePedestrianWarningIntentSessionTestUnit",
+                listOf(
+                    "onlyExactUiStateAndDomainCaptureWithoutBlockingOriginalMutation",
+                    "rejectedEndpointDoesNotBlockOemCanWrite",
+                    "launcherUsesActualSetterArgumentAndKeepsGuardDuringClose",
+                    "closedCallbackCannotBlockOemWhileUnhookNeedsRetry",
                 ),
             )
             requireCases(
@@ -5292,10 +5382,20 @@ val verifyCriticalAgentBehavior =
                 "ru.voboost.agents.vehicle.drive.pedestrianwarning." +
                     "VehicleDrivePedestrianWarningAndroidIntegrationTest",
                 listOf(
-                    "disabledOemValueArmsWhileLaterUserEnableDurablyDisarmsWithoutWrite",
-                    "abruptRestartWithArmedIntentRestoresAndVerifiesExactCanValue",
-                    "accOffBoundaryThenOnRestoresWhileTransportRemainsUp",
-                    "failedDurableDisarmWritesRetryWithoutProviderEventAndRecoverInPlace",
+                    "soundOffAndOnBecomeOppositeRestorationPermissions",
+                    "unrelatedStateAndUnknownScalarKeepTheirOriginalHandler",
+                ),
+            )
+            requireCases(
+                project(":stubs:systemservice").layout.buildDirectory.file(
+                    "test-results/testReleaseUnitTest/TEST-ru.voboost.agents.vehicle.drive." +
+                        "pedestrianwarning.VehicleDrivePedestrianWarningDeferredReadbackAndroidTest.xml",
+                ).get().asFile,
+                "ru.voboost.agents.vehicle.drive.pedestrianwarning." +
+                    "VehicleDrivePedestrianWarningDeferredReadbackAndroidTest",
+                listOf(
+                    "pendingChoiceSurvivesLogicalObserverCloseWithoutAckPolling",
+                    "unavailableLaneReportsSoundFeatureAndNeverWritesCan",
                 ),
             )
             requireCases(
