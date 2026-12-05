@@ -2,11 +2,11 @@ package ru.voboost.agents.settings;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.TimeUnit;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.json.JSONObject;
 
@@ -178,20 +178,7 @@ final class SettingsMutations {
             }
         }
         if (hadFailure || !submitted) notifyTerminal();
-        if (submitted) {
-            for (Listener listener : LISTENERS) {
-                try {
-                    listener.onMutationPending();
-                } catch (Throwable failure) {
-                    AgentDiagnostics.error(
-                            TAG,
-                            "mutation.pending",
-                            "listener-failed",
-                            "exception",
-                            AgentDiagnostics.failureClass(failure));
-                }
-            }
-        }
+        if (submitted) notifyPending();
         if (submittedMutation != null) {
             submittedMutation.ready = true;
             scheduleWorker();
@@ -222,6 +209,9 @@ final class SettingsMutations {
                 JSONObject field = new JSONObject();
                 if ("checkbox".equals(type)) {
                     field.put("kind", "enabled").put("agent", row);
+                } else if ("group".equals(type)) {
+                    if (!row.startsWith("groups/")) return;
+                    field.put("kind", "group").put("group", row.substring("groups/".length()));
                 } else if ("radio".equals(type)) {
                     field.put("kind", "startup");
                 } else {
@@ -378,6 +368,10 @@ final class SettingsMutations {
         if ("enabled".equals(kind)) {
             row = field.getString("agent");
             if (!(value instanceof Boolean) || !mutation.key.startsWith("checkbox/")) return false;
+        } else if ("group".equals(kind)) {
+            row = "groups/" + field.getString("group");
+            if (!(value instanceof Boolean) || !mutation.key.startsWith("group/")) return false;
+            if (!mutation.read && !mutation.key.equals("group/" + row + ":" + value)) return false;
         } else if ("startup".equals(kind)) {
             row = "voboost-startup";
             if (!(value instanceof String) || !mutation.key.startsWith("radio/")) return false;
@@ -440,6 +434,21 @@ final class SettingsMutations {
                 AgentDiagnostics.error(
                         TAG,
                         "mutation.terminal",
+                        "listener-failed",
+                        "exception",
+                        AgentDiagnostics.failureClass(failure));
+            }
+        }
+    }
+
+    private static void notifyPending() {
+        for (Listener listener : LISTENERS) {
+            try {
+                listener.onMutationPending();
+            } catch (Throwable failure) {
+                AgentDiagnostics.error(
+                        TAG,
+                        "mutation.pending",
                         "listener-failed",
                         "exception",
                         AgentDiagnostics.failureClass(failure));

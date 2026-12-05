@@ -117,6 +117,10 @@ final class SettingsPendingCheckbox {
         return true;
     }
 
+    synchronized boolean failed(String rowKey) {
+        return failedRows.contains(rowKey);
+    }
+
     synchronized boolean hasFailure() {
         return !failedRows.isEmpty();
     }
@@ -153,15 +157,17 @@ final class SettingsPendingCheckbox {
     }
 
     synchronized void rememberChoice(String rowKey, String key) {
-        Boolean choice = null;
-        if (key.equals("checkbox/" + rowKey + ":true")) choice = true;
-        else if (key.equals("checkbox/" + rowKey + ":false")) choice = false;
-        if (choice != null && !choice.equals(choices.put(rowKey, choice))) revision++;
         int separator = key.indexOf('/');
         String prefix = separator < 0 ? "" : key.substring(0, separator + 1) + rowKey + ":";
         if (!prefix.isEmpty() && key.startsWith(prefix)) {
             dirtyRows.add(rowKey);
             String value = key.substring(prefix.length());
+            String type = key.substring(0, separator);
+            if (("checkbox".equals(type) || "group".equals(type))
+                    && ("true".equals(value) || "false".equals(value))) {
+                Boolean choice = Boolean.valueOf(value);
+                if (!choice.equals(choices.put(rowKey, choice))) revision++;
+            }
             if (!value.equals(savedValues.put(rowKey, value))) revision++;
         }
     }

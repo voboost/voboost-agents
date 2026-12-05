@@ -136,22 +136,42 @@ public class SettingsPanelGeometryTest {
 
     static SettingsPanelModel model(String language) throws Exception { return SettingsPanelModel.fromProjection(profile(language)); }
 
+    /** Persisted section switches: every section is open, as for a profile that never closed one. */
+    private static final String[] SECTIONS =
+            new String[] {"english-localization", "russian-localization", "vehicle", "interface", "unstable", "media", "system"};
+
     public static AgentProfile profile(String language) throws Exception {
         JSONArray entries = new JSONArray();
+        JSONObject groups = new JSONObject();
+        for (String group : SECTIONS) groups.put(group, true);
         for (GeneratedAgentCatalog.Entry source : GeneratedAgentCatalog.CHECKBOXES) {
+            String group = section(source);
+            groups.put(group, true);
             entries.put(new JSONObject().put("id", source.id).put("status", source.status)
-                    .put("category", source.category).put("order", entries.length())
+                    .put("category", source.category).put("group", group).put("order", entries.length())
                     .put("applicability", "supported").put("title", new JSONObject(source.title))
                     .put("description", new JSONObject(source.description))
                     .put("activation", new JSONObject().put("type", "checkbox").put("default", true))
                     .put("disables", new JSONArray()).put("options", new JSONArray())
                     .put("values", new JSONObject().put("enabled", true)));
         }
-        JSONObject profile = new JSONObject().put("startup", "interface")
+        JSONObject profile = new JSONObject().put("startup", "interface").put("groups", groups)
                 .put("entries", entries);
         AgentProfile confirmed = AgentProfile.fromConfirmedSnapshot(new JSONObject()
                 .put("documentGeneration", 1).put("profile", profile).toString());
         assertNotNull(confirmed);
         return confirmed;
+    }
+
+    /** The daemon's persisted section of a checkbox agent: `Group::for_agent` in voboost-inject. */
+    private static String section(GeneratedAgentCatalog.Entry entry) {
+        String id = entry.id;
+        if (id.equals("i18n-en") || id.equals("keyboard-en")) return "english-localization";
+        if (id.equals("i18n-ru") || id.equals("keyboard-ru") || id.equals("font-cyrillic")) return "russian-localization";
+        if (id.equals("cluster-theme-minimalist")) return "cluster";
+        if (id.equals("settings-engineering-menu") || id.equals("login-activation-skip")) return "system";
+        if (id.equals("media-apps") || id.equals("media-popup-external-apps") || id.equals("steering-media-app-switcher")
+                || id.equals("steering-media-session") || id.equals("vehicle-lighting-rhythm-external-media")) return "media";
+        return "interface".equals(entry.category) || "vehicle".equals(entry.category) ? entry.category : "unstable";
     }
 }

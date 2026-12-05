@@ -26,7 +26,9 @@ final class SettingsMutationFailure {
         boolean ru = language != null && language.startsWith("ru");
         boolean zh = language != null && language.startsWith("zh");
         String name;
-        if (SettingsMenuPolicy.STARTUP_FIELD.equals(field)) {
+        if ("group".equals(type) && field.startsWith("groups/")) {
+            name = SettingsMenuPolicy.groupTitle(field.substring("groups/".length()), language);
+        } else if (SettingsMenuPolicy.STARTUP_FIELD.equals(field)) {
             name = zh ? "启动方式" : ru ? "Режим запуска" : "Startup mode";
         } else {
             AgentProfile profile = AgentProfileState.latest();
@@ -35,7 +37,7 @@ final class SettingsMutationFailure {
             if (name == null || name.trim().isEmpty()) name = id;
         }
         String action =
-                "checkbox".equals(type) && option < 0
+                "group".equals(type) || ("checkbox".equals(type) && option < 0)
                         ? "true".equals(value)
                                 ? zh ? "启用" : ru ? "включение" : "enable"
                                 : zh ? "停用" : ru ? "выключение" : "disable"

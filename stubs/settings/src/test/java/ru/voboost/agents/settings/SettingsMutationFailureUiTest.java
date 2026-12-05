@@ -92,7 +92,9 @@ public class SettingsMutationFailureUiTest {
         SettingsMutations.installSeams(now::get, acks::get);
         AgentEvents.installNativeBridge(new AgentEvents.NativeBridge() {
             public void emit(long id, String source, String type, String payload) {
-                if (failEmit.get()) throw new IllegalStateException("pipe-unavailable");
+                if ("desired-read".equals(type) || failEmit.get()) {
+                    throw new IllegalStateException("pipe-unavailable");
+                }
                 request.set(id);
             }
             public String takeMutationAck(long id) { return null; }
@@ -127,11 +129,11 @@ public class SettingsMutationFailureUiTest {
                 assertFalse(contains(root, SettingsMutationFailure.message(locale, "radio/voboost-startup:none", SettingsMutationFailure.Reason.CONFIRMATION_TIMEOUT)));
                 SettingsMutations.clearForTest();
                 for (int index = 0; index < 64; index++) {
-                    assertTrue(SettingsMutations.submit("checkbox", "row-" + index + ":true"));
+                    assertTrue("queued checkbox " + index, SettingsMutations.submit("checkbox", "row-" + index + ":true"));
                 }
                 assertFalse(SettingsMutations.submit("radio", "voboost-startup:interface"));
                 assertTrue(refresh(root, locale, panel(locale)));
-                assertEquals(SettingsMutationFailure.message(observed, "radio/voboost-startup:none", SettingsMutationFailure.Reason.BUSY), errors.get(errors.size() - 1));
+                assertEquals(SettingsMutationFailure.message(observed, "radio/voboost-startup:interface", SettingsMutationFailure.Reason.BUSY), errors.get(errors.size() - 1));
                 assertSame(radio, findRadio(root));
                 settings.stop();
             }
