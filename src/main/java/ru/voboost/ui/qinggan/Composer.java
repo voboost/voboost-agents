@@ -113,10 +113,15 @@ public final class Composer {
         LinearLayout root = (LinearLayout) view;
         for (int index = 0; index < panel.sections().size(); index++) {
             Section.refresh(
-                    root.getChildAt(index * 2), language, owner, panel.sections().get(index));
+                    root.getChildAt(index * 2),
+                    previous.language,
+                    language,
+                    owner,
+                    panel.sections().get(index));
         }
         root.setTag(new Composed(owner, panel, language));
-        Theme.apply(root);
+        // Updating OEM drawables during a state receipt resets the animated switch position.
+        if (!language.equals(previous.language)) Theme.apply(root);
         SettingsLayoutEvidence.observe(root, owner, language, panel);
         observeRender(root, language, started, "ui.render");
         return true;

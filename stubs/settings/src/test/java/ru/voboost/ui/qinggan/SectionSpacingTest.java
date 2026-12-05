@@ -53,6 +53,138 @@ public class SectionSpacingTest {
     }
 
     @Test
+    public void pendingRefreshKeepsTheExistingHeaderSelectionWithoutWritingItAgain() {
+        android.content.Context context = RuntimeEnvironment.getApplication();
+        LinearLayout module = (LinearLayout) Section.compose(context, "en", "settings",
+                checkboxSection(false, true));
+        TrackingHeader header = new TrackingHeader(context);
+        module.removeViewAt(0);
+        module.addView(header, 0);
+        header.setHasSwitcher(true);
+        header.setSwitcherCheck(true);
+        header.checkedWrites = 0;
+
+        Section.refresh(module, "en", "settings", checkboxSection(true, false));
+        assertTrue(header.isChecked());
+        assertFalse(header.isEnabled());
+        Section.refresh(module, "en", "settings", checkboxSection(true, true));
+        assertTrue(header.isEnabled());
+        assertEquals(0, header.checkedWrites);
+
+        Section.refresh(module, "en", "settings", checkboxSection(false, true));
+        assertFalse(header.isChecked());
+        assertEquals(1, header.checkedWrites);
+    }
+
+    @Test
+    public void userClickAndItsReceiptsKeepTheNativeHeaderAndDoNotRestartItsMotion() {
+        android.content.Context context = RuntimeEnvironment.getApplication();
+        String owner = "section-test";
+        SectionSpec closed = checkboxSection(false, true);
+        LinearLayout root = (LinearLayout) Composer.compose(context, "en", owner,
+                ru.voboost.ui.Panel.of().section(closed));
+        LinearLayout module = (LinearLayout) root.getChildAt(0);
+        TrackingHeader header = new TrackingHeader(context);
+        module.removeViewAt(0);
+        module.addView(header, 0);
+        header.setHasSwitcher(true);
+        final int[] calls = new int[3];
+        SectionMotion[] motion = new SectionMotion[1];
+        motion[0] = new SectionMotion(new SectionMotion.Animation() {
+            @Override
+            public boolean cancel(boolean visible) {
+                calls[0]++;
+                motion[0].update(true);
+                return true;
+            }
+            @Override
+            public boolean show(boolean visible) {
+                assertTrue(visible);
+                calls[1]++;
+                return true;
+            }
+        }, new SectionMotion.Fallback() {
+            @Override public void activate(boolean visible) { fail("unexpected fallback"); }
+            @Override public void show(boolean visible) { fail("unexpected fallback"); }
+            @Override public void cancel(boolean visible) { fail("unexpected fallback"); }
+        }, false);
+        module.setTag(motion[0]);
+        Section.refresh(module, "en", owner, closed);
+
+        ru.voboost.ui.Registration listener = ru.voboost.ui.Events.get().on(owner, "group", value -> {
+            assertEquals("true", value);
+            calls[2]++;
+        });
+        try {
+            header.userCheck(true);
+            assertTrue(Composer.refresh(root, "en", owner, ru.voboost.ui.Panel.of()
+                    .section(checkboxSection(true, false))));
+            // A stale owner snapshot is projected with the pending local selection.
+            assertTrue(Composer.refresh(root, "en", owner, ru.voboost.ui.Panel.of()
+                    .section(checkboxSection(true, false))));
+            assertTrue(Composer.refresh(root, "en", owner, ru.voboost.ui.Panel.of()
+                    .section(checkboxSection(true, true))));
+        } finally {
+            listener.close();
+        }
+        assertSame(module, root.getChildAt(0));
+        assertSame(header, module.getChildAt(0));
+        assertTrue(header.isChecked());
+        assertTrue(header.isEnabled());
+        assertEquals(0, header.checkedWrites);
+        assertEquals(0, header.titleWrites);
+        assertEquals(0, header.themeWrites);
+        assertArrayEquals(new int[] {1, 1, 1}, calls);
+    }
+
+    private static SectionSpec checkboxSection(boolean checked, boolean enabled) {
+        return SectionSpec.of("vehicle").title(Lang.of("en", "Vehicle"))
+                .headerCheckbox(CheckboxSpec.of("group", Lang.of("en", "Vehicle"))
+                        .checked(checked).enabled(enabled))
+                .checkbox(CheckboxSpec.of("member", Lang.of("en", "Member")));
+    }
+
+    private static final class TrackingHeader extends com.qinggan.setting.netlib.widget.TitleSwitcherView {
+        int checkedWrites;
+        int titleWrites;
+        int themeWrites;
+        private OnCheckedChangeListener callback;
+
+        TrackingHeader(android.content.Context context) {
+            super(context);
+        }
+
+        @Override
+        public void setSwitcherCheck(boolean checked) {
+            checkedWrites++;
+            super.setSwitcherCheck(checked);
+        }
+
+        @Override
+        public void setTitleTv(String title) {
+            titleWrites++;
+            super.setTitleTv(title);
+        }
+
+        @Override
+        public void updateTheme() {
+            themeWrites++;
+            super.updateTheme();
+        }
+
+        @Override
+        public void setOnCheckedChangeListener(OnCheckedChangeListener listener) {
+            callback = listener;
+            super.setOnCheckedChangeListener(listener);
+        }
+
+        void userCheck(boolean checked) {
+            super.setSwitcherCheck(checked);
+            callback.onCheckedChanged(this, null, checked);
+        }
+    }
+
+    @Test
     public void applicationExpansionKeepsExistingModuleInsteadOfReplacingPage() {
         SectionSpec collapsed = SectionSpec.of("apps").title(Lang.of("en", "Applications"))
                 .checkbox(CheckboxSpec.of("app", Lang.of("en", "App")));
@@ -156,6 +288,34 @@ public class SectionSpacingTest {
                 secondRow.getTop() - (firstRow.getTop() + firstRow.getChildAt(2).getBottom()));
         assertEquals(ComponentSpacing.RADIO_BOTTOM,
                 ((ViewGroup.MarginLayoutParams) secondRow.getLayoutParams()).bottomMargin);
+    }
+
+    @Test
+    public void radioWithDescriptionBesideKeepsStandardSpaceBelowTheRow() {
+        ru.voboost.ui.RadioSpec radio = ru.voboost.ui.RadioSpec.of("startup")
+                .descriptionBeside(Lang.of("en", "Starts with the car"))
+                .option("interface", Lang.of("en", "Normal start"));
+        LinearLayout module = (LinearLayout) Section.compose(RuntimeEnvironment.getApplication(),
+                "en", "settings", SectionSpec.of("startup").title(Lang.of("en", "Version")).radio(radio));
+        layout(module);
+        ViewGroup content = (ViewGroup) module.getChildAt(1);
+        View row = content.getChildAt(0);
+        assertEquals(ComponentSpacing.SECTION_TOP, row.getTop());
+        assertEquals(ComponentSpacing.RADIO_BOTTOM + ComponentSpacing.SECTION_BOTTOM,
+                content.getHeight() - row.getBottom());
+    }
+
+    @Test
+    public void unchangedRadioRefreshDoesNotRequestAnotherLayout() {
+        ru.voboost.ui.RadioSpec radio =
+                ru.voboost.ui.RadioSpec.of("startup")
+                        .descriptionBeside(Lang.of("en", "Starts with the car"))
+                        .option("interface", Lang.of("en", "Normal start"));
+        View row = Radio.compose(RuntimeEnvironment.getApplication(), "en", "settings", radio);
+        layout(row);
+        assertFalse(row.isLayoutRequested());
+        Radio.refresh(row, "en", radio);
+        assertFalse(row.isLayoutRequested());
     }
 
     @Test

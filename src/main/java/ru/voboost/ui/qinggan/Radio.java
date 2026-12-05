@@ -48,7 +48,7 @@ public final class Radio {
                         LinearLayout.LayoutParams.WRAP_CONTENT);
         rowParams.topMargin = ComponentSpacing.RADIO_TOP;
         rowParams.bottomMargin =
-                spec.description() == null
+                spec.description() == null || spec.hasDescriptionBeside()
                         ? ComponentSpacing.RADIO_BOTTOM
                         : ComponentSpacing.RADIO_DESCRIBED_BOTTOM;
         row.setLayoutParams(rowParams);
@@ -193,7 +193,8 @@ public final class Radio {
         setSliderSize(
                 group,
                 group.getChildAt(Math.max(0, selectedId - 1)).getLayoutParams().width,
-                group.getLayoutParams().height);
+                group.getLayoutParams().height,
+                true);
         group.setOnQGCheckedChangeListener(new CheckedListener(spec, owner));
         // QGRadioGroup only draws the slider after its internal onCheckedChanged
         // has run (lastDistance stays -1 until then), so the initial selection
@@ -247,7 +248,8 @@ public final class Radio {
      * Updating only width/height and drawable bounds preserves that prior position.
      * Missing or differently typed fields reject the capability before mutation.
      */
-    private static void setSliderSize(QGRadioGroup group, int widthPx, int heightPx) {
+    private static void setSliderSize(
+            QGRadioGroup group, int widthPx, int heightPx, boolean initial) {
         try {
             java.lang.reflect.Field width = QGRadioGroup.class.getDeclaredField("sliderWidth");
             java.lang.reflect.Field height = QGRadioGroup.class.getDeclaredField("sliderHeight");
@@ -256,6 +258,9 @@ public final class Radio {
             }
             width.setAccessible(true);
             height.setAccessible(true);
+            if (!initial && width.getInt(group) == widthPx && height.getInt(group) == heightPx) {
+                return;
+            }
             width.setInt(group, widthPx);
             height.setInt(group, heightPx);
             Theme.skinSlider(group, sliderDrawable(group.getContext().getPackageName()));
@@ -270,12 +275,14 @@ public final class Radio {
         final CheckedListener listener = (CheckedListener) row.getTag();
         int index = 0;
         if (spec.title() != null) {
-            ((android.widget.TextView) row.getChildAt(index++))
-                    .setText(spec.title().resolve(language));
+            refreshText(
+                    (android.widget.TextView) row.getChildAt(index++),
+                    spec.title().resolve(language));
         }
         if (spec.descriptionAbove() != null) {
-            ((android.widget.TextView) row.getChildAt(index++))
-                    .setText(spec.descriptionAbove().resolve(language));
+            refreshText(
+                    (android.widget.TextView) row.getChildAt(index++),
+                    spec.descriptionAbove().resolve(language));
         }
         final QGRadioGroup group = (QGRadioGroup) row.getChildAt(index);
         setEnabled(group, spec.enabled());
@@ -284,7 +291,7 @@ public final class Radio {
         listener.refreshGeneration++;
         RadioTransition.requested(listener.transition, language, spec.selected());
         if (listener.descriptionView != null && spec.description() != null) {
-            listener.descriptionView.setText(spec.description().resolve(language));
+            refreshText(listener.descriptionView, spec.description().resolve(language));
         }
         int selectedId = spec.options().indexOf(spec.selected()) + 1;
         // A confirmation of the clicked option must not restart its animation.
@@ -337,18 +344,26 @@ public final class Radio {
     private static void refreshCaptions(QGRadioGroup group, String language, RadioSpec spec) {
         for (int index = 0; index < spec.options().size(); index++) {
             BoldRadioButton option = (BoldRadioButton) group.getChildAt(index);
-            option.setText(spec.label(spec.options().get(index)).resolve(language));
+            refreshText(option, spec.label(spec.options().get(index)).resolve(language));
             RadioGroup.LayoutParams params = (RadioGroup.LayoutParams) option.getLayoutParams();
-            params.width = itemWidthPx(option);
-            option.setLayoutParams(params);
+            int width = itemWidthPx(option);
+            if (params.width != width) {
+                params.width = width;
+                option.setLayoutParams(params);
+            }
         }
         int selected = spec.options().indexOf(spec.selected());
         if (selected >= 0) {
             setSliderSize(
                     group,
                     group.getChildAt(selected).getLayoutParams().width,
-                    group.getLayoutParams().height);
+                    group.getLayoutParams().height,
+                    false);
         }
+    }
+
+    private static void refreshText(android.widget.TextView view, String text) {
+        if (!android.text.TextUtils.equals(view.getText(), text)) view.setText(text);
     }
 
     /** Reads the verified OEM animator; its state and duration remain OEM-owned. */
@@ -418,7 +433,8 @@ public final class Radio {
                 setSliderSize(
                         (QGRadioGroup) radioGroup,
                         selected.getLayoutParams().width,
-                        radioGroup.getLayoutParams().height);
+                        radioGroup.getLayoutParams().height,
+                        false);
             }
             int index = checkedId - 1;
             java.util.List<String> options = spec.options();

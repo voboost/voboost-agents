@@ -2,9 +2,16 @@ package ru.voboost.ui.qinggan;
 
 import static org.junit.Assert.*;
 import android.content.Context;
+import android.graphics.Rect;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.Button;
+import android.widget.TextView;
+
+import com.qinggan.app.setting.R;
+
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -244,39 +251,45 @@ public class ActionButtonContentTest {
         } finally { registration.close(); }
     }
     @Test
-    public void editorActionsStackRatherThanClippingEachOtherWhenTranslationsAreLong() {
+    public void editorActionsKeepTheNativeIndividualPositionsAndDispatchTheirOwnClicks() {
         Context context = RuntimeEnvironment.getApplication();
-        String apply = "Применить выбранные настройки приложений автомобиля";
-        String cancel = "Отменить изменение настроек приложений автомобиля";
         ru.voboost.ui.Panel panel = ru.voboost.ui.Panel.of().section(
-                ru.voboost.ui.SectionSpec.of("actions").title(Lang.of("ru", "Настройки"))
-                        .button(ButtonSpec.of("apply", Lang.of("ru", apply)))
-                        .button(ButtonSpec.of("cancel", Lang.of("ru", cancel))));
-        LinearLayout column = (LinearLayout) Screen.compose(context, "ru", "owner", panel);
-        LinearLayout pendingActions = (LinearLayout) column.getChildAt(1);
-        int natural = 0;
-        for (int index = 0; index < pendingActions.getChildCount(); index++) {
-            Button button = (Button) pendingActions.getChildAt(index);
-            LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) button.getLayoutParams();
-            natural += Math.ceil(button.getPaint().measureText(button.getText().toString()))
-                    + button.getCompoundPaddingLeft() + button.getCompoundPaddingRight()
-                    + params.leftMargin + params.rightMargin;
+                ru.voboost.ui.SectionSpec.of("actions").title(Lang.of("ru", "Режим Outing"))
+                        .button(ButtonSpec.of("save", Lang.of("ru", "Сохранить")))
+                        .button(ButtonSpec.of("cancel", Lang.of("ru", "Отмена")).secondary(true)));
+        ViewGroup stock = (ViewGroup) LayoutInflater.from(context)
+                .inflate(R.layout.activity_individal_edit, null, false);
+        ViewGroup editor = (ViewGroup) Screen.compose(context, "ru", "editor-actions", panel);
+        for (ViewGroup root : new ViewGroup[] {stock, editor}) {
+            root.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY));
+            root.layout(0, 0, root.getMeasuredWidth(), root.getMeasuredHeight());
         }
-        // Bound the real measured content, rather than assuming a font metric in the fixture.
-        int available = Math.max(1, natural / 2);
-        column.measure(View.MeasureSpec.makeMeasureSpec(available, View.MeasureSpec.EXACTLY),
-                View.MeasureSpec.makeMeasureSpec(10000, View.MeasureSpec.AT_MOST));
-        column.layout(0, 0, column.getMeasuredWidth(), column.getMeasuredHeight());
-        LinearLayout actions = (LinearLayout) column.getChildAt(1);
-        assertEquals(LinearLayout.VERTICAL, actions.getOrientation());
-        for (int index = 0; index < actions.getChildCount(); index++) {
-            Button button = (Button) actions.getChildAt(index);
-            assertEquals(LinearLayout.LayoutParams.WRAP_CONTENT, button.getLayoutParams().width);
-            assertEquals(ComponentSpacing.BUTTON_HORIZONTAL_PADDING, button.getPaddingLeft());
-            assertEquals(ComponentSpacing.BUTTON_HORIZONTAL_PADDING, button.getPaddingRight());
-            assertTrue(button.getWidth() > button.getCompoundPaddingLeft() + button.getCompoundPaddingRight());
-            assertTrue(button.getWidth() <= actions.getWidth());
-            assertEquals(button.getText().length(), button.getLayout().getLineEnd(button.getLayout().getLineCount() - 1));
+        java.util.List<String> clicks = new java.util.ArrayList<>();
+        Registration save = Events.get().on("editor-actions", "save", value -> clicks.add("save"));
+        Registration cancel = Events.get().on("editor-actions", "cancel", value -> clicks.add("cancel"));
+        try {
+            int[] ids = {R.id.save_settings, R.id.cancel_settings};
+            String[] captions = {"Сохранить", "Отмена"};
+            for (int index = 0; index < ids.length; index++) {
+                TextView original = stock.findViewById(ids[index]);
+                TextView action = editor.findViewById(ids[index]);
+                Rect originalBounds = new Rect();
+                original.getDrawingRect(originalBounds);
+                stock.offsetDescendantRectToMyCoords(original, originalBounds);
+                Rect actualBounds = new Rect();
+                action.getDrawingRect(actualBounds);
+                editor.offsetDescendantRectToMyCoords(action, actualBounds);
+                assertEquals(originalBounds, actualBounds);
+                assertEquals(captions[index], action.getText().toString());
+                assertEquals(captions[index].length(),
+                        action.getLayout().getLineEnd(action.getLayout().getLineCount() - 1));
+                assertTrue(action.performClick());
+            }
+            assertEquals(java.util.List.of("save", "cancel"), clicks);
+        } finally {
+            cancel.close();
+            save.close();
         }
     }
 
