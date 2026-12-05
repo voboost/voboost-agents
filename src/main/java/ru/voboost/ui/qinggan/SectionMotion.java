@@ -40,8 +40,12 @@ final class SectionMotion implements View.OnAttachStateChangeListener {
 
     void update(boolean next) {
         if (visible == next) return;
-        if (nativeEnabled && !animation.cancel(visible)) disable();
+        boolean previous = visible;
         visible = next;
+        if (nativeEnabled && !animation.cancel(previous)) {
+            disable();
+            return;
+        }
         if (nativeEnabled) {
             if (!animation.show(next)) {
                 animation.cancel(next);

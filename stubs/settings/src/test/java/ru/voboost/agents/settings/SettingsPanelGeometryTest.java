@@ -61,7 +61,9 @@ public class SettingsPanelGeometryTest {
                     for (String status : new String[] {"idle", "unavailable", "accepted"}) {
                         if (!"idle".equals(status)) uninstall.onResult(status);
                         Panel panel = SettingsPanelSpec.panelFor(model(locale), uninstall);
-                        assertEquals(java.util.Arrays.asList("startup", "localization", "vehicle", "interface", "uninstall"),
+                        assertEquals(java.util.Arrays.asList("startup", "english-localization",
+                                        "russian-localization", "vehicle", "interface", "media",
+                                        "system", "uninstall"),
                                 panel.sections().stream().map(ru.voboost.ui.SectionSpec::key).collect(java.util.stream.Collectors.toList()));
                         assertNull(panel.sections().get(panel.sections().size() - 1).description());
                         assertNotNull(((ButtonSpec) panel.sections().get(panel.sections().size() - 1).fields().get(0)).description());
@@ -78,7 +80,7 @@ public class SettingsPanelGeometryTest {
                         LinearLayout startup = (LinearLayout) firstContent.getChildAt(0);
                         assertEquals(40, startup.getTop());
                         assertNotNull(((RadioSpec) panel.sections().get(0).fields().get(0)).description());
-                        assertEquals(0, ((ViewGroup.MarginLayoutParams) startup.getLayoutParams()).bottomMargin);
+                        assertEquals(44, firstContent.getHeight() - startup.getBottom()); // Radio42 + Section2
                         assertRadio(startup, (RadioSpec) panel.sections().get(0).fields().get(0), locale);
                         assertEquals("interface", ((RadioSpec) panel.sections().get(0).fields().get(0)).options().get(0));
                         LinearLayout last = (LinearLayout) root.getChildAt(root.getChildCount() - 2);
@@ -108,21 +110,17 @@ public class SettingsPanelGeometryTest {
     }
 
     private static void assertRadio(LinearLayout row, RadioSpec spec, String locale) throws Exception {
-        TextView title = (TextView) row.getChildAt(0);
-        QGRadioGroup group = (QGRadioGroup) row.getChildAt(1);
-        TextView description = spec.description() == null ? null : (TextView) row.getChildAt(2);
-        assertEquals(spec.title().resolve(locale), title.getText().toString());
-        assertEquals(32f, title.getTextSize(), 0.01f);
-        assertEquals(37, group.getTop() - title.getBottom());
+        assertNull(spec.title());
+        assertTrue(spec.hasDescriptionBeside());
+        assertEquals(LinearLayout.HORIZONTAL, row.getOrientation());
+        assertEquals(2, row.getChildCount());
+        QGRadioGroup group = (QGRadioGroup) row.getChildAt(0);
+        TextView description = (TextView) row.getChildAt(1);
         assertEquals(70, group.getHeight());
-        if (description != null) {
-            assertEquals(20, description.getTop() - group.getBottom());
-            assertEquals(24f, description.getTextSize(), 0.01f);
-            assertEquals(47, row.getHeight() - description.getBottom());
-        } else {
-            assertEquals(2, row.getChildCount());
-            assertEquals(group.getBottom(), row.getHeight());
-        }
+        assertEquals(20, description.getLeft() - group.getRight());
+        assertEquals(spec.description().resolve(locale), description.getText().toString());
+        assertEquals(24f, description.getTextSize(), 0.01f);
+        assertTrue(description.getRight() < row.getWidth());
         for (int index = 0; index < group.getChildCount(); index++) {
             TextView option = (TextView) group.getChildAt(index);
             int text = (int) Math.ceil(option.getPaint().measureText(option.getText().toString()));

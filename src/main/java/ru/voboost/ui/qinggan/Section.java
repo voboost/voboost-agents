@@ -65,55 +65,56 @@ final class Section {
     }
 
     static void refresh(View view, String language, String owner, SectionSpec spec) {
+        refresh(view, language, language, owner, spec);
+    }
+
+    static void refresh(
+            View view, String previousLanguage, String language, String owner, SectionSpec spec) {
         LinearLayout module = (LinearLayout) view;
-        int index = 0;
-        if (spec.title() != null) {
-            TitleSwitcherView header = (TitleSwitcherView) module.getChildAt(index++);
-            header.setTitleTv(spec.title().resolve(language));
-            refreshHeaderSwitcher(header, language, owner, spec);
-        }
+        int index = spec.title() == null ? 0 : 1;
         LinearLayout content = (LinearLayout) module.getChildAt(index);
         SectionSpec previous = (SectionSpec) content.getTag();
-        if (!sameFields(previous, spec)) {
+        if (spec.title() != null) {
+            TitleSwitcherView header = (TitleSwitcherView) module.getChildAt(0);
+            String title = spec.title().resolve(language);
+            if (!title.equals(previous.title().resolve(previousLanguage))) header.setTitleTv(title);
+            refreshHeaderSwitcher(header, owner, previous, spec);
+        }
+        if (!sameFields(previous, spec))
             reconcile(content, view.getContext(), language, owner, previous, spec);
-            content.setTag(spec);
-            refresh(module, language, owner, spec);
-            return;
-        } else {
-            index = spec.description() == null ? 0 : 1;
-            if (spec.description() != null)
-                ((android.widget.TextView) content.getChildAt(0))
-                        .setText(spec.description().resolve(language));
-            java.util.List<Field> fields = spec.fields();
-            for (int fieldIndex = 0; fieldIndex < fields.size(); fieldIndex++) {
-                Field field = fields.get(fieldIndex);
-                View row = content.getChildAt(index++);
-                if (field instanceof ru.voboost.ui.RadioSpec) {
-                    Radio.refresh(row, language, (ru.voboost.ui.RadioSpec) field);
-                } else if (field instanceof ru.voboost.ui.CheckboxSpec) {
-                    Checkbox.refresh(row, language, owner, (ru.voboost.ui.CheckboxSpec) field);
-                } else if (field instanceof ButtonSpec) {
-                    LinearLayout action = (LinearLayout) row;
-                    int child = 0;
-                    do {
-                        Button.refresh(
-                                (Button.ActionButton) action.getChildAt(child++),
-                                language,
-                                (ButtonSpec) fields.get(fieldIndex));
-                        fieldIndex++;
-                    } while (fieldIndex < fields.size()
-                            && fields.get(fieldIndex) instanceof ButtonSpec);
-                    ButtonSpec last = (ButtonSpec) fields.get(--fieldIndex);
-                    if (last.description() != null)
-                        ((android.widget.TextView) action.getChildAt(child))
-                                .setText(last.description().resolve(language));
-                }
+        index = spec.description() == null ? 0 : 1;
+        if (spec.description() != null)
+            ((android.widget.TextView) content.getChildAt(0))
+                    .setText(spec.description().resolve(language));
+        java.util.List<Field> fields = spec.fields();
+        for (int fieldIndex = 0; fieldIndex < fields.size(); fieldIndex++) {
+            Field field = fields.get(fieldIndex);
+            View row = content.getChildAt(index++);
+            if (field instanceof ru.voboost.ui.RadioSpec) {
+                Radio.refresh(row, language, (ru.voboost.ui.RadioSpec) field);
+            } else if (field instanceof ru.voboost.ui.CheckboxSpec) {
+                Checkbox.refresh(row, language, owner, (ru.voboost.ui.CheckboxSpec) field);
+            } else if (field instanceof ButtonSpec) {
+                LinearLayout action = (LinearLayout) row;
+                int child = 0;
+                do {
+                    Button.refresh(
+                            (Button.ActionButton) action.getChildAt(child++),
+                            language,
+                            (ButtonSpec) fields.get(fieldIndex));
+                    fieldIndex++;
+                } while (fieldIndex < fields.size()
+                        && fields.get(fieldIndex) instanceof ButtonSpec);
+                ButtonSpec last = (ButtonSpec) fields.get(--fieldIndex);
+                if (last.description() != null)
+                    ((android.widget.TextView) action.getChildAt(child))
+                            .setText(last.description().resolve(language));
             }
         }
+        content.setTag(spec);
         if (module.getTag() instanceof SectionMotion)
             ((SectionMotion) module.getTag()).update(!collapsed(spec));
         else content.setVisibility(collapsed(spec) ? View.GONE : View.VISIBLE);
-        content.setTag(spec);
     }
 
     private static boolean collapsed(SectionSpec spec) {
@@ -358,22 +359,23 @@ final class Section {
         return header;
     }
 
-    /**
-     * Programmatic refresh of the header switcher: the OEM change listener is
-     * detached while the checked state is written so no synthetic Events fire,
-     * then re-attached exactly like the row checkbox.
-     */
     private static void refreshHeaderSwitcher(
-            TitleSwitcherView header, String language, String owner, SectionSpec spec) {
+            TitleSwitcherView header, String owner, SectionSpec previous, SectionSpec spec) {
+        boolean hadSwitcher = previous != null && previous.headerCheckbox() != null;
         if (spec.headerCheckbox() == null) {
-            header.setHasSwitcher(false);
-            header.setOnCheckedChangeListener(null);
+            if (hadSwitcher) {
+                header.setHasSwitcher(false);
+                header.setOnCheckedChangeListener(null);
+            }
             return;
         }
-        header.setHasSwitcher(true);
-        header.setOnCheckedChangeListener(null);
-        header.setSwitcherCheck(spec.headerCheckbox().checked());
-        Checkbox.setEnabled(header, spec.headerCheckbox().enabled());
+        if (!hadSwitcher) header.setHasSwitcher(true);
+        if (header.isChecked() != spec.headerCheckbox().checked()) {
+            header.setOnCheckedChangeListener(null);
+            header.setSwitcherCheck(spec.headerCheckbox().checked());
+        }
+        if (header.isEnabled() != spec.headerCheckbox().enabled())
+            Checkbox.setEnabled(header, spec.headerCheckbox().enabled());
         header.setOnCheckedChangeListener(new HeaderListener(spec.headerCheckbox(), owner));
     }
 
