@@ -13,8 +13,23 @@ public class AgentPwTransportMainTest {
     @org.junit.jupiter.api.io.TempDir java.nio.file.Path temporary;
 
     @Test
+    void distinguishesAndroidLazySocketCreationFromAnUnclassifiedSocketFailure() {
+        java.net.SocketException failure = new java.net.SocketException();
+        failure.setStackTrace(
+                new StackTraceElement[] {
+                    new StackTraceElement("libcore.io.IoBridge", "connect", null, -1)
+                });
+        assertEquals(-20, AgentPwTransportMain.connectFailure(failure));
+        failure.setStackTrace(
+                new StackTraceElement[] {
+                    new StackTraceElement("libcore.io.IoBridge", "socket", null, -1)
+                });
+        assertEquals(-23, AgentPwTransportMain.connectFailure(failure));
+    }
+
+    @Test
     @org.junit.jupiter.api.Timeout(30)
-    public void platformMtlsRelaysNativeProofAndIndependentLogFrames() throws Exception {
+    public void platformMtlsRelaysNativeProofLogsAndSignedUninstall() throws Exception {
         java.security.KeyStore serverKey = identity("server");
         java.security.KeyStore clientKey = identity("client");
         byte[] clientPin = pin(clientKey);
@@ -63,6 +78,11 @@ public class AgentPwTransportMainTest {
         byte[] logRequest =
                 "{\"protocolVersion\":1,\"operation\":\"clusterLog\"}\n".getBytes("US-ASCII");
         byte[] logResponse = "{\"status\":\"idle\"}\n".getBytes("US-ASCII");
+        byte[] uninstallHeader =
+                "{\"protocolVersion\":1,\"files\":[{\"file\":\"request.vbc\"}]}\n"
+                        .getBytes("US-ASCII");
+        byte[] signedRequest = "signed-uninstall-request".getBytes("US-ASCII");
+        byte[] preparation = "signed-qnx-preparation".getBytes("US-ASCII");
         Thread peer =
                 new Thread(
                         new Runnable() {
@@ -99,6 +119,25 @@ public class AgentPwTransportMainTest {
                                             logRequest, AgentPwTransportMain.frame(in, 256));
                                     out.writeInt(logResponse.length);
                                     out.write(logResponse);
+                                    out.flush();
+                                } catch (Throwable failure) {
+                                    peerFailure.set(failure);
+                                    return;
+                                }
+                                try (javax.net.ssl.SSLSocket socket =
+                                        (javax.net.ssl.SSLSocket) server.accept()) {
+                                    socket.setSoTimeout(3000);
+                                    DataInputStream in =
+                                            new DataInputStream(socket.getInputStream());
+                                    DataOutputStream out =
+                                            new DataOutputStream(socket.getOutputStream());
+                                    assertArrayEquals(
+                                            uninstallHeader, AgentPwTransportMain.frame(in, 1024));
+                                    byte[] actual = new byte[signedRequest.length];
+                                    in.readFully(actual);
+                                    assertArrayEquals(signedRequest, actual);
+                                    out.writeInt(preparation.length);
+                                    out.write(preparation);
                                     out.flush();
                                 } catch (Throwable failure) {
                                     peerFailure.set(failure);
@@ -156,6 +195,13 @@ public class AgentPwTransportMainTest {
             parent.write(logRequest);
             parent.flush();
             assertArrayEquals(logResponse, AgentPwTransportMain.frame(result, 65536));
+            parent.writeInt(3);
+            parent.writeInt(uninstallHeader.length);
+            parent.write(uninstallHeader);
+            parent.writeInt(signedRequest.length);
+            parent.write(signedRequest);
+            parent.flush();
+            assertArrayEquals(preparation, AgentPwTransportMain.frame(result, 65536));
             parent.writeInt(0);
             parent.flush();
             child.join(3000);
@@ -204,6 +250,53 @@ public class AgentPwTransportMainTest {
             server.close();
             child.interrupt();
             peer.interrupt();
+        }
+    }
+
+    @Test
+    public void logHandshakeFailureReportsOnlyItsLocalStage() throws Exception {
+        java.security.KeyStore client = identity("client-failure");
+        try (java.net.ServerSocket server =
+                new java.net.ServerSocket(0, 1, java.net.InetAddress.getLoopbackAddress())) {
+            java.util.concurrent.CompletableFuture<Void> peer =
+                    java.util.concurrent.CompletableFuture.runAsync(
+                            () -> {
+                                try (java.net.Socket socket = server.accept()) {
+                                    socket.shutdownOutput();
+                                } catch (java.io.IOException failure) {
+                                    throw new java.io.UncheckedIOException(failure);
+                                }
+                            });
+            ByteArrayOutputStream request = new ByteArrayOutputStream();
+            try (DataOutputStream input = new DataOutputStream(request)) {
+                byte[] host =
+                        server.getInetAddress()
+                                .getHostAddress()
+                                .getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+                input.writeInt(1);
+                input.writeInt(host.length);
+                input.write(host);
+                input.writeInt(server.getLocalPort());
+                input.write(new byte[32]);
+                input.write(pin(client));
+                byte[] credential = emptyPassword(client);
+                input.writeInt(credential.length);
+                input.write(credential);
+                java.util.Arrays.fill(credential, (byte) 0);
+                input.writeInt(2);
+                input.writeInt(1);
+                input.writeByte(0);
+            }
+            ByteArrayOutputStream response = new ByteArrayOutputStream();
+            AgentPwTransportMain.run(
+                    new DataInputStream(new ByteArrayInputStream(request.toByteArray())),
+                    new DataOutputStream(response));
+            peer.get(3, java.util.concurrent.TimeUnit.SECONDS);
+            try (DataInputStream result =
+                    new DataInputStream(new ByteArrayInputStream(response.toByteArray()))) {
+                assertEquals(-2, result.readInt());
+                assertEquals(-1, result.read());
+            }
         }
     }
 

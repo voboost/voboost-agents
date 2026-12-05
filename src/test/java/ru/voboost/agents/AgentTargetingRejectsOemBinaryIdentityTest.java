@@ -140,13 +140,12 @@ class AgentTargetingRejectsOemBinaryIdentityTest {
         for (String input : Arrays.asList("apkBytes", "Files.readAllBytes(apk)")) {
             String digest = "MessageDigest.getInstance(\"SHA-256\").digest(" + input + ");";
             assertTrue(hasUnownedSha(owner, source + digest));
+            assertTrue(hasUnownedSha(owner, source.replace("stored.getEncoded()", input)));
             assertTrue(
                     hasUnownedSha(
                             owner,
                             source.replaceAll("\\s+", "")
-                                    .replace(
-                                            "digest(client.getEncoded())",
-                                            "digest(" + input + ")")));
+                                    .replace("digest(encoded)", "digest(" + input + ")")));
             assertTrue(
                     hasUnownedSha(
                             owner,
@@ -178,7 +177,8 @@ class AgentTargetingRejectsOemBinaryIdentityTest {
             // Only the two paired X509 certificate inputs are excluded, never their owner.
             text =
                     text.replace(
-                                    "MessageDigest.getInstance(\"SHA-256\").digest(client.getEncoded())",
+                                    "byte[]encoded=stored.getEncoded();if(!MessageDigest.isEqual("
+                                        + "MessageDigest.getInstance(\"SHA-256\").digest(encoded),clientPin))",
                                     "")
                             .replace(
                                     "MessageDigest.getInstance(\"SHA-256\").digest(chain[0].getEncoded())",
