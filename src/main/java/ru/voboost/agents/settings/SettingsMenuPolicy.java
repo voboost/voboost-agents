@@ -78,6 +78,8 @@ public final class SettingsMenuPolicy {
                     ? "俄语本地化"
                     : isRussian(language) ? "Русская локализация" : "Russian localization";
         if ("interface".equals(sectionKey)) return interfaceGroup(language);
+        if ("cluster".equals(sectionKey))
+            return isChinese(language) ? "仪表" : isRussian(language) ? "Приборная панель" : "Cluster";
         if ("vehicle".equals(sectionKey)) return vehicleGroup(language);
         if ("unstable".equals(sectionKey)) return unstableGroup(language);
         if ("media".equals(sectionKey))

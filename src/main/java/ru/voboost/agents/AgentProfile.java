@@ -25,11 +25,22 @@ import org.json.JSONObject;
  * carried by the dedicated {@code A} frame.
  */
 public final class AgentProfile {
+    private static final Set<String> GROUPS =
+            new HashSet<>(
+                    Arrays.asList(
+                            "english-localization",
+                            "russian-localization",
+                            "vehicle",
+                            "interface",
+                            "unstable",
+                            "media",
+                            "system"));
     private final long desiredRevision;
     private final String snapshotIdentity;
     private final String startup;
     private final String configuredStartup;
     private final Map<String, Boolean> enabledById;
+    private final Map<String, Boolean> groups;
     private final List<Entry> entries;
     private final Map<String, Entry> entriesById;
 
@@ -38,7 +49,8 @@ public final class AgentProfile {
             String snapshotIdentity,
             String startup,
             String configuredStartup,
-            List<Entry> entries) {
+            List<Entry> entries,
+            Map<String, Boolean> groups) {
         if (desiredRevision < 0 || snapshotIdentity == null || snapshotIdentity.isEmpty()) {
             throw new IllegalArgumentException("invalid-projection-revision");
         }
@@ -47,6 +59,7 @@ public final class AgentProfile {
         this.startup = startup;
         this.configuredStartup = configuredStartup;
         this.entries = Collections.unmodifiableList(new ArrayList<>(entries));
+        this.groups = Collections.unmodifiableMap(new HashMap<>(groups));
         Map<String, Boolean> enabled = new LinkedHashMap<>();
         Map<String, Entry> indexed = new LinkedHashMap<>();
         for (Entry entry : entries) {
@@ -76,7 +89,12 @@ public final class AgentProfile {
         return configuredStartup;
     }
 
-    /** Enabled flag per agent id; absent ids were not selected (false). */
+    /** Independently saved section switches, absent only on older projections. */
+    public Map<String, Boolean> groups() {
+        return groups;
+    }
+
+    /** Saved agent selection independently of the section switch. */
     public Map<String, Boolean> enabledById() {
         return enabledById;
     }
@@ -111,6 +129,21 @@ public final class AgentProfile {
             JSONObject projection = root.optJSONObject("profile");
             if (projection == null) return null;
             Set<String> profileKeys = Entry.keys(projection);
+            boolean grouped = profileKeys.remove("groups");
+            Map<String, Boolean> groups = new HashMap<>();
+            if (grouped) {
+                JSONObject sections = projection.optJSONObject("groups");
+                if (sections == null) return null;
+                Set<String> groupKeys = Entry.keys(sections);
+                Set<String> required = new HashSet<>(groupKeys);
+                required.remove("cluster");
+                if (!required.equals(GROUPS)) return null;
+                for (String group : groupKeys) {
+                    Object selected = sections.opt(group);
+                    if (!(selected instanceof Boolean)) return null;
+                    groups.put(group, (Boolean) selected);
+                }
+            }
             if (!profileKeys.equals(new HashSet<>(Arrays.asList("startup", "entries")))
                     && !profileKeys.equals(
                             new HashSet<>(
@@ -141,7 +174,8 @@ public final class AgentProfile {
                     return null;
                 }
                 enabledById.put(id, values.getBoolean("enabled"));
-                Entry parsed = Entry.parse(entry, values.getBoolean("enabled"));
+                Entry parsed =
+                        Entry.parse(entry, values.getBoolean("enabled"), grouped ? groups : null);
                 if (parsed == null || parsed.order() < 0 || parsed.order() <= previousOrder) {
                     return null;
                 }
@@ -149,7 +183,7 @@ public final class AgentProfile {
                 parsedEntries.add(parsed);
             }
             return new AgentProfile(
-                    desiredRevision, document, startup, configuredStartup, parsedEntries);
+                    desiredRevision, document, startup, configuredStartup, parsedEntries, groups);
         } catch (Throwable malformed) {
             return null;
         }
@@ -165,7 +199,8 @@ public final class AgentProfile {
                 "local:" + normalizeStartup(startup) + ":" + ids.toString(),
                 normalizeStartup(startup),
                 normalizeStartup(startup),
-                entries);
+                entries,
+                Collections.<String, Boolean>emptyMap());
     }
 
     static AgentProfile withAuthority(
@@ -176,7 +211,8 @@ public final class AgentProfile {
                 snapshotIdentity,
                 projection.startup,
                 projection.configuredStartup,
-                projection.entries);
+                projection.entries,
+                projection.groups);
     }
 
     private static Long exactLong(Object value) {
@@ -190,6 +226,7 @@ public final class AgentProfile {
         private final boolean enabled;
         private final String status;
         private final String category;
+        private final String group;
         private final int order;
         private final String applicability;
         private final Map<String, String> title;
@@ -204,6 +241,7 @@ public final class AgentProfile {
                 boolean enabled,
                 String status,
                 String category,
+                String group,
                 int order,
                 String applicability,
                 Map<String, String> title,
@@ -216,6 +254,7 @@ public final class AgentProfile {
             this.enabled = enabled;
             this.status = status;
             this.category = category;
+            this.group = group;
             this.order = order;
             this.applicability = applicability;
             this.title = Collections.unmodifiableMap(new HashMap<>(title));
@@ -240,6 +279,10 @@ public final class AgentProfile {
 
         public String category() {
             return category;
+        }
+
+        public String group() {
+            return group;
         }
 
         public int order() {
@@ -278,24 +321,28 @@ public final class AgentProfile {
             return localized(description, language);
         }
 
-        private static Entry parse(JSONObject value, boolean enabled) {
+        private static Entry parse(JSONObject value, boolean enabled, Map<String, Boolean> groups) {
             String id = value.optString("id", null);
             if (!safeToken(id)) return null;
-            if (!keys(value)
-                    .equals(
-                            new HashSet<>(
-                                    Arrays.asList(
-                                            "id",
-                                            "status",
-                                            "category",
-                                            "order",
-                                            "applicability",
-                                            "title",
-                                            "description",
-                                            "activation",
-                                            "disables",
-                                            "options",
-                                            "values")))) return null;
+            Set<String> entryKeys = keys(value);
+            boolean hasGroup = entryKeys.remove("group");
+            String group = value.optString("group", null);
+            if ((groups != null) != hasGroup || (groups != null && !groups.containsKey(group)))
+                return null;
+            if (!entryKeys.equals(
+                    new HashSet<>(
+                            Arrays.asList(
+                                    "id",
+                                    "status",
+                                    "category",
+                                    "order",
+                                    "applicability",
+                                    "title",
+                                    "description",
+                                    "activation",
+                                    "disables",
+                                    "options",
+                                    "values")))) return null;
             String status = value.optString("status", null);
             String category = value.optString("category", null);
             String applicability = value.optString("applicability", null);
@@ -352,6 +399,7 @@ public final class AgentProfile {
                     enabled,
                     status,
                     category,
+                    group,
                     (Integer) orderValue,
                     applicability,
                     title,
@@ -366,6 +414,7 @@ public final class AgentProfile {
             return new Entry(
                     id,
                     enabled,
+                    null,
                     null,
                     null,
                     0,

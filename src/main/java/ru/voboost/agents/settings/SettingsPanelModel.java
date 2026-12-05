@@ -3,6 +3,7 @@ package ru.voboost.agents.settings;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import ru.voboost.agents.AgentProfile;
 import ru.voboost.agents.AgentProfile.Entry;
@@ -13,7 +14,7 @@ import ru.voboost.agents.AgentProfileState;
  * Rows, order, category, and options are derived from projection.entries,
  * not from compiled checkbox counts or hardcoded slot indices.
  *
- * <p>Sections: English localization, Russian localization, vehicle, interface, unstable, media, system; catalog categories remain unchanged.
+ * <p>Sections: English localization, Russian localization, vehicle, interface, cluster, unstable, media, system.
  * Empty categories are not rendered. When no projection is available,
  * the model reports unavailable — no false defaults are shown.
  */
@@ -81,9 +82,11 @@ final class SettingsPanelModel {
     private final long desiredRevision;
     private final String snapshotIdentity;
     private final String startup;
+    private final Map<String, Boolean> groups;
     private final List<Row> englishRows;
     private final List<Row> russianRows;
     private final List<Row> interfaceRows;
+    private final List<Row> clusterRows;
     private final List<Row> vehicleRows;
     private final List<Row> mediaRows;
     private final List<Row> systemRows;
@@ -94,9 +97,11 @@ final class SettingsPanelModel {
             long desiredRevision,
             String snapshotIdentity,
             String startup,
+            Map<String, Boolean> groups,
             List<Row> englishRows,
             List<Row> russianRows,
             List<Row> interfaceRows,
+            List<Row> clusterRows,
             List<Row> vehicleRows,
             List<Row> mediaRows,
             List<Row> systemRows,
@@ -105,9 +110,11 @@ final class SettingsPanelModel {
         this.desiredRevision = desiredRevision;
         this.snapshotIdentity = snapshotIdentity;
         this.startup = startup;
+        this.groups = groups;
         this.englishRows = Collections.unmodifiableList(englishRows);
         this.russianRows = Collections.unmodifiableList(russianRows);
         this.interfaceRows = Collections.unmodifiableList(interfaceRows);
+        this.clusterRows = Collections.unmodifiableList(clusterRows);
         this.vehicleRows = Collections.unmodifiableList(vehicleRows);
         this.mediaRows = Collections.unmodifiableList(mediaRows);
         this.systemRows = Collections.unmodifiableList(systemRows);
@@ -130,6 +137,7 @@ final class SettingsPanelModel {
         List<Row> englishRows = new ArrayList<>();
         List<Row> russianRows = new ArrayList<>();
         List<Row> interfaceRows = new ArrayList<>();
+        List<Row> clusterRows = new ArrayList<>();
         List<Row> vehicleRows = new ArrayList<>();
         List<Row> mediaRows = new ArrayList<>();
         List<Row> systemRows = new ArrayList<>();
@@ -147,28 +155,31 @@ final class SettingsPanelModel {
                             !entry.applicabilityUnknown(),
                             null,
                             entry);
-            // Presentation sections leave catalog categories unchanged.
-            if ("i18n-en".equals(entry.id()) || "keyboard-en".equals(entry.id())) {
-                englishRows.add(row);
-            } else if ("i18n-ru".equals(entry.id())
-                    || "keyboard-ru".equals(entry.id())
-                    || "font-cyrillic".equals(entry.id())) {
-                russianRows.add(row);
-            } else if ("settings-engineering-menu".equals(entry.id())
-                    || "login-activation-skip".equals(entry.id())) {
-                systemRows.add(row);
-            } else if ("media-apps".equals(entry.id())
-                    || "media-popup-external-apps".equals(entry.id())
-                    || "steering-media-app-switcher".equals(entry.id())
-                    || "steering-media-session".equals(entry.id())
-                    || "vehicle-lighting-rhythm-external-media".equals(entry.id())) {
-                mediaRows.add(row);
-            } else if ("interface".equals(entry.category())) {
-                interfaceRows.add(row);
-            } else if ("vehicle".equals(entry.category())) {
-                vehicleRows.add(row);
-            } else {
-                unstableRows.add(row);
+            String group = entry.group();
+            switch (group == null ? legacyGroup(entry) : group) {
+                case "english-localization":
+                    englishRows.add(row);
+                    break;
+                case "russian-localization":
+                    russianRows.add(row);
+                    break;
+                case "vehicle":
+                    vehicleRows.add(row);
+                    break;
+                case "interface":
+                    interfaceRows.add(row);
+                    break;
+                case "cluster":
+                    clusterRows.add(row);
+                    break;
+                case "media":
+                    mediaRows.add(row);
+                    break;
+                case "system":
+                    systemRows.add(row);
+                    break;
+                default:
+                    unstableRows.add(row);
             }
         }
 
@@ -177,13 +188,40 @@ final class SettingsPanelModel {
                 projection.desiredRevision(),
                 projection.snapshotIdentity(),
                 projection.configuredStartup(),
+                projection.groups(),
                 englishRows,
                 russianRows,
                 interfaceRows,
+                clusterRows,
                 vehicleRows,
                 mediaRows,
                 systemRows,
                 unstableRows);
+    }
+
+    private static String legacyGroup(Entry entry) {
+        switch (entry.id()) {
+            case "i18n-en":
+            case "keyboard-en":
+                return "english-localization";
+            case "i18n-ru":
+            case "keyboard-ru":
+            case "font-cyrillic":
+                return "russian-localization";
+            case "settings-engineering-menu":
+            case "login-activation-skip":
+                return "system";
+            case "media-apps":
+            case "media-popup-external-apps":
+            case "steering-media-app-switcher":
+            case "steering-media-session":
+            case "vehicle-lighting-rhythm-external-media":
+                return "media";
+            default:
+                return "interface".equals(entry.category()) || "vehicle".equals(entry.category())
+                        ? entry.category()
+                        : "unstable";
+        }
     }
 
     static SettingsPanelModel unavailable() {
@@ -192,6 +230,8 @@ final class SettingsPanelModel {
                 0,
                 null,
                 null,
+                Collections.emptyMap(),
+                Collections.emptyList(),
                 Collections.emptyList(),
                 Collections.emptyList(),
                 Collections.emptyList(),
@@ -217,6 +257,10 @@ final class SettingsPanelModel {
         return startup;
     }
 
+    boolean groupEnabled(String group) {
+        return Boolean.TRUE.equals(groups.get(group));
+    }
+
     List<Row> englishRows() {
         return englishRows;
     }
@@ -227,6 +271,10 @@ final class SettingsPanelModel {
 
     List<Row> interfaceRows() {
         return interfaceRows;
+    }
+
+    List<Row> clusterRows() {
+        return clusterRows;
     }
 
     List<Row> vehicleRows() {
@@ -249,6 +297,7 @@ final class SettingsPanelModel {
         return englishRows.size()
                 + russianRows.size()
                 + interfaceRows.size()
+                + clusterRows.size()
                 + vehicleRows.size()
                 + mediaRows.size()
                 + systemRows.size()

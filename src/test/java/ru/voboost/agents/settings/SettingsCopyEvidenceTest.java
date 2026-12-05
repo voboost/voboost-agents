@@ -171,7 +171,9 @@ final class SettingsCopyEvidenceTest {
             JSONObject copy =
                     new JSONObject()
                             .put("commonTitle", panel.sections().get(0).title().resolve(locale))
-                            .put("startupTitle", startup.title() == null ? "" : startup.title().resolve(locale))
+                            .put(
+                                    "startupTitle",
+                                    startup.title() == null ? "" : startup.title().resolve(locale))
                             .put("startup", options(startup, locale))
                             .put("interfaceGroup", SettingsMenuPolicy.interfaceGroup(locale))
                             .put("vehicleGroup", SettingsMenuPolicy.vehicleGroup(locale))

@@ -1,8 +1,8 @@
 package ru.voboost.agents.settings;
 
+import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
-import java.util.List;
 
 import ru.voboost.agents.AgentProfile;
 import ru.voboost.ui.ButtonSpec;
@@ -35,15 +35,14 @@ final class SettingsPanelSpec {
         if (model == null || !model.isAvailable()) return null;
         Panel panel = Panel.of();
         panel.section(startupSection(model));
-        addGroupSection(
-                panel, "english-localization", model.englishRows(), model.desiredRevision());
-        addGroupSection(
-                panel, "russian-localization", model.russianRows(), model.desiredRevision());
-        addCategorySection(panel, "vehicle", model.vehicleRows(), model.desiredRevision());
-        addCategorySection(panel, "interface", model.interfaceRows(), model.desiredRevision());
-        addCategorySection(panel, "unstable", model.unstableRows(), model.desiredRevision());
-        addGroupSection(panel, "media", model.mediaRows(), model.desiredRevision());
-        addGroupSection(panel, "system", model.systemRows(), model.desiredRevision());
+        addGroupSection(panel, "english-localization", model.englishRows(), model);
+        addGroupSection(panel, "russian-localization", model.russianRows(), model);
+        addGroupSection(panel, "vehicle", model.vehicleRows(), model);
+        addGroupSection(panel, "interface", model.interfaceRows(), model);
+        addGroupSection(panel, "cluster", model.clusterRows(), model);
+        addGroupSection(panel, "unstable", model.unstableRows(), model);
+        addGroupSection(panel, "media", model.mediaRows(), model);
+        addGroupSection(panel, "system", model.systemRows(), model);
         panel.section(uninstallSection(uninstall));
         return panel;
     }
@@ -166,46 +165,33 @@ final class SettingsPanelSpec {
 
     private static void addGroupSection(
             Panel panel,
-            String key,
-            final List<SettingsPanelModel.Row> rows,
-            final long desiredRevision) {
+            String group,
+            List<SettingsPanelModel.Row> rows,
+            SettingsPanelModel model) {
         if (rows.isEmpty()) return;
-        SectionSpec section = categorySection(key, rows, desiredRevision);
-        boolean anyEnabled = false;
-        boolean busy = false;
-        for (SettingsPanelModel.Row row : rows) {
-            anyEnabled |=
-                    SettingsMutations.PENDING_ROW.choice(row.id, row.enabled, desiredRevision);
-            busy |= SettingsMutations.PENDING_ROW.currentKey(row.id) != null;
+        final String key = "groups/" + group;
+        long revision = model.desiredRevision();
+        SectionSpec section = categorySection(group, rows, revision);
+        if (SettingsMutations.PENDING_ROW.failed(key)) {
+            SettingsMutations.readDesired("group", key);
         }
         section.headerCheckbox(
-                CheckboxSpec.of(key, section.title())
-                        .checked(anyEnabled)
-                        .enabled(!busy)
+                CheckboxSpec.of(group, section.title())
+                        .checked(
+                                SettingsMutations.PENDING_ROW.choice(
+                                        key, model.groupEnabled(group), revision))
+                        .enabled(SettingsMutations.PENDING_ROW.currentKey(key) == null)
                         .onCheck(
                                 new BiConsumer<CheckboxSpec, Boolean>() {
                                     @Override
                                     public void accept(CheckboxSpec checkbox, Boolean checked) {
-                                        boolean enabled = Boolean.TRUE.equals(checked);
-                                        for (SettingsPanelModel.Row row : rows) {
-                                            if (SettingsMutations.PENDING_ROW.choice(
-                                                            row.id, row.enabled, desiredRevision)
-                                                    == enabled) continue;
-                                            String payload =
-                                                    SettingsMenuPolicy.booleanPayload(
-                                                            row.id, enabled);
-                                            if (!SettingsMutations.inFlight("checkbox", payload))
-                                                SettingsMutations.submit("checkbox", payload);
-                                        }
+                                        SettingsMutations.submit(
+                                                "group",
+                                                SettingsMenuPolicy.booleanPayload(
+                                                        key, Boolean.TRUE.equals(checked)));
                                     }
                                 }));
         panel.section(section);
-    }
-
-    private static void addCategorySection(
-            Panel panel, String key, List<SettingsPanelModel.Row> rows, long desiredRevision) {
-        if (rows.isEmpty()) return;
-        panel.section(categorySection(key, rows, desiredRevision));
     }
 
     private static SectionSpec categorySection(

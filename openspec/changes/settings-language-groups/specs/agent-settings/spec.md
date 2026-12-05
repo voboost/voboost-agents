@@ -24,34 +24,34 @@ Gate contract: Maps: Requirement `Localization sections follow startup`; Scenari
 
 ### Requirement: Localization headers control their own members
 
-Each localization section SHALL use the common header checkbox. It SHALL be checked while any member is enabled, including the latest local user choice, and disabled while a member operation is pending. All-OFF defaults SHALL be unchecked. Saved ON choices SHALL remain checked. A header toggle SHALL submit existing checkbox mutations only for its differing members. An unsuccessful OFF SHALL retain the requested unchecked value after busy state ends. A catalog-defined keyboard conflict SHALL disable only the conflicting keyboard, preserving the neighboring localization and font agents. The common section executor SHALL own collapse and expansion without customer-specific geometry or animation.
+Each localization section SHALL use the common header checkbox and its own persisted group flag. Groups SHALL default to disabled. The header SHALL follow the latest user choice and be disabled while that group change is pending. A header toggle SHALL change only its group flag, preserving its members' individual choices. An unsuccessful OFF SHALL retain the requested unchecked value after busy state ends. A catalog-defined keyboard conflict SHALL disable only the conflicting keyboard, preserving the neighboring localization and font agents. The common section executor SHALL own collapse and expansion.
 
-#### Scenario: A saved member remains enabled
+#### Scenario: A saved member remains selected in a disabled group
 
-- **WHEN** one member has a saved ON choice
-- **THEN** its group header remains checked, the other header remains unchecked, and all member choices are preserved
+- **WHEN** a member has a saved ON choice while its group is disabled
+- **THEN** both headers remain unchecked and the individual choice is preserved
 
-# Gate: ./gradlew :test --tests 'ru.voboost.agents.settings.SettingsLocalizationSectionsTestUnit.savedChoicesExpandOnlyTheirOwnGroup'
+# Gate: ./gradlew :test --tests 'ru.voboost.agents.settings.SettingsLocalizationSectionsTestUnit.individualSelectionsDoNotOpenLocalizationSections'
 
-Gate contract: Maps: Requirement `Localization headers control their own members`; Scenario `A saved member remains enabled`. Preconditions: Each of the five members independently provides the only saved ON choice. Observable result: Only its own header is checked and all individual choices match the model. Evidence boundary: Host state supplied to the common collapse executor; live animation remains separate.
+Gate contract: Maps: Requirement `Localization headers control their own members`; Scenario `A saved member remains selected in a disabled group`. Preconditions: Each localization member independently provides the only saved ON choice while both groups are disabled. Observable result: Both headers stay unchecked and all individual choices match the model. Evidence boundary: Host panel state.
 
 #### Scenario: A user toggles either header
 
 - **WHEN** either group is enabled or disabled
-- **THEN** only its members receive differing checkbox mutations, its header immediately follows the local choice and becomes disabled while those mutations are pending
+- **THEN** only its group flag is submitted, its header immediately follows the choice and becomes disabled while the change is pending
 
-# Gate: ./gradlew :test --tests 'ru.voboost.agents.settings.SettingsLocalizationSectionsTestUnit.groupToggleDispatchesOnlyChangedMembersThroughExistingMutations'
+# Gate: ./gradlew :test --tests 'ru.voboost.agents.settings.SettingsSectionsTestUnit.togglingEverySectionSubmitsOnlyItsOwnFlagWithoutChangingAnyMember'
 
-Gate contract: Maps: Requirement `Localization headers control their own members`; Scenario `A user toggles either header`. Preconditions: Both groups are tested with ON and OFF through the existing mutation bridge. Observable result: Exact payload membership, optimistic header value, busy disablement and unchanged neighboring group are asserted. Evidence boundary: Host submission and panel state, not durable daemon writes.
+Gate contract: Maps: Requirement `Localization headers control their own members`; Scenario `A user toggles either header`. Preconditions: Both localization groups are tested with ON and OFF through the mutation bridge. Observable result: A single group flag is submitted, the header reflects the user choice while busy, and other headers and member choices are preserved. Evidence boundary: Host submission and panel state.
 
 #### Scenario: Group OFF delivery fails
 
-- **WHEN** the pending OFF requests finish unsuccessfully
+- **WHEN** the pending OFF request finishes unsuccessfully
 - **THEN** the group stays unchecked and becomes enabled again without affecting the neighboring group
 
-# Gate: ./gradlew :test --tests 'ru.voboost.agents.settings.SettingsLocalizationSectionsTestUnit.failedGroupOffKeepsTheUserChoiceAfterBusyEnds'
+# Gate: ./gradlew :test --tests 'ru.voboost.agents.settings.SettingsSectionsTestUnit.aStaleSnapshotAndFailedSaveKeepTheUserSelectionOnTheExistingHeader'
 
-Gate contract: Maps: Requirement `Localization headers control their own members`; Scenario `Group OFF delivery fails`. Preconditions: A previously enabled group has pending OFF fences. Observable result: Unsuccessful completion ends busy state without restoring ON or changing its neighbor. Evidence boundary: Host presentation fences only.
+Gate contract: Maps: Requirement `Localization headers control their own members`; Scenario `Group OFF delivery fails`. Preconditions: Each localization group is independently tested with a stale enabled snapshot and a pending OFF. Observable result: Unsuccessful completion ends busy state without restoring ON or opening the neighboring group. Evidence boundary: Host panel state.
 
 #### Scenario: A confirmed keyboard choice disables its alternative
 

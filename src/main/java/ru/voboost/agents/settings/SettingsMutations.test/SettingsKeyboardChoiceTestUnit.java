@@ -2,10 +2,10 @@ package ru.voboost.agents.settings;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
-import java.util.Map;
 
 import org.json.JSONArray;
 import org.json.JSONObject;

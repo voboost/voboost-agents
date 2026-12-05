@@ -2,14 +2,11 @@ package ru.voboost.agents.settings;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.function.BiConsumer;
+import java.util.Collections;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 import org.json.JSONArray;
@@ -35,11 +32,12 @@ final class SettingsLocalizationSectionsTestUnit {
     void reset() {
         SettingsMutations.clearForTest();
         AgentEvents.installNativeBridge(null);
+        AgentProfileState.clear();
     }
 
     @Test
     void sectionsFollowStartupAndContainEveryLocalizationAgentOnce() throws Exception {
-        SettingsPanelModel model = model(new HashSet<String>());
+        SettingsPanelModel model = model(Collections.emptySet(), Collections.emptySet());
         Panel panel = panel(model);
         List<String> sections = new ArrayList<>();
         Set<String> fields = new HashSet<>();
@@ -69,61 +67,19 @@ final class SettingsLocalizationSectionsTestUnit {
     }
 
     @Test
-    void savedChoicesExpandOnlyTheirOwnGroup() throws Exception {
+    void individualSelectionsDoNotOpenLocalizationSections() throws Exception {
         for (String selected : IDS) {
-            SettingsMutations.clearForTest();
-            Panel panel = panel(model(new HashSet<>(Arrays.asList(selected))));
-            boolean english = selected.equals("i18n-en") || selected.equals("keyboard-en");
-            assertEquals(english, section(panel, ENGLISH).headerCheckbox().checked());
-            assertEquals(!english, section(panel, RUSSIAN).headerCheckbox().checked());
+            Panel panel = panel(model(Collections.singleton(selected), Collections.emptySet()));
+            assertFalse(section(panel, ENGLISH).headerCheckbox().checked());
+            assertFalse(section(panel, RUSSIAN).headerCheckbox().checked());
             for (String id : IDS) assertEquals(id.equals(selected), checkbox(panel, id).checked());
         }
     }
 
     @Test
-    void groupToggleDispatchesOnlyChangedMembersThroughExistingMutations() throws Exception {
-        for (String group : Arrays.asList(ENGLISH, RUSSIAN)) {
-            for (boolean enabled : new boolean[] {true, false}) {
-                SettingsMutations.clearForTest();
-                AgentEvents.installNativeBridge(null);
-                SettingsPanelModel model =
-                        model(enabled ? new HashSet<String>() : new HashSet<>(IDS));
-                CheckboxSpec header = section(panel(model), group).headerCheckbox();
-                List<String> sent = new ArrayList<>();
-                installBridge(sent);
-                toggle(header, enabled);
-                List<String> expected = new ArrayList<>();
-                for (String id : keys(section(panel(model), group)))
-                    expected.add(id + ":" + enabled);
-                assertEquals(expected, sent);
-                CheckboxSpec pending = section(panel(model), group).headerCheckbox();
-                assertEquals(enabled, pending.checked());
-                assertFalse(pending.enabled());
-                String other = group.equals(ENGLISH) ? RUSSIAN : ENGLISH;
-                assertEquals(!enabled, section(panel(model), other).headerCheckbox().checked());
-            }
-        }
-    }
-
-    @Test
-    void failedGroupOffKeepsTheUserChoiceAfterBusyEnds() throws Exception {
-        SettingsPanelModel model = model(new HashSet<>(IDS));
-        panel(model);
-        Map<String, Long> tokens = new LinkedHashMap<>();
-        for (String id : Arrays.asList("i18n-ru", "keyboard-ru", "font-cyrillic"))
-            tokens.put(id, SettingsMutations.PENDING_ROW.begin(id, "checkbox/" + id + ":false"));
-        assertFalse(section(panel(model), RUSSIAN).headerCheckbox().checked());
-        assertFalse(section(panel(model), RUSSIAN).headerCheckbox().enabled());
-        for (long token : tokens.values()) SettingsMutations.PENDING_ROW.complete(token, true);
-        CheckboxSpec header = section(panel(model), RUSSIAN).headerCheckbox();
-        assertFalse(header.checked());
-        assertTrue(header.enabled());
-        assertTrue(section(panel(model), ENGLISH).headerCheckbox().checked());
-    }
-
-    @Test
     void keyboardConflictDoesNotDisableOtherMembersOfTheNeighboringGroup() throws Exception {
-        SettingsPanelModel model = model(new HashSet<>(IDS));
+        SettingsPanelModel model =
+                model(new HashSet<>(IDS), new HashSet<>(Arrays.asList(ENGLISH, RUSSIAN)));
         panel(model);
         long token =
                 SettingsMutations.PENDING_ROW.begin("keyboard-en", "checkbox/keyboard-en:true");
@@ -135,29 +91,12 @@ final class SettingsLocalizationSectionsTestUnit {
         assertTrue(checkbox(panel, "i18n-ru").checked());
         assertTrue(checkbox(panel, "font-cyrillic").checked());
         assertTrue(section(panel, RUSSIAN).headerCheckbox().checked());
-    }
-
-    @Test
-    void groupEnablesImmediatelyExcludeOnlyTheOtherKeyboardInBothDirections() throws Exception {
-        for (boolean english : Arrays.asList(true, false)) {
-            SettingsMutations.clearForTest();
-            SettingsPanelModel model = model(new HashSet<String>());
-            installBridge(new ArrayList<String>());
-            toggle(section(panel(model), english ? RUSSIAN : ENGLISH).headerCheckbox(), true);
-            toggle(section(panel(model), english ? ENGLISH : RUSSIAN).headerCheckbox(), true);
-            Panel result = panel(model);
-            assertTrue(checkbox(result, english ? "keyboard-en" : "keyboard-ru").checked());
-            assertFalse(checkbox(result, english ? "keyboard-ru" : "keyboard-en").checked());
-            for (String id : Arrays.asList("i18n-en", "i18n-ru", "font-cyrillic"))
-                assertTrue(checkbox(result, id).checked());
-            assertTrue(section(result, ENGLISH).headerCheckbox().checked());
-            assertTrue(section(result, RUSSIAN).headerCheckbox().checked());
-        }
+        assertTrue(section(panel, ENGLISH).headerCheckbox().checked());
     }
 
     @Test
     void absentAgentsDoNotProducePlaceholderSections() throws Exception {
-        JSONObject snapshot = snapshot(new HashSet<String>());
+        JSONObject snapshot = snapshot(Collections.emptySet(), Collections.emptySet());
         JSONArray entries = new JSONArray().put(entry("other-interface", false, 0));
         snapshot.getJSONObject("profile").put("entries", entries);
         SettingsPanelModel model =
@@ -168,29 +107,6 @@ final class SettingsLocalizationSectionsTestUnit {
         List<String> sections = new ArrayList<>();
         for (SectionSpec section : panel(model).sections()) sections.add(section.key());
         assertEquals(Arrays.asList("startup", "interface", "uninstall"), sections);
-    }
-
-    private static void installBridge(final List<String> sent) {
-        AgentEvents.installNativeBridge(
-                new AgentEvents.NativeBridge() {
-                    @Override
-                    public void emit(long request, String source, String type, String payload) {
-                        if ("checkbox".equals(type)) sent.add(payload);
-                    }
-
-                    @Override
-                    public String takeMutationAck(long request) {
-                        return null;
-                    }
-                });
-    }
-
-    @SuppressWarnings("unchecked")
-    private static void toggle(CheckboxSpec header, boolean checked) throws Exception {
-        Method method = CheckboxSpec.class.getDeclaredMethod("checkListener");
-        method.setAccessible(true);
-        header.checked(checked);
-        ((BiConsumer<CheckboxSpec, Boolean>) method.invoke(header)).accept(header, checked);
     }
 
     private static Panel panel(SettingsPanelModel model) {
@@ -216,34 +132,49 @@ final class SettingsLocalizationSectionsTestUnit {
         return ids;
     }
 
-    private static SettingsPanelModel model(Set<String> enabled) throws Exception {
-        AgentProfile profile = AgentProfile.fromConfirmedSnapshot(snapshot(enabled).toString());
+    private static SettingsPanelModel model(Set<String> enabled, Set<String> opened)
+            throws Exception {
+        AgentProfile profile =
+                AgentProfile.fromConfirmedSnapshot(snapshot(enabled, opened).toString());
         AgentProfileState.publish(profile);
         return SettingsPanelModel.fromProjection(profile);
     }
 
-    private static JSONObject snapshot(Set<String> enabled) throws Exception {
+    private static JSONObject snapshot(Set<String> enabled, Set<String> opened) throws Exception {
         JSONArray entries = new JSONArray();
         for (String id : IDS) entries.put(entry(id, enabled.contains(id), entries.length()));
         entries.put(entry("other-interface", false, entries.length()));
         JSONObject vehicle = entry("other-vehicle", false, entries.length());
-        vehicle.put("category", "vehicle");
+        vehicle.put("category", "vehicle").put("group", "vehicle");
         entries.put(vehicle);
+        JSONObject groups = new JSONObject();
+        for (String group :
+                Arrays.asList(
+                        ENGLISH, RUSSIAN, "vehicle", "interface", "cluster", "media", "system", "unstable")) {
+            groups.put(group, opened.contains(group));
+        }
         return new JSONObject()
                 .put("documentGeneration", 1)
                 .put(
                         "profile",
-                        new JSONObject().put("startup", "interface").put("entries", entries));
+                        new JSONObject()
+                                .put("startup", "interface")
+                                .put("groups", groups)
+                                .put("entries", entries));
     }
 
     private static JSONObject entry(String id, boolean enabled, int order) throws Exception {
         JSONArray disables = new JSONArray();
         if ("keyboard-en".equals(id)) disables.put("keyboard-ru");
         if ("keyboard-ru".equals(id)) disables.put("keyboard-en");
+        String group = "interface";
+        if (Arrays.asList("i18n-en", "keyboard-en").contains(id)) group = ENGLISH;
+        if (Arrays.asList("i18n-ru", "keyboard-ru", "font-cyrillic").contains(id)) group = RUSSIAN;
         JSONObject text = new JSONObject().put("en", id).put("ru", id).put("zh", id);
         return new JSONObject()
                 .put("id", id)
                 .put("category", "interface")
+                .put("group", group)
                 .put("status", "stable")
                 .put("order", order)
                 .put("applicability", "supported")
