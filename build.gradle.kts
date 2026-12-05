@@ -5916,6 +5916,18 @@ val buildNativeCluster = tasks.register<JavaExec>("buildNativeCluster") {
         "--ndk", androidNdkDirectory.get(), "--output", clusterNativeDirectory.get().asFile.absolutePath)
 }
 
+val buildMinimalistCluster = tasks.register<JavaExec>("buildMinimalistCluster") {
+    group = "build"
+    description = "Cross-build the Minimalist QNX Agent3 module."
+    val inject = file("../voboost-inject")
+    val sdk = file(providers.gradleProperty("clusterSdkDirectory").getOrElse("../voboost-inject/cluster/sdk"))
+    classpath = files(providers.provider { sourceSets.getByName("i18nTools").runtimeClasspath })
+    mainClass.set("ru.voboost.qnx.QnxMinimalistModuleBuild")
+    dependsOn("i18nToolsClasses")
+    args("--agents", projectDir.absolutePath, "--inject", inject.absolutePath, "--sdk", sdk.absolutePath,
+        "--ndk", androidNdkDirectory.get(), "--output", clusterNativeDirectory.get().asFile.absolutePath)
+}
+
 val nativeHostGates = mapOf(
     "testNativeFontParity" to "testJavaNativeParityAndIndependentExpectedBytes",
     "testNativeFontRejection" to "testMalformedUnknownBoundsAndNoInputMutation",
@@ -5981,20 +5993,26 @@ val lintJava = tasks.register("lintJava") {
 tasks.named("check") { dependsOn(lintCpp, lintJava) }
 
 
+val hasNativeCluster = productAgents.any { it.id == "font-cyrillic" } || productQnxAgents.isNotEmpty() ||
+    providers.gradleProperty("i18nNativeModuleDirectory").isPresent || providers.gradleProperty("pwNativeModuleDirectory").isPresent
+
 tasks.register<GenerateManifestTask>("generateManifest") {
     group = "build"
     description =
         "Generate build/agents.json with target-level DEX identity."
     dependsOn("buildDex")
-    if (productAgents.any { it.id == "font-cyrillic" } && !providers.gradleProperty("clusterNativeDirectory").isPresent) dependsOn(buildNativeCluster)
+    if (hasNativeCluster && !providers.gradleProperty("clusterNativeDirectory").isPresent) {
+        dependsOn(buildNativeCluster)
+        if (productQnxAgents.any { it.id == "cluster-theme-minimalist" }) dependsOn(buildMinimalistCluster)
+    }
 
     dexDirectory.set(agentManifestDexDirectory)
-    metadataFiles.from(fileTree(agentMetadataDirectory) { include("**/*Agent.json"); exclude("**/*.test/**", "**/*.screenshots/**") })
+    metadataFiles.from(agentMetadata)
     metadataFiles.from(fileTree(agentMetadataDirectory) { include("**/*Executor.json"); exclude("**/*.test/**", "**/*.screenshots/**") })
     executorIds.set(productExecutors.map { it.id })
     agentEntryAbiFile.set(layout.projectDirectory.file("src/main/resources/agent-entry-abi.json"))
     schemaVersion.set(2)
-    if (productAgents.any { it.id == "font-cyrillic" }) nativeDirectory.set(clusterNativeDirectory)
+    if (hasNativeCluster) nativeDirectory.set(clusterNativeDirectory)
     if (productAgents.any { it.id == "font-cyrillic" }) {
         nativeMetadataFiles.from(layout.projectDirectory.file("src/main/cpp/agents/font/cyrillic/agent.json"))
         nativeModuleFiles.from(clusterNativeDirectory.map { it.file("libagent-font-cyrillic.so") })
@@ -6668,6 +6686,7 @@ object QnxJavaArguments {
 listOf("runQnxProductBuild" to ("qnxProductArguments" to "ru.voboost.qnx.QnxProductBuild"),
     "runQnxRuntimeBuild" to ("qnxRuntimeArguments" to "ru.voboost.qnx.QnxRuntimeBuild"),
     "runQnxNativeModuleBuild" to ("qnxModuleArguments" to "ru.voboost.qnx.QnxNativeModuleBuild"),
+    "runQnxMinimalistModuleBuild" to ("qnxMinimalistModuleArguments" to "ru.voboost.qnx.QnxMinimalistModuleBuild"),
     "runQnxPwModuleBuild" to ("qnxPwModuleArguments" to "ru.voboost.qnx.QnxPwModuleBuild")).forEach { (name, setting) ->
     tasks.register<JavaExec>(name) {
         group = "build"
@@ -6891,7 +6910,7 @@ val stageAgentsBundle =
             }
         }
         from(agentsDexDirProvider) { include("*.dex") }
-        if (productAgents.any { it.id == "font-cyrillic" }) {
+        if (hasNativeCluster) {
             from(generateManifestTask.flatMap { it.nativeDirectory }) { include("libvoboost-runtime-cluster.so") }
         }
         from(generateManifestTask.map { it.nativeModuleFiles })
@@ -7080,11 +7099,54 @@ tasks.register<Test>("launcherWindowReplayTest") {
 
 tasks.named("check") { dependsOn(tasks.named("launcherWindowReplayTest")) }
 
+val testClusterThemeMinimalistNative = tasks.register("testClusterThemeMinimalistNative") {
+    group = "verification"
+    description = "Run the Minimalist cluster asset, prefab preparation and layout tests on the host."
+    val agent = layout.projectDirectory.dir("src/main/cpp/agents/cluster/theme/minimalist")
+    val cases = mapOf(
+        "private_kzb" to listOf("private_kzb"),
+        "compact_prefabs" to listOf("compact_prefabs"),
+        "layout_transaction" to listOf("layout_transaction"),
+        "point_scene" to listOf("point_scene", "layout_transaction"),
+        "kanzi_point_scene" to listOf("kanzi_point_scene"),
+        "visibility_source" to listOf("visibility_source"),
+        "kanzi_visibility" to listOf("kanzi_visibility", "visibility_source"),
+    )
+    val sdk = providers.gradleProperty("clusterSdkDirectory").orElse("../voboost-inject/cluster/sdk")
+    val hostCpp = providers.gradleProperty("voboostHostCppBin").orElse("/usr/bin").map { file("$it/clang++") }
+    inputs.file(hostCpp)
+    inputs.files(cases.keys.map { agent.file("tests/$it.cpp") })
+    inputs.files(cases.values.flatten().distinct().map { agent.file("src/$it.cpp") })
+    inputs.files(fileTree(agent) { include("src/*.h") })
+    inputs.files(sdk.map { fileTree("$it/include") { include("voboost_cluster_v2.h") } })
+    doLast {
+        for ((name, sources) in cases) {
+            val binary = temporaryDir.resolve(name)
+            try {
+                project.exec {
+                    environment("TMPDIR", temporaryDir.absolutePath)
+                    commandLine(listOf(
+                        hostCpp.get(), "-std=c++17", "-Wall", "-Wextra", "-Werror",
+                        "-fsanitize=address,undefined", "-I${file("${sdk.get()}/include")}",
+                        agent.file("tests/$name.cpp").asFile,
+                    ) + sources.map { agent.file("src/$it.cpp").asFile } + listOf("-o", binary))
+                }.assertNormalExitValue()
+                project.exec {
+                    environment("TMPDIR", temporaryDir.absolutePath)
+                    commandLine(binary)
+                }.assertNormalExitValue()
+            } finally {
+                Files.deleteIfExists(binary.toPath())
+            }
+        }
+    }
+}
+tasks.named("check") { dependsOn(testClusterThemeMinimalistNative) }
 
 tasks.register("testUnit") {
     group = "verification"
     description = "Run agent units, colocated OEM probes, resource tests and native host lifecycle fixtures."
-    dependsOn(tasks.named("test"), testAutoLiftColocated, testI18nResources, nativeHostGates, "testNativeAgents")
+    dependsOn(tasks.named("test"), testAutoLiftColocated, testI18nResources, nativeHostGates, "testNativeAgents", testClusterThemeMinimalistNative)
 }
 
 object NativeRust {

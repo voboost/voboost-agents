@@ -1,0 +1,9 @@
+{
+    "id": "cluster-theme-minimalist",
+    "domain": "cluster",
+    "platform": "qnx",
+    "processes": ["point"],
+    "entryAbi": "voboost-agent3-v1",
+    "entry": "vbc_native_agent_v3",
+    "file": "libagent-cluster-theme-minimalist.so"
+}

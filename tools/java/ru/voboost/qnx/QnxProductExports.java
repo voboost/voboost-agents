@@ -8,7 +8,9 @@ final class QnxProductExports {
     static final Set<String> OEM=Set.of(
         "FT_New_Memory_Face",
         "_Z13engnCore_initP22_EngineInitInfo_StructP16_Kanzi_Cb_StructP16CEngnThemeActionNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
-        "_Z17engnCore_onupdatev", "_ZN13CMcudataParse14parseGaugedataEPvS0_j");
+        "_Z17engnCore_onupdatev", "_ZN13CMcudataParse14parseGaugedataEPvS0_j",
+        // kzuPrefabTemplateInstantiate: the stock Point theme-root build (Minimalist scene delivery).
+        "_Z28kzuPrefabTemplateInstantiatePN5kanzi14PrefabTemplateEN5boost17basic_string_viewIcSt11char_traitsIcEEE");
     static final Set<String> SDK=Set.of(
         "vbc_host_resolve", "vbc_host_ui_frame", "vbc_font_loader_v1",
         "vbc_locale_host_v1", "vbc_locale_object_host_v1", "vbc_system_locale_host_v1",

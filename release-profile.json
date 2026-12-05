@@ -18,7 +18,8 @@
         "vehicle-display-auto-lift",
         "vehicle-drive-outing",
         "i18n-ru",
-        "i18n-en"
+        "i18n-en",
+        "cluster-theme-minimalist"
     ],
     "developmentCandidates": [
         "vehicle-restore-drive",
