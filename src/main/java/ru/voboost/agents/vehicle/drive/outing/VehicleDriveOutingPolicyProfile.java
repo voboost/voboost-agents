@@ -14,6 +14,8 @@ final class VehicleDriveOutingPolicyProfile {
     static final String LISTENER_CLASS = "com.qinggan.app.vehiclebase.ui97.VoiceListenerService$5";
     static final String FALLBACK_CLASS = LISTENER_CLASS + "$1";
     static final String SERVICE_CLASS = "com.qinggan.app.vehiclebase.ui97.VoiceListenerService";
+    static final String ALTERNATE_SERVICE_CLASS =
+            "com.qinggan.app.vehiclebase.ui.VoiceListenerService";
     static final String DRIVE_MANAGER_CLASS =
             "com.qinggan.app.vehiclebase.ui97.DriveModeViewManager";
 
