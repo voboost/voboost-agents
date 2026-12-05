@@ -73,7 +73,14 @@ public class SettingsLayoutEvidenceTest {
                     }
                 }
             }
-            expectedRoles.addAll(java.util.Arrays.asList("startup.title/startup", "startup.description/startup", "startup/interface", "startup/hidden", "startup/none", "uninstall.action/uninstall", "uninstall.status/status"));
+            // The startup radio is published without a title: the version-titled section
+            // names it and the selected-mode explanation sits beside the control, so the
+            // evidence has no startup.title target to measure.
+            ru.voboost.ui.RadioSpec startup = (ru.voboost.ui.RadioSpec) panel.sections().get(0).fields().get(0);
+            assertEquals("startup", startup.key());
+            assertNull("a titled startup radio publishes a startup.title target", startup.title());
+            assertTrue(startup.hasDescriptionBeside());
+            expectedRoles.addAll(java.util.Arrays.asList("startup.description/startup", "startup/interface", "startup/hidden", "startup/none", "uninstall.action/uninstall", "uninstall.status/status"));
             for (ru.voboost.ui.SectionSpec section : panel.sections())
                 for (ru.voboost.ui.Field field : section.fields())
                     if (field instanceof ru.voboost.ui.RadioSpec)
