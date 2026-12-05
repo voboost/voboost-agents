@@ -44,6 +44,16 @@ final class OutingFrameOrderingTest {
     }
 
     @Test
+    void outingReusesIndividualButtonAndHintTextFromTheHost() throws Exception {
+        String action = read("OutingAction.java");
+        String hook = read("HookVehicleSetting.java");
+        assertTrue(action.contains("\"drive_mode_personal_setting\""));
+        assertFalse(action.contains("spec.label()"));
+        assertTrue(hook.contains("\"drive_mode_personal_tip\""));
+        assertTrue(hook.contains("\"drive_mode_tips\""));
+    }
+
+    @Test
     void editorRetainsTheNativeIndividualGeometryAndTypography() throws Exception {
         String source = read("Screen.java");
         assertTrue(source.contains("\"activity_individal_edit\""));

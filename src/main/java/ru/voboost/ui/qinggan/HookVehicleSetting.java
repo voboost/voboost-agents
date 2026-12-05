@@ -7,9 +7,11 @@ import java.util.List;
 import android.app.Activity;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
+import android.widget.TextView;
 
 import ru.voboost.agents.AgentCleanup;
 import ru.voboost.agents.AgentContext;
@@ -31,6 +33,31 @@ final class HookVehicleSetting implements AutoCloseable {
     private final HookEngine hooker;
     private final List<HookHandle> hooks = new ArrayList<>();
     private final List<View> actions = new ArrayList<>();
+    private final List<IndividualHint> hints = new ArrayList<>();
+
+    private static final class IndividualHint {
+        final TextView view;
+        final CharSequence individual;
+        CharSequence original;
+
+        IndividualHint(TextView view, CharSequence individual) {
+            this.view = view;
+            this.individual = individual;
+            original = view.getText();
+        }
+
+        void apply() {
+            if (TextUtils.equals(view.getText(), individual)) return;
+            original = view.getText();
+            view.setText(individual);
+        }
+
+        void restore() {
+            if (TextUtils.equals(view.getText(), individual)
+                    && !TextUtils.equals(original, individual)) view.setText(original);
+        }
+    }
+
     private Handler main;
     private volatile boolean running;
     private volatile Object fragment;
@@ -241,6 +268,7 @@ final class HookVehicleSetting implements AutoCloseable {
                 if (ancestor != live) stillMounted = false;
             }
             if (stillMounted) {
+                for (IndividualHint hint : hints) hint.apply();
                 for (View icon : hiddenTipIcons.keySet()) {
                     if (icon.getVisibility() != View.GONE) icon.setVisibility(View.GONE);
                 }
@@ -261,6 +289,7 @@ final class HookVehicleSetting implements AutoCloseable {
             }
         }
         if (unchanged) {
+            for (IndividualHint hint : hints) hint.apply();
             for (View icon : hiddenTipIcons.keySet()) {
                 if (icon.getVisibility() != View.GONE) icon.setVisibility(View.GONE);
             }
@@ -269,14 +298,19 @@ final class HookVehicleSetting implements AutoCloseable {
         detach();
         // Compose every duplicate animation page before mutating any OEM parent.
         List<View> pending = new ArrayList<>();
+        List<IndividualHint> pendingHints = new ArrayList<>();
         for (ViewGroup anchor : anchors) {
             if (!(anchor instanceof android.widget.LinearLayout)) return;
+            int hintId = Resource.id(anchor.getContext(), "id", "drive_mode_tips");
+            int textId = Resource.id(anchor.getContext(), "string", "drive_mode_personal_tip");
+            View hint = hintId == 0 ? null : anchor.findViewById(hintId);
+            if (!(hint instanceof TextView) || hint.getParent() != anchor || textId == 0) return;
+            pendingHints.add(
+                    new IndividualHint((TextView) hint, anchor.getContext().getText(textId)));
             final Mount target = mount;
             View action =
                     OutingAction.compose(
                             anchor.getContext(),
-                            currentLanguage,
-                            (ButtonSpec) mount.field(),
                             new Runnable() {
                                 @Override
                                 public void run() {
@@ -299,6 +333,9 @@ final class HookVehicleSetting implements AutoCloseable {
             }
             anchors.get(i).addView(pending.get(i), Math.min(1, anchors.get(i).getChildCount()));
             actions.add(pending.get(i));
+            IndividualHint hint = pendingHints.get(i);
+            hints.add(hint);
+            hint.apply();
         }
         attached = mount;
         root = live;
@@ -394,6 +431,10 @@ final class HookVehicleSetting implements AutoCloseable {
                 ((ViewGroup) action.getParent()).removeView(action);
         }
         actions.clear();
+        if (Integer.valueOf(4).equals(driveMode(fragment))) {
+            for (IndividualHint hint : hints) hint.restore();
+        }
+        hints.clear();
         for (java.util.Map.Entry<View, Integer> icon : hiddenTipIcons.entrySet()) {
             icon.getKey().setVisibility(icon.getValue());
         }

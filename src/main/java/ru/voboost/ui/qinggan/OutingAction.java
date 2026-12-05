@@ -10,19 +10,18 @@ import android.widget.LinearLayout;
 
 import org.xmlpull.v1.XmlPullParser;
 
-import ru.voboost.ui.ButtonSpec;
-
 /** Uses the Individual action element in the host's own drive-preference layout. */
 final class OutingAction {
     private static final String ANDROID_NS = "http://schemas.android.com/apk/res/android";
 
     private OutingAction() {}
 
-    static View compose(Context context, String language, ButtonSpec spec, final Runnable click) {
+    static View compose(Context context, final Runnable click) {
         int layout = Resource.id(context, "layout", "fragment_drive_preference");
         int action = Resource.id(context, "id", "drive_mode_individual_setting");
         int anchor = Resource.id(context, "id", "drive_mode_tip_container");
-        if (layout == 0 || action == 0 || anchor == 0) return null;
+        int caption = Resource.id(context, "string", "drive_mode_personal_setting");
+        if (layout == 0 || action == 0 || anchor == 0 || caption == 0) return null;
         try (XmlResourceParser parser = context.getResources().getLayout(layout)) {
             Button result = null;
             int anchorDepth = -1;
@@ -53,7 +52,7 @@ final class OutingAction {
             if (result == null) return null;
             result.setId(View.NO_ID);
             result.setTag(null);
-            result.setText(spec.label().resolve(language));
+            result.setText(context.getText(caption));
             result.setOnClickListener(
                     new View.OnClickListener() {
                         @Override
