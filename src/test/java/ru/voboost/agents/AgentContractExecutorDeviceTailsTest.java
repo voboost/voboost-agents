@@ -437,17 +437,13 @@ final class AgentContractExecutorDeviceTailsTest {
 
     @Test
     void classResolutionStaysConfinedToTheProvenHostLoader() {
-        // Without a loader override, the non-production topology resolves to the
-        // platform loader: boot-delegated JDK classes are visible from there, but
-        // application classes below never are — the host loader stays pending.
+        // Model a proven host loader that cannot see the fixture on the test runner's classpath.
+        ClassLoader hostLoader = new ClassLoader(null) {};
         AgentContractExecutor executor =
-                AgentContractExecutor.create(
-                        AgentHookTestFixtures.context("loader-topology", inertEngine()));
+                AgentContractExecutor.create(hostFixture("loader-topology", hostLoader));
         assertFalse(executor.hasClass(FIXTURE_OWNER));
         assertNull(executor.resolveClassBinding(FIXTURE_OWNER));
         assertTrue(executor.hasClass("java.lang.Object"));
-        // android.os.ServiceManager resolves through the android.jar: the stub's
-        // static checkService throws and the verdict degrades to "no such service".
         assertFalse(executor.hasService("window"));
         executor.close();
     }
@@ -736,6 +732,10 @@ final class AgentContractExecutorDeviceTailsTest {
      * to exercise reflective paths on the JVM without touching a real Android runtime.
      */
     private static AgentContext hostFixture(String agentId) {
+        return hostFixture(agentId, AgentContractExecutorDeviceTailsTest.class.getClassLoader());
+    }
+
+    private static AgentContext hostFixture(String agentId, ClassLoader hostLoader) {
         try {
             Constructor<AgentContext> constructor =
                     AgentContext.class.getDeclaredConstructor(
@@ -757,7 +757,7 @@ final class AgentContractExecutorDeviceTailsTest {
                     new AgentScheduler(agentId),
                     new Reflect(),
                     probeContext(),
-                    AgentContractExecutorDeviceTailsTest.class.getClassLoader(),
+                    hostLoader,
                     agentId + ":proc");
         } catch (ReflectiveOperationException failure) {
             throw new AssertionError(failure);
