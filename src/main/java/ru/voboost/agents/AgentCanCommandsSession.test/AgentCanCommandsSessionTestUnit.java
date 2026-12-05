@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static ru.voboost.agents.AgentCanCommandsTestUnit.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -578,7 +579,7 @@ class AgentCanCommandsSessionTestUnit {
         Map<String, AgentCanCommandsSession.State> states = new LinkedHashMap<>();
         states.put("IVI_SOC_MODESET", new AgentCanCommandsSession.State("command-state", 2, 5));
         AgentCanCommandsSession.BoundTarget target =
-                new AgentCanCommandsSession.BoundTarget(scheduler, binding, states);
+                new AgentCanCommandsSession.BoundTarget(SOURCE, scheduler, binding, states);
         Map<String, Object> wrong = new LinkedHashMap<>(handles);
         wrong.put("command-set", WrongComponent.class.getMethod("set", Symbol.class, int.class));
         AgentContractBinding wrongBinding =
@@ -586,7 +587,9 @@ class AgentCanCommandsSessionTestUnit {
                         null, null, null, new AgentContractResolvedBindings(wrong));
         assertThrows(
                 IllegalArgumentException.class,
-                () -> new AgentCanCommandsSession.BoundTarget(scheduler, wrongBinding, states));
+                () ->
+                        new AgentCanCommandsSession.BoundTarget(
+                                SOURCE, scheduler, wrongBinding, states));
         Activity.current = new Activity();
         Service service = new Service();
         Component actual = new Component();
@@ -602,8 +605,113 @@ class AgentCanCommandsSessionTestUnit {
             AgentCanCommands.Identity disallowed =
                     AgentCanCommands.command(SOURCE, command("execute", 2, 3)).identity;
             assertFalse(target.valid(actual, disallowed));
+            // P11: an out-of-range OEM read reports what it returned, five records at once.
+            actual.value = 0;
+            try (Records records = new Records()) {
+                for (int i = 0; i < 1000; i++) assertNull(target.observe(actual));
+                List<Object[]> unreadable = records.probes("observe-null");
+                assertTrue(
+                        unreadable.size() >= 5 && unreadable.size() <= 6, "" + unreadable.size());
+                JSONObject fields = Records.record(unreadable.get(0)).getJSONObject("fields");
+                assertEquals("value-range", fields.getString("reason"));
+                assertEquals(2, fields.getInt("acc"));
+                assertEquals(0, fields.getInt("value"));
+                assertTrue(
+                        records.levels("observe-null")
+                                .equals(Collections.nCopies(unreadable.size(), AgentLog.DEBUG)));
+                actual.value = 5;
+                assertEquals(5, target.observe(actual).value);
+                assertEquals(unreadable.size(), records.probes("observe-null").size());
+            }
         } finally {
             Activity.current = null;
+        }
+    }
+
+    /** Captures every agent log line while a test owns the sink. */
+    static final class Records implements AutoCloseable {
+        private final List<Object[]> entries =
+                Collections.synchronizedList(new ArrayList<Object[]>());
+
+        Records() {
+            AgentLog.setSinkForTest(
+                    new AgentLog.Sink() {
+                        @Override
+                        public void write(
+                                long timestampMs, int level, String agent, String message) {
+                            entries.add(new Object[] {level, message});
+                        }
+                    });
+        }
+
+        @Override
+        public void close() {
+            AgentLog.setSinkForTest(null);
+        }
+
+        /** The transport probes with `outcome`, each as its level and decoded record. */
+        List<Object[]> probes(String outcome) throws Exception {
+            List<Object[]> found = new ArrayList<>();
+            synchronized (entries) {
+                for (Object[] entry : entries) {
+                    String message = (String) entry[1];
+                    if (!message.startsWith(AgentDiagnostics.PREFIX)) continue;
+                    JSONObject record =
+                            new JSONObject(message.substring(AgentDiagnostics.PREFIX.length()));
+                    if ("can.transport".equals(record.optString("event"))
+                            && outcome.equals(record.optString("outcome")))
+                        found.add(new Object[] {entry[0], record});
+                }
+            }
+            return found;
+        }
+
+        List<Integer> levels(String outcome) throws Exception {
+            List<Integer> found = new ArrayList<>();
+            for (Object[] probe : probes(outcome)) found.add((Integer) probe[0]);
+            return found;
+        }
+
+        static JSONObject record(Object[] probe) {
+            return (JSONObject) probe[1];
+        }
+    }
+
+    @Test
+    void anAbsentTargetIsOneDebugRecordPerTwoSeconds() throws Throwable {
+        // P11: a thousand steps while the OEM component is missing stay at the first record.
+        Fixture f = new Fixture();
+        try (Records records = new Records()) {
+            f.channel.epoch = 8;
+            f.target.component = null;
+            for (int i = 0; i < 1000; i++) f.session.step();
+            List<Object[]> absent = records.probes("target-absent");
+            assertTrue(absent.size() >= 1 && absent.size() <= 2, "" + absent.size());
+            JSONObject first = Records.record(absent.get(0));
+            assertEquals(8, first.getJSONObject("fields").getLong("epoch"));
+            assertEquals(SOURCE, first.getString("agent"));
+            assertEquals(
+                    Collections.nCopies(absent.size(), AgentLog.DEBUG),
+                    records.levels("target-absent"));
+            assertTrue(records.probes("ready-sent").isEmpty());
+        }
+    }
+
+    @Test
+    void theFirstReadinessOfEachPipeEpochIsOneInfoRecord() throws Throwable {
+        // P11: the dispatch-to-readiness gap is anchored once per pipe epoch.
+        try (Records records = new Records()) {
+            Fixture f = new Fixture();
+            for (int i = 0; i < 20; i++) f.session.step();
+            f.channel.epoch = 9;
+            f.session.step();
+            for (int i = 0; i < 20; i++) f.session.step();
+            List<Object[]> ready = records.probes("ready-sent");
+            assertEquals(2, ready.size());
+            assertEquals(7, Records.record(ready.get(0)).getJSONObject("fields").getLong("epoch"));
+            assertEquals(9, Records.record(ready.get(1)).getJSONObject("fields").getLong("epoch"));
+            assertEquals(Collections.nCopies(2, AgentLog.INFO), records.levels("ready-sent"));
+            assertTrue(records.probes("target-absent").isEmpty());
         }
     }
 }

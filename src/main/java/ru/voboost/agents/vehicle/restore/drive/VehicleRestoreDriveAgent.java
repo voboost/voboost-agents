@@ -36,6 +36,9 @@ public final class VehicleRestoreDriveAgent implements Agent {
     private final List<HookHandle> hooks = new ArrayList<>();
     private final ThreadLocal<VehicleRestoreDriveStartup> transition = new ThreadLocal<>();
     private final VehicleRestoreDriveSelection selection = new VehicleRestoreDriveSelection();
+    // P12: observes the OEM restore path before its guards act; changes nothing and asks the
+    // OEM only what the guard itself asks.
+    private final VehicleRestoreDriveProbe probe = new VehicleRestoreDriveProbe(ID);
     private volatile VehicleRestoreDrivePreset saved;
     private volatile boolean active;
     private AgentContext context;
@@ -101,6 +104,12 @@ public final class VehicleRestoreDriveAgent implements Agent {
                     protected void before(HookParam call) {
                         VehicleRestoreDriveStartup startup = transition.get();
                         Bundle stock = call.arg(1);
+                        // P12: observed before the guards; the Bundle is only read here.
+                        probe.bundle(
+                                startup != null,
+                                call.arg(0) == null,
+                                driveValues(stock),
+                                SystemClock.elapsedRealtime());
                         if (!active || startup == null || call.arg(0) != null || stock == null)
                             return;
                         Bundle changed = prepareFirstBundle(startup, stock);
@@ -150,10 +159,17 @@ public final class VehicleRestoreDriveAgent implements Agent {
                 new HookMethod() {
                     @Override
                     protected void before(HookParam call) {
-                        if (!active || saved == null || transition.get() != null) return;
-                        if (isGuest() && readAcc(acc, call.thiz()) != 2) {
-                            transition.set(new VehicleRestoreDriveStartup(saved));
-                        }
+                        // P12: observed first; the OEM is asked only where the guard needs it.
+                        VehicleRestoreDriveStartup startup =
+                                observePeps(
+                                        probe,
+                                        active,
+                                        saved,
+                                        transition.get() != null,
+                                        call.<int[]>arg(0),
+                                        SystemClock.elapsedRealtime(),
+                                        oem(acc, call.thiz()));
+                        if (startup != null) transition.set(startup);
                     }
 
                     @Override
@@ -180,15 +196,51 @@ public final class VehicleRestoreDriveAgent implements Agent {
 
     private int lastAcc = -1;
 
+    /** The two OEM answers of one power frame; a host test counts the calls. */
+    interface Oem {
+        /** The ACC status, {@code -1} when the getter refused. */
+        int acc();
+
+        /** The account answer, {@code null} when its interface refused. */
+        Boolean guest();
+    }
+
+    /**
+     * P12: one power frame. Records the decision and returns the startup to begin, or {@code
+     * null}. The OEM is asked only while the guard runs: an active agent, a preset and no
+     * transition. Every suppressed path asks nothing, as before the probe; without a preset the
+     * decision is constant, so once its records are out the probe emits nothing more either.
+     */
+    static VehicleRestoreDriveStartup observePeps(
+            VehicleRestoreDriveProbe probe,
+            boolean active,
+            VehicleRestoreDrivePreset saved,
+            boolean inTransition,
+            int[] frame,
+            long bootMs,
+            Oem oem) {
+        boolean preset = saved != null;
+        int accNow = -1;
+        Boolean guest = null;
+        boolean restore = false;
+        if (active && preset && !inTransition) {
+            accNow = oem.acc();
+            guest = oem.guest();
+            restore = guest == Boolean.TRUE && accNow != 2;
+        }
+        String decision =
+                !active
+                        ? "inactive"
+                        : !preset
+                                ? "no-preset"
+                                : inTransition ? "in-transition" : restore ? "restore" : "skip";
+        probe.peps(guest, preset, decision, accNow, frame, bootMs);
+        return restore ? new VehicleRestoreDriveStartup(saved) : null;
+    }
+
     static Bundle prepareFirstBundle(VehicleRestoreDriveStartup startup, Bundle stock) {
         Map<String, Integer> values = new LinkedHashMap<>();
-        for (String key :
-                new String[] {
-                    VehicleRestoreDriveStartup.DRIVE_MODE,
-                    VehicleRestoreDriveStartup.STEERING,
-                    VehicleRestoreDriveStartup.PROPULSION,
-                    VehicleRestoreDriveStartup.REGENERATION
-                }) {
+        for (String key : DRIVE_KEYS) {
             if (stock.containsKey(key)) values.put(key, stock.getInt(key, Integer.MIN_VALUE));
         }
         Map<String, Integer> projected = startup.firstBundle(values);
@@ -198,6 +250,25 @@ public final class VehicleRestoreDriveAgent implements Agent {
             updated.putInt(field.getKey(), field.getValue());
         }
         return updated;
+    }
+
+    private static final String[] DRIVE_KEYS = {
+        VehicleRestoreDriveStartup.DRIVE_MODE,
+        VehicleRestoreDriveStartup.STEERING,
+        VehicleRestoreDriveStartup.PROPULSION,
+        VehicleRestoreDriveStartup.REGENERATION
+    };
+
+    /** The four drive integers of a Bundle in {@link #DRIVE_KEYS} order, absent ones marked. */
+    private static int[] driveValues(Bundle stock) {
+        int[] values = new int[DRIVE_KEYS.length];
+        for (int index = 0; index < DRIVE_KEYS.length; index++) {
+            values[index] =
+                    stock != null && stock.containsKey(DRIVE_KEYS[index])
+                            ? stock.getInt(DRIVE_KEYS[index], VehicleRestoreDriveProbe.ABSENT)
+                            : VehicleRestoreDriveProbe.ABSENT;
+        }
+        return values;
     }
 
     private void bindSelection(Class<?> page, Class<?> state) throws ReflectiveOperationException {
@@ -303,12 +374,32 @@ public final class VehicleRestoreDriveAgent implements Agent {
         }
     }
 
-    private boolean isGuest() {
+    /** The OEM account answer, or {@code null} when its interface refused. */
+    private Boolean guestState() {
         try {
             return guest.confirmed();
         } catch (ReflectiveOperationException failure) {
-            return false;
+            return null;
         }
+    }
+
+    private boolean isGuest() {
+        return Boolean.TRUE.equals(guestState());
+    }
+
+    /** The live OEM answers for one receiver of the power-frame handler. */
+    private Oem oem(final Method method, final Object receiver) {
+        return new Oem() {
+            @Override
+            public int acc() {
+                return readAcc(method, receiver);
+            }
+
+            @Override
+            public Boolean guest() {
+                return guestState();
+            }
+        };
     }
 
     private void install(Method target, HookMethod callback) {
