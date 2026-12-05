@@ -113,7 +113,7 @@ data class AgentEntrySpec(
     val id: String,
     val status: String,
     /** FQCN of the agent entrypoint (metadata `class`). */
-    val entryClassName: String,
+    val entryClassName: String?,
     val targets: List<String>,
     val applicabilityJson: String = "{}",
     val requiresArtifacts: List<String> = emptyList(),
@@ -158,6 +158,7 @@ object AgentMetadata {
             "native",
             "options",
             "order",
+            "platform",
             "startupPriority",
             "requiresArtifacts",
             "settingsTab",
@@ -365,6 +366,8 @@ object AgentMetadata {
         }
     }
 
+    fun qnxOnly(entry: Map<String, Any>): Boolean = entry["platform"] == "qnx"
+
     @Suppress("UNCHECKED_CAST")
     fun validate(
         entry: Map<String, Any>,
@@ -374,6 +377,13 @@ object AgentMetadata {
         "Unknown agent metadata fields ${entry.keys - allowedFields}: $source"
     }
     startupPriority(entry, source)
+    val qnxOnly = qnxOnly(entry)
+    require(!entry.containsKey("platform") || qnxOnly) { "Unsupported agent platform: $source" }
+    if (qnxOnly) {
+        require(entry.keys.none { it in setOf("class", "target", "native", "settingsTab", "requiresArtifacts") }) {
+            "QNX-only metadata cannot declare Android execution or resource fields: $source"
+        }
+    }
     nativeSource(entry, source)
     val id = entry.getValue("id") as String
     val status = entry.getValue("status") as String
@@ -415,6 +425,11 @@ object AgentMetadata {
             else -> error("Invalid activation type for $id: $source")
         }
     }
+    if (qnxOnly && status != "planned") {
+        require(activation == mapOf("type" to "checkbox", "default" to false)) {
+            "A QNX-only agent must use a checkbox that defaults to off: $source"
+        }
+    }
     disables(entry, source)
 
     // All five applicability axes are mandatory, non-empty, and use only known
@@ -446,13 +461,11 @@ object AgentMetadata {
             "\"$axis\": [$rendered]"
         }
 
-    val rawTarget = entry.getValue("target")
-    val targets =
-        when (rawTarget) {
-            is String -> listOf(rawTarget)
-            is List<*> -> rawTarget.map { it as String }
-            else -> error("target must be a string or array: $source")
-        }
+    val targets = if (qnxOnly) emptyList() else when (val rawTarget = entry.getValue("target")) {
+        is String -> listOf(rawTarget)
+        is List<*> -> rawTarget.map { it as String }
+        else -> error("target must be a string or array: $source")
+    }
     targets.forEach { process ->
         require(process.length <= 255 && (targetProcessPattern.matches(process) || (id == "launcher" && process == "system_server"))) {
             "Invalid target process '$process'; expected a lowercase Android package " +
@@ -479,8 +492,8 @@ object AgentMetadata {
             ?.map { it as String }
             .orEmpty()
     val settingsTab = settingsTab(entry, source)
-    val entryClassName = entry.getValue("class") as String
-    require(entryClassName.isNotEmpty()) { "Agent $id 'class' must be non-empty: $source" }
+    val entryClassName = if (qnxOnly) null else entry.getValue("class") as String
+    require(qnxOnly || !entryClassName.isNullOrEmpty()) { "Agent $id 'class' must be non-empty: $source" }
     return AgentEntrySpec(
         id = id,
         status = status,
@@ -506,6 +519,16 @@ fun validateAgentNaming(metadataFile: File, entry: Map<String, Any>) {
         id.split('-').joinToString("") { token ->
             token.substring(0, 1).uppercase() + token.substring(1)
         } + "Agent"
+    if (AgentMetadata.qnxOnly(entry)) {
+        require(metadataFile.name == "$canonicalName.json") {
+            "QNX agent $id metadata must be named $canonicalName.json: $metadataFile"
+        }
+        for (name in listOf("agent.json", "$canonicalName.md", "$canonicalName.ru.md")) {
+            require(metadataFile.resolveSibling(name).isFile) { "QNX agent $id is missing $name" }
+        }
+        NativeModuleDescriptors.validate(JsonSlurper().parse(metadataFile.resolveSibling("agent.json")), setOf(id))
+        return
+    }
     val entryClass = entry.getValue("class") as String
     require(entryClass.startsWith("ru.voboost.agents.")) {
         "Concrete agent $id must use the canonical ru.voboost.agents namespace: $entryClass"
@@ -542,12 +565,24 @@ fun validateAgentNaming(metadataFile: File, entry: Map<String, Any>) {
         }
 }
 
+val javaAgentMetadata = fileTree(agentMetadataDirectory) {
+    include("**/*Agent.json")
+    exclude("qnx/**", "**/*.test/**", "**/*.screenshots/**")
+}
+val qnxAgentMetadataDirectory = if (providers.gradleProperty("voboostAgentMetadataDirectory").isPresent) {
+    agentMetadataDirectory.resolve("qnx")
+} else {
+    file("src/main/cpp/agents")
+}
+val qnxAgentMetadata = fileTree(qnxAgentMetadataDirectory) { include("**/*Agent.json") }
+val agentMetadata = javaAgentMetadata + qnxAgentMetadata
+
 tasks.register("verifyStartupPriorityMetadata") {
     doLast {
-        val files = fileTree(agentMetadataDirectory) {
-            include("**/*Agent.json", "**/*Executor.json")
+        val files = (agentMetadata + fileTree(agentMetadataDirectory) {
+            include("**/*Executor.json")
             exclude("**/*.test/**", "**/*.screenshots/**")
-        }.files
+        }).files
         require(files.size == allMetadataAgents.size + allMetadataExecutors.size) {
             "Startup-priority inventory differs from the declared agent and executor metadata"
         }
@@ -572,17 +607,20 @@ tasks.register("verifyStartupPriorityMetadata") {
 }
 
 val allMetadataAgents: List<AgentEntrySpec> =
-    fileTree(agentMetadataDirectory) { include("**/*Agent.json"); exclude("**/*.test/**", "**/*.screenshots/**") }
-        .files
-        .sortedBy { it.relativeTo(projectDir).invariantSeparatorsPath }
+    agentMetadata.files
+        .sortedBy { it.invariantSeparatorsPath }
         .map { metadataFile ->
             val entry = parseAgentMetadata(metadataFile)
+            val native = metadataFile.toPath().startsWith(qnxAgentMetadataDirectory.toPath())
+            require(native == AgentMetadata.qnxOnly(entry)) { "Agent platform disagrees with its source directory: $metadataFile" }
             validateAgentNaming(metadataFile, entry)
             val spec = AgentMetadata.validate(entry, metadataFile.path)
             spec to ((entry.getValue("order") as Number).toInt())
         }
         .sortedWith(compareBy<Pair<AgentEntrySpec, Int>> { it.second }.thenBy { it.first.id })
         .map { it.first }
+        .also { agents -> require(agents.map { it.id }.distinct().size == agents.size) { "Duplicate agent id" } }
+val allAndroidAgents = allMetadataAgents.filter { it.entryClassName != null }
 // Executors (catalog kind "executor"): host-process components that are not
 // plan-gated and not user-visible. Metadata document name is the id-derived
 // canonical name plus "Executor", colocated with the entry class.
@@ -740,17 +778,20 @@ val productAgents: List<AgentEntrySpec> = allMetadataAgents.filter {
     it.id in stableAgentIds || (selectedAgentSet == "development" && it.id in developmentCandidateIds && it.status == "unstable")
 }
 
+val productAndroidAgents = productAgents.filter { it.entryClassName != null }
+val productQnxAgents = productAgents.filter { it.entryClassName == null }
+
 // Executors ship in every set: they are host capability, not a user toggle.
 val productExecutors: List<ExecutorEntrySpec> = allMetadataExecutors
 
 val productTargets: List<AgentTargetSpec> =
-    productAgents.flatMap { agent ->
+    productAndroidAgents.flatMap { agent ->
             agent.targets.map { process ->
                 AgentTargetSpec(
                     agent.id,
                     process,
                     AgentDexFile.name(agent.id),
-                    agent.entryClassName,
+                    requireNotNull(agent.entryClassName),
                 )
             }
         } +
@@ -776,8 +817,7 @@ require(productTargets.groupBy { it.fileName.lowercase(Locale.ROOT) }.values.all
  * classes never enter the bundle DEX (docs/developer/agent-development).
  */
 val excludedAgentClassPathPrefixes: List<String> =
-    fileTree(agentMetadataDirectory) { include("**/*Agent.json"); exclude("**/*.test/**", "**/*.screenshots/**") }
-        .files
+    javaAgentMetadata.files
         .map { metadataFile -> parseAgentMetadata(metadataFile) }
         .filter { metadata -> metadata.getValue("id") !in productAgents.map { it.id }.toSet() }
         .map { metadata ->
@@ -817,7 +857,7 @@ val rootClassOwnership: Map<String, Set<String>> =
     )
 
 run {
-    val metadataIds = (allMetadataAgents.map { it.id } + allMetadataExecutors.map { it.id }).toSet()
+    val metadataIds = (allAndroidAgents.map { it.id } + allMetadataExecutors.map { it.id }).toSet()
     sharedClassOwnership.forEach { (prefix, owners) ->
         require(owners.isNotEmpty()) {
             "Shared ownership edge must name at least one beta1 owner: $prefix"
@@ -836,9 +876,10 @@ run {
 run {
     val namespaceMarker = "ru/voboost/agents/"
     val concretePrefixes =
-        allMetadataAgents.associate { agent ->
-            val packagePath = agent.entryClassName.substringBeforeLast('.').replace('.', '/')
-            val classPrefix = agent.entryClassName.substringAfterLast('.').removeSuffix("Agent")
+        allAndroidAgents.associate { agent ->
+            val entryClass = requireNotNull(agent.entryClassName)
+            val packagePath = entryClass.substringBeforeLast('.').replace('.', '/')
+            val classPrefix = entryClass.substringAfterLast('.').removeSuffix("Agent")
             packagePath to classPrefix
         }
     val sharedPrefixes = sharedClassOwnership.keys.map { it.removeSuffix("/") }.toSet()
@@ -870,10 +911,10 @@ run {
                 }
             packagePath in sharedPrefixes -> {
                 val category = packagePath.substringAfterLast('/')
-                val owner = sharedClassOwnership["$packagePath/"]?.singleOrNull()?.let { id -> allMetadataAgents.single { it.id == id } }
-                val ownerSubject = owner?.entryClassName?.substringBeforeLast('.')?.substringBeforeLast('.')?.replace('.', '/')
-                val categoryPrefix = if (owner != null && ownerSubject != "ru/voboost/agents" && packagePath.startsWith("$ownerSubject/")) {
-                    owner.entryClassName.substringAfterLast('.').removeSuffix("Agent")
+                val entryClass = sharedClassOwnership["$packagePath/"]?.singleOrNull()?.let { id -> allAndroidAgents.single { it.id == id }.entryClassName }
+                val ownerSubject = entryClass?.substringBeforeLast('.')?.substringBeforeLast('.')?.replace('.', '/')
+                val categoryPrefix = if (entryClass != null && ownerSubject != "ru/voboost/agents" && packagePath.startsWith("$ownerSubject/")) {
+                    entryClass.substringAfterLast('.').removeSuffix("Agent")
                 } else category.substring(0, 1).uppercase() + category.substring(1)
                 require(fileName.startsWith(categoryPrefix)) {
                     "Shared category file must start with $categoryPrefix: $source"
@@ -2478,8 +2519,9 @@ abstract class GenerateAgentContractCatalogTask : DefaultTask() {
 }
 
 abstract class GenerateAgentRegistryTask : DefaultTask() {
-    @get:InputDirectory
-    abstract val metadataDirectory: DirectoryProperty
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val metadataFiles: ConfigurableFileCollection
 
     @get:OutputDirectory
     abstract val outputDirectory: DirectoryProperty
@@ -2494,9 +2536,7 @@ abstract class GenerateAgentRegistryTask : DefaultTask() {
     fun generate() {
         @Suppress("UNCHECKED_CAST")
         val entries =
-            metadataDirectory.get().asFile.walkTopDown()
-                .onEnter { !it.name.endsWith(".test") && !it.name.endsWith(".screenshots") }
-                .filter { it.isFile && it.name.endsWith("Agent.json") }
+            metadataFiles.files
                 .sortedBy { it.invariantSeparatorsPath }
                 .map { file -> JsonSlurper().parse(file) as Map<String, Any> }
                 .sortedBy { (it.getValue("order") as Number).toInt() }
@@ -2550,7 +2590,7 @@ abstract class GenerateAgentRegistryTask : DefaultTask() {
                 append("public final class GeneratedAgentRegistry {\n")
                 append("    private GeneratedAgentRegistry() {}\n\n")
                 append("    public static void registerAll() {\n")
-                entries.filter { it["id"] in selected }.forEach { entry ->
+                entries.filter { it["id"] in selected && !AgentMetadata.qnxOnly(it) }.forEach { entry ->
                     val id = entry.getValue("id") as String
                     val className = entry.getValue("class") as String
                     targets(entry.getValue("target")).forEach { target ->
@@ -2899,7 +2939,7 @@ val validateKeyboardLayoutMutations = tasks.register("validateKeyboardLayoutMuta
 val generatedAgentCatalog = layout.buildDirectory.dir("generated/sources/agentCatalog")
 val generatedTestAgentRegistry = layout.buildDirectory.dir("generated/sources/testAgentRegistry")
 val generateAgentRegistry = tasks.register<GenerateAgentRegistryTask>("generateAgentRegistry") {
-    metadataDirectory.set(agentMetadataDirectory)
+    metadataFiles.from(agentMetadata)
     outputDirectory.set(generatedAgentCatalog)
     testOutputDirectory.set(generatedTestAgentRegistry)
     selectedAgentIds.set(productAgents.map { it.id })
@@ -3238,6 +3278,8 @@ tasks.named<Test>("test") {
     inputs.file("src/i18n/ru/media-a11/completion-ledger.json")
     systemProperty("clusterNativeDirectory", file(providers.gradleProperty("clusterNativeDirectory").getOrElse("build/cluster/product")).absolutePath)
     dependsOn(androidTestRuntimeTypes)
+    systemProperty("voboost.test.russianClusterModule", providers.gradleProperty("i18nNativeModuleDirectory").isPresent)
+    systemProperty("voboost.test.pedestrianWarningClusterModule", providers.gradleProperty("pwNativeModuleDirectory").isPresent)
     // AgentManifestSchemaTest validates the generated agents.json contract, so
     // the manifest must exist when the test task runs. generateManifest itself
     // depends on buildDex (which depends on `classes`); the test task already
@@ -4469,9 +4511,9 @@ tasks.register<BuildSplitDexTask>("buildDex") {
     compileOnlyLibraries.from(qingganWidgetsApiJar.flatMap { it.archiveFile })
     d8.set(d8File)
     coreDexName.set("agent-common.dex")
-    val productModuleIds = productAgents.map { it.id } + productExecutors.map { it.id }
+    val productModuleIds = productAndroidAgents.map { it.id } + productExecutors.map { it.id }
     val productModuleEntries =
-        productAgents.map { it.entryClassName } + productExecutors.map { it.entryClassName }
+        productAndroidAgents.map { requireNotNull(it.entryClassName) } + productExecutors.map { it.entryClassName }
     agentIds.set(productModuleIds)
     agentDexNames.set(productModuleIds.map(AgentDexFile::name))
     agentEntryClasses.set(productModuleEntries)
@@ -4483,9 +4525,9 @@ tasks.register<BuildSplitDexTask>("buildDex") {
     // Ownership edges may name executors too (e.g. AgentEvents is owned by
     // settings, logs AND the ui-qinggan executor): the metadata id set and
     // the id→package pairing stay index-aligned across agents + executors.
-    allAgentIds.set(allMetadataAgents.map { it.id } + allMetadataExecutors.map { it.id })
+    allAgentIds.set(allAndroidAgents.map { it.id } + allMetadataExecutors.map { it.id })
     allAgentClassPackages.set(
-        (allMetadataAgents.map { it.entryClassName } + allMetadataExecutors.map { it.entryClassName })
+        (allAndroidAgents.map { requireNotNull(it.entryClassName) } + allMetadataExecutors.map { it.entryClassName })
             .map { it.replace('.', '/').substringBeforeLast('/') + "/" }
     )
     dexOutputDirectory.set(agentsDexDirProvider)
@@ -5608,7 +5650,7 @@ abstract class GenerateManifestTask : DefaultTask() {
                 .filter { it.getValue("status") != "planned" }
                 .filter { it.getValue("id").toString() in releaseAgentIds.get() }
         fun targets(metadata: Map<String, Any>): List<String> =
-            when (val raw = metadata.getValue("target")) {
+            if (AgentMetadata.qnxOnly(metadata)) emptyList() else when (val raw = metadata.getValue("target")) {
                 is String -> listOf(raw)
                 is List<*> -> raw.map(Any?::toString)
                 else -> error("Invalid target for ${metadata.getValue("id")}")
@@ -5621,7 +5663,8 @@ abstract class GenerateManifestTask : DefaultTask() {
                 .filter { it.getValue("id").toString() in executorIdSet }
         val expectedDexNames =
             setOf("agent-common.dex") +
-                selectedMetadata.map { metadata -> AgentDexFile.name(metadata.getValue("id").toString()) } +
+                selectedMetadata.filterNot(AgentMetadata::qnxOnly)
+                    .map { metadata -> AgentDexFile.name(metadata.getValue("id").toString()) } +
                 executorMetadata.map { metadata -> AgentDexFile.name(metadata.getValue("id").toString()) }
         val actualDexNames =
             dexDir.listFiles { file -> file.isFile && file.extension == "dex" }
@@ -5650,6 +5693,11 @@ abstract class GenerateManifestTask : DefaultTask() {
                 source["zh"]?.let { put("zh", it) }
             }
         }
+
+        val nativeDescriptors = NativeModuleDescriptors.validateAll(
+            nativeMetadataFiles.files.sortedBy { it.path }.map { JsonSlurper().parse(it) },
+            releaseAgentIds.get().toSet(),
+        ).associateBy { it.getValue("id") }
 
         @Suppress("UNCHECKED_CAST")
         val entries =
@@ -5722,8 +5770,11 @@ abstract class GenerateManifestTask : DefaultTask() {
                                 )
                             },
                     )
-                    val nativeRows = NativeModuleDescriptors.validateAll(nativeMetadataFiles.files.sortedBy { it.path }.map { JsonSlurper().parse(it) }, releaseAgentIds.get().toSet())
-                    nativeRows.singleOrNull { it.getValue("id") == id }?.let { descriptor ->
+                    val nativeDescriptor = nativeDescriptors[id]
+                    require(!AgentMetadata.qnxOnly(metadata) || nativeDescriptor != null) {
+                        "Selected QNX-only agent has no native module descriptor: $id"
+                    }
+                    nativeDescriptor?.let { descriptor ->
                         val candidates = nativeModuleFiles.files.filter { it.name == descriptor.getValue("file") }
                         require(candidates.size == 1) { "Native module artifact must be declared once: $id" }
                         val native = candidates.single()
@@ -5819,7 +5870,7 @@ abstract class GenerateManifestTask : DefaultTask() {
                         "sha256" to sha256(core),
                     ),
             )
-        if (selectedMetadata.any { it["id"] == "font-cyrillic" }) {
+        if (nativeDescriptors.isNotEmpty()) {
             val native = nativeDirectory.get().asFile.resolve("libvoboost-runtime-cluster.so")
             require(native.isFile && native.length() > 0) { "Native runtime artifact missing: $native" }
             root["clusterRuntime"] = linkedMapOf("file" to native.name, "size" to native.length(), "sha256" to sha256(native))
@@ -5959,6 +6010,12 @@ tasks.register<GenerateManifestTask>("generateManifest") {
         nativeModuleFiles.from(file(providers.gradleProperty("pwNativeModuleDirectory").get()).resolve("libagent-vehicle-drive-pedestrian-warning.so"))
         dependsOn("verifyPwNativeModuleLayout")
     }
+    val qnxIds = productQnxAgents.map { it.id }.toSet()
+    nativeMetadataFiles.from(qnxAgentMetadata.files.filter { parseAgentMetadata(it).getValue("id") in qnxIds }
+        .map { it.resolveSibling("agent.json") })
+    nativeModuleFiles.from(clusterNativeDirectory.map { directory ->
+        productQnxAgents.map { directory.file("libagent-${it.id}.so") }
+    })
     agentIds.set(productAgents.map { it.id })
     releaseAgentIds.set(productAgents.map { a -> a.id })
     agentTargets.set(productAgents.map { it.targets.joinToString("\u001f") })
@@ -6254,6 +6311,32 @@ abstract class VerifyAgentBundleManifestContractTask : DefaultTask() {
         require(QnxJavaArguments.parse("""["--output","/path with spaces/build"]""") == listOf("--output", "/path with spaces/build"))
         listOf("{}", "[]", "[1]", "[true]", "[null]", "[[]]").forEach { require(runCatching { QnxJavaArguments.parse(it) }.isFailure) }
         val nativeDescriptor = mapOf("id" to "i18n-ru", "domain" to "cluster", "platform" to "qnx", "processes" to listOf("gauge", "point", "light"), "entryAbi" to "voboost-agent3-v1", "entry" to "vbc_native_agent_v3", "file" to "libagent-i18n-ru.so")
+        val qnxOnly = mapOf(
+            "id" to "cluster-fixture",
+            "platform" to "qnx",
+            "status" to "unstable",
+            "activation" to mapOf("type" to "checkbox", "default" to false),
+            "category" to "interface",
+            "order" to 900,
+            "startupPriority" to "applications",
+            "title" to mapOf("en" to "Cluster fixture", "ru" to "Проверка приборки"),
+            "description" to mapOf("en" to "Exercises the cluster catalog.", "ru" to "Проверяет каталог приборки."),
+            "applicability" to linkedMapOf(
+                "chip" to listOf("8155"), "vehicle" to listOf("free"), "android" to listOf(9),
+                "powertrain" to listOf("ev", "hybrid"), "market" to listOf("china"),
+            ),
+        )
+        val spec = AgentMetadata.validate(qnxOnly, "QNX-only checkbox fixture")
+        require(spec.targets.isEmpty() && spec.entryClassName == null) {
+            "QNX-only agents have no Android process targets or entry class"
+        }
+        for ((field, value) in listOf(
+            "target" to "com.example.target",
+            "class" to "ru.voboost.agents.UnexpectedAgent",
+            "activation" to mapOf("type" to "checkbox", "default" to true),
+        )) {
+            require(runCatching { AgentMetadata.validate(qnxOnly + (field to value), "invalid QNX-only $field") }.isFailure)
+        }
         val validatedNative = NativeModuleDescriptors.validate(nativeDescriptor, setOf("i18n-ru"))
         require(validatedNative.getValue("file") == "libagent-i18n-ru.so")
         val nativeTargetRows = NativeModuleDescriptors.targetRows(validatedNative, "libagent-i18n-ru.so", 42L, "a".repeat(64))
@@ -6335,6 +6418,9 @@ abstract class VerifyAgentBundleManifestContractTask : DefaultTask() {
         require(AgentBundleManifest.dexFiles(mixed) == shared)
         require(AgentBundleManifest.nativeFiles(mixed).keys == setOf("libvoboost-runtime-cluster.so", "libagent-font-cyrillic.so"))
         val multiNative = manifest(listOf(agent("i18n-ru", nativeTargetRows))) + ("clusterRuntime" to runtime)
+        require(AgentBundleManifest.dexFiles(multiNative).keys == setOf("agent-common.dex")) {
+            "A QNX-only owner must not add an Android DEX"
+        }
         require(AgentBundleManifest.nativeFiles(multiNative) == mapOf("libvoboost-runtime-cluster.so" to (84L to "d".repeat(64)), "libagent-i18n-ru.so" to (42L to "a".repeat(64)))) { "Several process targets must package one native module artifact" }
 
         fun rejectedRoot(label: String, root: Map<String, Any>) {

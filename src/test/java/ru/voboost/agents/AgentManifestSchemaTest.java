@@ -9,7 +9,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.MessageDigest;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 import org.json.JSONArray;
@@ -58,15 +60,16 @@ class AgentManifestSchemaTest {
         assertArtifact(core);
 
         Set<String> ids = new HashSet<>();
-        Set<String> catalogIds = new HashSet<>();
+        Set<String> androidIds = new HashSet<>();
+        Set<String> qnxOnlyIds = new HashSet<>();
         Set<String> files = new HashSet<>();
+        Map<String, Set<String>> clusterProcesses = new HashMap<>();
         JSONArray agents = document.getJSONArray("agents");
         for (int index = 0; index < agents.length(); index++) {
             JSONObject agent = agents.getJSONObject(index);
             String id = agent.getString("id");
             assertTrue(ids.add(id), "duplicate logical agent " + id);
             boolean executor = "executor".equals(agent.optString("kind"));
-            if (!executor) catalogIds.add(id);
             assertFalse(agent.has("file"), id + " file must be target-level");
             assertFalse(agent.has("entryClass"), id + " entryClass must be target-level");
             assertFalse(agent.has("requiresArtifacts"), id + " must not require a resource APK");
@@ -74,16 +77,21 @@ class AgentManifestSchemaTest {
             assertTrue(targets.length() > 0, id);
             Set<String> processes = new HashSet<>();
             String moduleFile = "agent-" + id + ".dex";
-            assertTrue(files.add(moduleFile), "duplicate logical module DEX " + moduleFile);
             for (int targetIndex = 0; targetIndex < targets.length(); targetIndex++) {
                 JSONObject target = targets.getJSONObject(targetIndex);
                 if ("qnx".equals(target.getString("platform"))) {
-                    assertEquals("font-cyrillic", id);
                     assertEquals("cluster", target.getString("domain"));
                     assertEquals("voboost-agent3-v1", target.getString("entryAbi"));
-                    assertEquals("gauge", target.getString("process"));
+                    assertEquals("libagent-" + id + ".so", target.getString("file"));
                     assertFalse(target.has("entryClass"));
-                    assertArtifact(target);
+                    assertFalse(target.getBoolean("boot"));
+                    assertTrue(target.getLong("size") > 0, id);
+                    assertTrue(
+                            clusterProcesses
+                                    .computeIfAbsent(id, unused -> new HashSet<>())
+                                    .add(target.getString("process")),
+                            "duplicate Cluster process for " + id);
+                    if ("font-cyrillic".equals(id)) assertArtifact(target);
                     continue;
                 }
                 assertEquals("android", target.getString("domain"));
@@ -112,10 +120,42 @@ class AgentManifestSchemaTest {
                 assertEquals(moduleFile, file, id + " targets must share one logical module DEX");
                 assertArtifact(target);
             }
+            if (processes.isEmpty()) {
+                assertFalse(executor, id);
+                assertTrue(qnxOnlyIds.add(id));
+                assertFalse(Files.exists(Paths.get("build/agents-dex").resolve(moduleFile)), id);
+            } else {
+                assertTrue(files.add(moduleFile), "duplicate logical module DEX " + moduleFile);
+                if (!executor) androidIds.add(id);
+            }
             if (!executor) assertEquals(AgentRegistry.processesFor(id), processes, id);
         }
-        assertEquals(AgentRegistry.ids().size(), catalogIds.size());
-        assertEquals(AgentRegistry.ids(), catalogIds);
+        assertEquals(AgentRegistry.ids(), androidIds);
+
+        Map<String, Set<String>> expectedClusterProcesses = new HashMap<>();
+        expectedClusterProcesses.put("font-cyrillic", Set.of("gauge"));
+        if (Boolean.getBoolean("voboost.test.russianClusterModule")) {
+            expectedClusterProcesses.put("i18n-ru", Set.of("gauge", "point", "light"));
+        }
+        if (Boolean.getBoolean("voboost.test.pedestrianWarningClusterModule")) {
+            expectedClusterProcesses.put("vehicle-drive-pedestrian-warning", Set.of("light"));
+        }
+        try (java.util.stream.Stream<Path> sources = Files.walk(Paths.get("src/main/cpp/agents"))) {
+            for (Path path :
+                    sources.filter(p -> p.getFileName().toString().equals("agent.json")).toList()) {
+                JSONObject descriptor = new JSONObject(Files.readString(path));
+                String id = descriptor.getString("id");
+                if (qnxOnlyIds.contains(id)) {
+                    Set<String> processes = new HashSet<>();
+                    JSONArray rows = descriptor.getJSONArray("processes");
+                    for (int index = 0; index < rows.length(); index++) {
+                        processes.add(rows.getString(index));
+                    }
+                    expectedClusterProcesses.put(id, processes);
+                }
+            }
+        }
+        assertEquals(expectedClusterProcesses, clusterProcesses);
     }
 
     @Test

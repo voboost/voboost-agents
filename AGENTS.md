@@ -7,7 +7,7 @@
 
 - Production Java lives in `src/main/java/ru/voboost/agents`, `src/main/java/ru/voboost/reflect`, and `src/main/java/ru/voboost/ui`. Agent unit tests are colocated in `Agent.test/`, use `*TestUnit.java`, and retain the production package; existing shared and unmigrated tests remain in `src/test/java`.
 - Keep subject-oriented Java packages. Do not introduce source roots named `hosts` or `features`.
-- The root Java project builds `agent-common.dex` and one canonical `agent-<id>.dex` per logical agent or executor. All target rows of that module share its exact file, size, SHA-256, and entry class; preserve each target process, boot policy, and applicability.
+- The root Java project builds `agent-common.dex` and one canonical `agent-<id>.dex` per logical module with Android targets. Those targets share its exact file, size, SHA-256, and entry class. QNX-only agents keep their logical metadata and native descriptor together in `src/main/cpp/agents` and ship only a native module.
 - `stubs/` owns compile-only OEM APIs and Android fixture applications. Stubs never enter production DEX or the release catalog.
 - Settings has one process-local surface host and one contribution registry. Contributions do not hook the OEM menu independently.
 - OEM UI discovery is structural and symbolic. Reject missing or ambiguous capabilities without partial mutation.

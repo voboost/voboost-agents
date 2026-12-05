@@ -42,8 +42,7 @@ class AgentRegistryTest {
     void registryContainsReleaseProfileAgentsAndNoPlannedAgents() throws Exception {
         // The resident roster is dictated by release-profile.json (the source of
         // truth), not hardcoded: the default release registry ships exactly the
-        // profile's stableAgents (unstableAgents ship only with the explicit
-        // development set) and no planned metadata id may ever resolve.
+        // profile's stable Java agents. A planned metadata ID must remain unavailable.
         JSONObject profile =
                 new JSONObject(
                         new String(
@@ -53,6 +52,7 @@ class AgentRegistryTest {
         for (int index = 0; index < profile.getJSONArray("stableAgents").length(); index++) {
             profileIds.add(profile.getJSONArray("stableAgents").getString(index));
         }
+        profileIds.retainAll(metadataIdsWithStatus("stable"));
         assertEquals(profileIds, AgentRegistry.ids());
         Set<String> plannedIds = metadataIdsWithStatus("planned");
         for (String plannedId : plannedIds) {
