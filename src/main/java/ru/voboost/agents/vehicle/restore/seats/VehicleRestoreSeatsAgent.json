@@ -1,0 +1,46 @@
+{
+    "id": "vehicle-restore-seats",
+    "startupPriority": "vehicle",
+    "category": "vehicle",
+    "status": "unstable",
+    "order": 33,
+    "class": "ru.voboost.agents.vehicle.restore.seats.VehicleRestoreSeatsAgent",
+    "target": [
+        "com.qinggan.app.vehicle"
+    ],
+    "activation": {
+        "type": "checkbox",
+        "default": false
+    },
+    "title": {
+        "en": "Remember seat and mirrors",
+        "ru": "Запоминать сиденье и зеркала",
+        "zh": "记住座椅和后视镜位置"
+    },
+    "description": {
+        "en": "Lets a guest save the driver's seat and both mirrors in the vehicle's Driving memory slot.",
+        "ru": "Позволяет гостю сохранить положение водительского сиденья и обоих зеркал в штатный слот Driving.",
+        "zh": "允许访客将驾驶座椅和两侧后视镜的位置保存到车辆的驾驶记忆位置。"
+    },
+    "applicability": {
+        "chip": [
+            "8155",
+            "nxp"
+        ],
+        "vehicle": [
+            "free"
+        ],
+        "android": [
+            9,
+            11
+        ],
+        "powertrain": [
+            "ev",
+            "hybrid"
+        ],
+        "market": [
+            "china",
+            "global"
+        ]
+    }
+}

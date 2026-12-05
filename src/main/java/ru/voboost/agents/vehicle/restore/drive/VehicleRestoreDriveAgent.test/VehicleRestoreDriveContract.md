@@ -1,0 +1,3 @@
+# Guest drive mode
+
+A guest selection is persisted after a fresh matching vehicle feedback value. The Android daemon is the only durable owner. The startup interceptor works inside the probed OEM power-frame handler, before the original first bundle is submitted. It leaves every energy-mode command untouched. Logged-in profiles, unknown identity, unsupported presets and unavailable state retain OEM behavior. The A11 mode publication and linked ambient color use the restored value in the same scope. No later correction is sent by the agent. Unit tests run the stock command order for A9/NXP, A9/8155 and A11. Live admission must prove the hook is installed and the snapshot loaded before the first command at cold startup.

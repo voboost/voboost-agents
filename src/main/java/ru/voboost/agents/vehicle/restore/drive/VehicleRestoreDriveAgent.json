@@ -1,0 +1,33 @@
+{
+    "id": "vehicle-restore-drive",
+    "startupPriority": "vehicle",
+    "category": "vehicle",
+    "status": "unstable",
+    "order": 32,
+    "class": "ru.voboost.agents.vehicle.restore.drive.VehicleRestoreDriveAgent",
+    "target": [
+        "com.qinggan.canbus.service",
+        "com.qinggan.app.vehiclesetting"
+    ],
+    "activation": {
+        "type": "checkbox",
+        "default": false
+    },
+    "title": {
+        "en": "Remember drive mode",
+        "ru": "Запоминать режим вождения",
+        "zh": "记住驾驶模式"
+    },
+    "description": {
+        "en": "Restores your saved Eco, Comfort or Sport mode when the vehicle starts in guest mode.",
+        "ru": "Восстанавливает сохранённый режим Eco, Comfort или Sport при запуске машины без аккаунта.",
+        "zh": "以访客身份启动车辆时恢复已保存的经济、舒适或运动模式。"
+    },
+    "applicability": {
+        "chip": ["8155", "nxp"],
+        "vehicle": ["free"],
+        "android": [9, 11],
+        "powertrain": ["ev", "hybrid"],
+        "market": ["china", "global"]
+    }
+}
