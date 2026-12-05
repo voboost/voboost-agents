@@ -5,4 +5,5 @@ build/
 local.properties
 __pycache__/
 *.pyc
+*.orig
 .DS_Store
