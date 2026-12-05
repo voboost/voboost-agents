@@ -86,6 +86,9 @@ public final class AgentCanCommandsSession implements AgentInputObserver.Input {
     private String ownerSession, bootId, lastFailure, handledGrant;
     private AgentCanCommands.Identity active;
     private AgentCanCommands.Result terminal;
+    // P11: bounded probes of the command-transport session.
+    private long readyLoggedEpoch;
+    private final AgentProbeCadence absentProbe = new AgentProbeCadence(1, 2_000_000_000L);
 
     public AgentCanCommandsSession(
             final AgentContext context,
@@ -94,7 +97,7 @@ public final class AgentCanCommandsSession implements AgentInputObserver.Input {
         this(
                 context.agentId(),
                 android.os.Process.myPid(),
-                new BoundTarget(context.scheduler(), binding, states),
+                new BoundTarget(context.agentId(), context.scheduler(), binding, states),
                 new Worker() {
                     @Override
                     public AgentScheduler.Task start(Runnable work) {
@@ -200,7 +203,19 @@ public final class AgentCanCommandsSession implements AgentInputObserver.Input {
         }
         if (!registered) {
             Object observed = target.current();
-            if (observed == null) return;
+            if (observed == null) {
+                // P11: the OEM component is not discovered yet; at most one record per 2 s.
+                if (absentProbe.admit(System.nanoTime()))
+                    AgentDiagnostics.debug(
+                            source,
+                            "can.transport",
+                            "target-absent",
+                            "epoch",
+                            epoch,
+                            "observedAtBootMs",
+                            AgentDiagnostics.bootTimeMs());
+                return;
+            }
             // Shared OEM receiver, not a helper-class static: generations wait for the same
             // actual invocation to finish without making the UI stop callback wait.
             synchronized (observed) {
@@ -210,6 +225,18 @@ public final class AgentCanCommandsSession implements AgentInputObserver.Input {
                 if (readyAttempt == 0 || now - readyAttempt >= 500_000_000L) {
                     channel.ready(source, true);
                     readyAttempt = now;
+                    // P11: the first readiness announcement of a pipe epoch is one fact.
+                    if (readyLoggedEpoch != epoch) {
+                        readyLoggedEpoch = epoch;
+                        AgentDiagnostics.info(
+                                source,
+                                "can.transport",
+                                "ready-sent",
+                                "epoch",
+                                epoch,
+                                "observedAtBootMs",
+                                AgentDiagnostics.bootTimeMs());
+                    }
                 }
             }
         }
@@ -478,17 +505,31 @@ public final class AgentCanCommandsSession implements AgentInputObserver.Input {
     }
 
     static final class BoundTarget implements Target {
+        private static final int NULL_RECORDS = 5;
+        private static final long NULL_INTERVAL_NS = 2_000_000_000L;
+        private final String source;
         private final AgentScheduler scheduler;
         private final AgentContractBinding binding;
         private final Map<String, State> states;
         private final Method setter, getter, currentThread, accGetter;
         private final Field services, component;
         private final Class<?> serviceType;
+        // P11: an OEM read outside the reportable range; five at once, then one per 2 s.
+        private final AgentProbeCadence nullProbe =
+                new AgentProbeCadence(NULL_RECORDS, NULL_INTERVAL_NS);
 
         BoundTarget(
-                AgentScheduler scheduler, AgentContractBinding binding, Map<String, State> states) {
-            if (scheduler == null || binding == null || states == null || states.isEmpty())
+                String source,
+                AgentScheduler scheduler,
+                AgentContractBinding binding,
+                Map<String, State> states) {
+            if (source == null
+                    || scheduler == null
+                    || binding == null
+                    || states == null
+                    || states.isEmpty())
                 throw new IllegalArgumentException("can-command-capability-required");
+            this.source = source;
             this.scheduler = scheduler;
             this.binding = binding;
             this.states = Collections.unmodifiableMap(new LinkedHashMap<>(states));
@@ -555,13 +596,36 @@ public final class AgentCanCommandsSession implements AgentInputObserver.Input {
         public Observation observe(Object actual) throws Throwable {
             long sampled = AgentDiagnostics.bootTimeMs();
             int acc = (Integer) accGetter.invoke(actual);
-            if (acc < 0 || acc > 2 || states.size() != 1) return null;
+            if (acc < 0 || acc > 2 || states.size() != 1) {
+                observeNull(acc, -1, acc < 0 || acc > 2 ? "acc-range" : "states");
+                return null;
+            }
             Map.Entry<String, State> state = states.entrySet().iterator().next();
             Object symbol = binding.field(state.getValue().binding).get(null);
             int value = (Integer) getter.invoke(actual, symbol);
             int maximum = "IVI_SOC_MODESET".equals(state.getKey()) ? 7 : 2;
-            if (value < 1 || value > maximum) return null;
+            if (value < 1 || value > maximum) {
+                observeNull(acc, value, "value-range");
+                return null;
+            }
             return new Observation(acc, state.getKey(), value, sampled);
+        }
+
+        /** P11: what the OEM read returned outside the reportable range, never its text. */
+        private void observeNull(int acc, int value, String reason) {
+            if (!nullProbe.admit(System.nanoTime())) return;
+            AgentDiagnostics.debug(
+                    source,
+                    "can.transport",
+                    "observe-null",
+                    "reason",
+                    reason,
+                    "acc",
+                    acc,
+                    "value",
+                    value,
+                    "observedAtBootMs",
+                    AgentDiagnostics.bootTimeMs());
         }
 
         @Override
