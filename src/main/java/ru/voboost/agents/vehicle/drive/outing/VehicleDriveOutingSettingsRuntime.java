@@ -38,6 +38,7 @@ public final class VehicleDriveOutingSettingsRuntime implements AgentAsync {
     private static final String AGENT_ID = VehicleDriveOutingAgent.AGENT_ID;
 
     private final Object lifecycleLock = new Object();
+    private final Object publicationLock = new Object();
     private final AgentCallbackFence editorGate = new AgentCallbackFence();
     private final AgentCallbackFence configGate = new AgentCallbackFence();
     private AgentContext context;
@@ -189,8 +190,6 @@ public final class VehicleDriveOutingSettingsRuntime implements AgentAsync {
      * drafts of a republishing user stay inside the publication's own editor state).
      */
     private void republishConfirmedPolicy() {
-        final AgentContext ctx;
-        final VehicleDriveOutingPolicyConfig current;
         AgentCallbackFence.Ticket ticket = editorGate.enter();
         if (ticket == null) {
             // Stop closed the admission before this confirmed change
@@ -198,37 +197,35 @@ public final class VehicleDriveOutingSettingsRuntime implements AgentAsync {
             return;
         }
         try {
-            synchronized (lifecycleLock) {
-                if (!running || stopped || context == null) {
-                    return;
+            Registration retired;
+            synchronized (publicationLock) {
+                final AgentContext ctx;
+                final VehicleDriveOutingPolicyConfig current;
+                synchronized (lifecycleLock) {
+                    if (!running || stopped || context == null) return;
+                    ctx = context;
+                    current = policy;
                 }
-                ctx = context;
-                current = policy;
-            }
-            Registration previous;
-            synchronized (lifecycleLock) {
-                previous = uiPublication;
-            }
-            try {
-                final Registration created =
+                Registration created =
                         VehicleDriveOutingUiPublication.publish(
                                 ctx.ui(), current, mutations, mutationActive());
                 synchronized (lifecycleLock) {
                     if (running && !stopped) {
+                        retired = uiPublication;
                         uiPublication = created;
-                        if (previous != null) previous.close();
                     } else {
-                        created.close();
+                        retired = created;
                     }
                 }
-            } catch (Throwable failure) {
-                AgentDiagnostics.error(
-                        AGENT_ID,
-                        "outing.ui.publish",
-                        "failed",
-                        "exception",
-                        AgentDiagnostics.failureClass(failure));
             }
+            if (retired != null) retired.close();
+        } catch (Throwable failure) {
+            AgentDiagnostics.error(
+                    AGENT_ID,
+                    "outing.ui.publish",
+                    "failed",
+                    "exception",
+                    AgentDiagnostics.failureClass(failure));
         } finally {
             ticket.close();
         }
