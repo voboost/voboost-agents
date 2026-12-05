@@ -52,28 +52,31 @@ public class VehicleDriveForcedEvIntentSessionTestUnit {
     }
 
     public static final int FORCE = 5;
-    public static boolean family() { return true; }
+
+    public static boolean family() {
+        return true;
+    }
+
     public static final class Drawer {
         public int mState = 4;
         int sent;
+
         public void hold(boolean show) {}
-        public boolean write(Object state, int value) { sent = value; return true; }
+
+        public boolean write(Object state, int value) {
+            sent = value;
+            return true;
+        }
     }
 
     @Test
     void cycleRewritesBeforeOriginalAndExplicitOffWins() throws Throwable {
         bridge();
         AgentInputHookFixture fixture = new AgentInputHookFixture();
-        Map<String, Object> handles = new LinkedHashMap<>();
-        handles.put("intent-click", Drawer.class.getMethod("hold", boolean.class));
-        handles.put("intent-drawer-state", Drawer.class.getField("mState"));
-        handles.put("intent-drawer-family", getClass().getMethod("family"));
-        handles.put("intent-force-value", getClass().getField("FORCE"));
-        handles.put("intent-state", getClass().getField("STATE"));
         Method write = Drawer.class.getMethod("write", Object.class, int.class);
-        handles.put("intent-cycle-write", write);
-        AgentContractBinding binding = AgentContractBindingFixtures.binding(handles);
-        VehicleDriveForcedEvIntentSession session = new VehicleDriveForcedEvIntentSession(fixture.context(SOURCE), binding);
+        AgentContractBinding binding = drawerBinding();
+        VehicleDriveForcedEvIntentSession session =
+                new VehicleDriveForcedEvIntentSession(fixture.context(SOURCE), binding);
         session.install();
         Drawer drawer = new Drawer();
         session.confirmed(new AgentConfig(new org.json.JSONObject().put("intent", "on"), true));
@@ -84,17 +87,103 @@ public class VehicleDriveForcedEvIntentSessionTestUnit {
         fixture.invoke(write, drawer, STATE, 3);
         assertEquals(3, drawer.sent);
         drawer.mState = 5;
+        fixture.invoke(Drawer.class.getMethod("hold", boolean.class), drawer, false);
+        fixture.invoke(write, drawer, STATE, 2);
+        assertEquals(5, drawer.sent, "ordinary cycling must preserve saved ON");
         fixture.invoke(Drawer.class.getMethod("hold", boolean.class), drawer, true);
         fixture.invoke(write, drawer, STATE, 2);
         assertEquals(2, drawer.sent, "pending explicit OFF must win before acknowledgement");
-        for (String intent : new String[]{"off", "observe"}) {
-            session.confirmed(new AgentConfig(new org.json.JSONObject().put("intent", intent), true));
+        for (String intent : new String[] {"off", "observe"}) {
+            session.confirmed(
+                    new AgentConfig(new org.json.JSONObject().put("intent", intent), true));
             fixture.invoke(write, drawer, STATE, 2);
             assertEquals(2, drawer.sent);
         }
         session.close();
         assertTrue(fixture.hooks.isEmpty());
         binding.close();
+    }
+
+    @Test
+    void rejectedDrawerOffBlocksCycleUntilNewSavedOnOrRebind() throws Throwable {
+        bridge();
+        AgentInputHookFixture fixture = new AgentInputHookFixture();
+        Drawer drawer = new Drawer();
+        drawer.mState = 5;
+        Method write = Drawer.class.getMethod("write", Object.class, int.class);
+        Method hold = Drawer.class.getMethod("hold", boolean.class);
+        AgentConfig savedOn = config("on");
+        AgentContractBinding binding = drawerBinding();
+        try (VehicleDriveForcedEvIntentSession session =
+                new VehicleDriveForcedEvIntentSession(fixture.context(SOURCE), binding)) {
+            session.install();
+            session.confirmed(savedOn);
+            fixture.invoke(write, drawer, STATE, 2);
+            assertEquals(5, drawer.sent);
+
+            accepted = false;
+            fixture.invoke(hold, drawer, true);
+            assertTrue(captured.isEmpty());
+            fixture.invoke(write, drawer, STATE, 2);
+            assertEquals(2, drawer.sent, "rejected explicit OFF must prevent restoration");
+
+            session.confirmed(config("on"));
+            fixture.invoke(write, drawer, STATE, 2);
+            assertEquals(2, drawer.sent, "a repeated saved ON can come from an unrelated update");
+
+            session.confirmed(config("off"));
+            fixture.invoke(write, drawer, STATE, 2);
+            assertEquals(2, drawer.sent);
+            session.confirmed(config("on"));
+            fixture.invoke(write, drawer, STATE, 2);
+            assertEquals(5, drawer.sent, "a transition to a new saved ON permits restoration");
+
+            fixture.invoke(hold, drawer, true);
+            fixture.invoke(write, drawer, STATE, 2);
+            assertEquals(2, drawer.sent);
+        } finally {
+            binding.close();
+        }
+        AgentContractBinding rebound = drawerBinding();
+        try (VehicleDriveForcedEvIntentSession replacement =
+                new VehicleDriveForcedEvIntentSession(fixture.context(SOURCE), rebound)) {
+            replacement.install();
+            replacement.confirmed(savedOn);
+            fixture.invoke(write, drawer, STATE, 2);
+            assertEquals(5, drawer.sent, "a fresh binding uses its own saved configuration");
+        } finally {
+            rebound.close();
+        }
+    }
+
+    private static AgentConfig config(String intent) {
+        return new AgentConfig(new org.json.JSONObject().put("intent", intent), true);
+    }
+
+    private AgentContractBinding drawerBinding() throws Exception {
+        Map<String, Object> handles = new LinkedHashMap<>();
+        handles.put("intent-click", Drawer.class.getMethod("hold", boolean.class));
+        handles.put("intent-drawer-state", Drawer.class.getField("mState"));
+        handles.put("intent-drawer-family", getClass().getMethod("family"));
+        handles.put("intent-force-value", getClass().getField("FORCE"));
+        handles.put("intent-state", getClass().getField("STATE"));
+        handles.put("intent-cycle-write", Drawer.class.getMethod("write", Object.class, int.class));
+        return AgentContractBindingFixtures.binding(handles);
+    }
+
+    @Test
+    void profileSavePreservesActualForcedModeOnlyWhileEnabled() {
+        assertEquals(5, VehicleDriveForcedEvMemory.savedMode(2, 5, true));
+        assertEquals(2, VehicleDriveForcedEvMemory.savedMode(2, 5, false));
+        assertEquals(2, VehicleDriveForcedEvMemory.savedMode(2, 2, true));
+        assertEquals(4, VehicleDriveForcedEvMemory.savedMode(4, 5, true));
+    }
+
+    @Test
+    void firstProfilePacketProjectsElectricOnlyForSavedOn() {
+        assertEquals(5, VehicleDriveForcedEvMemory.outgoingMode(2, true));
+        assertEquals(2, VehicleDriveForcedEvMemory.outgoingMode(2, false));
+        assertEquals(4, VehicleDriveForcedEvMemory.outgoingMode(4, true));
     }
 
     @AfterEach

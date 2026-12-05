@@ -18,6 +18,10 @@ public final class AgentContractBindingFixtures {
      * structural check. The caller owns closing the returned binding.
      */
     public static AgentContractBinding binding(Map<String, Object> handles) {
+        return binding("synthetic", handles);
+    }
+
+    public static AgentContractBinding binding(String id, Map<String, Object> handles) {
         List<AgentContractDefinition.BindingDefinition> definitions = new ArrayList<>();
         for (Map.Entry<String, Object> entry : handles.entrySet()) {
             Object handle = entry.getValue();
@@ -42,7 +46,7 @@ public final class AgentContractBindingFixtures {
         AgentContractDefinition definition =
                 new AgentContractDefinition(
                         "synthetic-test",
-                        "synthetic",
+                        id,
                         new AgentContractDefinition.MatchNode(
                                 AgentContractDefinition.MatchKind.CLASS,
                                 new AgentContractDefinition.MatchNode[0],

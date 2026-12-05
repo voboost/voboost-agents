@@ -28,8 +28,10 @@ final class VehicleDriveForcedEvIntentSession
     private HookHandle clickHook;
     private HookHandle publishHook;
     private HookHandle cycleHook;
+    private VehicleDriveForcedEvMemory memory;
     private String confirmed;
     private String pending;
+    private boolean localOff;
     private boolean closed;
 
     VehicleDriveForcedEvIntentSession(AgentContext context, AgentContractBinding binding) {
@@ -59,6 +61,30 @@ final class VehicleDriveForcedEvIntentSession
             electric.install();
         }
         final Object state = binding.field("intent-state").get(null);
+        if ("free-ui-intent-v1".equals(binding.id())) {
+            memory = new VehicleDriveForcedEvMemory();
+            try {
+                memory.install(
+                        context,
+                        state,
+                        new java.util.function.BooleanSupplier() {
+                            @Override
+                            public boolean getAsBoolean() {
+                                return active();
+                            }
+                        },
+                        new java.util.function.BooleanSupplier() {
+                            @Override
+                            public boolean getAsBoolean() {
+                                return restoreForcedEv();
+                            }
+                        });
+            } catch (ReflectiveOperationException | RuntimeException unavailable) {
+                memory.close();
+                memory = null;
+                AgentDiagnostics.error(AGENT_ID, "profile.hook", "unavailable");
+            }
+        }
         // Free uses the verified OEM Electric constant; Dreamer's separate
         // Forced-EV switch has the source-proven boolean domain 0/1.
         final int off =
@@ -154,26 +180,50 @@ final class VehicleDriveForcedEvIntentSession
                                 });
         if (!clickHook.installed()) throw new IllegalStateException("forced-ev-drawer-off-hook");
         final Object state = binding.field("intent-state").get(null);
-        cycleHook = context.hooker().hook(binding.method("intent-cycle-write"), new HookMethod() {
-            @Override
-            protected void before(HookParam parameter) {
-                synchronized (VehicleDriveForcedEvIntentSession.this) {
-                    Object[] args = parameter.args();
-                    if (!closed && ON.equals(confirmed) && !OFF.equals(pending)
-                            && args.length == 3 && args[1] == state
-                            && Integer.valueOf(2).equals(args[2])) {
-                        args[2] = forced;
-                    }
-                }
-            }
-        });
+        cycleHook =
+                context.hooker()
+                        .hook(
+                                binding.method("intent-cycle-write"),
+                                new HookMethod() {
+                                    @Override
+                                    protected void before(HookParam parameter) {
+                                        synchronized (VehicleDriveForcedEvIntentSession.this) {
+                                            Object[] args = parameter.args();
+                                            if (args.length != 3
+                                                    || args[1] != state
+                                                    || !Integer.valueOf(2).equals(args[2])) return;
+                                            boolean rewrite = restoreForcedEv();
+                                            if (rewrite) args[2] = forced;
+                                            AgentDiagnostics.debug(
+                                                    AGENT_ID,
+                                                    "drawer.electric-command",
+                                                    rewrite ? "rewritten" : "unchanged",
+                                                    "savedIntent",
+                                                    confirmed,
+                                                    "localOff",
+                                                    localOff);
+                                        }
+                                    }
+                                });
         if (!cycleHook.installed()) throw new IllegalStateException("forced-ev-cycle-hook");
         // ON opens the OEM disclaimer in VehicleSetting. Its existing confirmed
         // notify_force_ev_open observer is the sole ON input authority.
     }
 
+    private synchronized boolean active() {
+        return !closed;
+    }
+
+    private synchronized boolean restoreForcedEv() {
+        return !closed && ON.equals(confirmed) && !localOff;
+    }
+
     private synchronized void submit(String choice) {
         if (closed) return;
+        if (OFF.equals(choice)) {
+            localOff = true;
+            pending = null;
+        }
         if (!binding.revalidate().sameContract()) return;
         String priorPending = pending;
         pending = choice;
@@ -195,7 +245,12 @@ final class VehicleDriveForcedEvIntentSession
     }
 
     synchronized void confirmed(AgentConfig config) {
-        confirmed = choice(config);
+        String replacement = choice(config);
+        // Unrelated configuration updates can repeat an older saved ON.
+        if (ON.equals(replacement) && (!ON.equals(confirmed) || ON.equals(pending))) {
+            localOff = false;
+        }
+        confirmed = replacement;
         if (OFF.equals(confirmed) && electric != null) electric.cancelForOff();
         if (confirmed.equals(pending)) pending = null;
     }
@@ -228,6 +283,10 @@ final class VehicleDriveForcedEvIntentSession
     @Override
     public synchronized void close() {
         closed = true;
+        if (memory != null) {
+            memory.close();
+            memory = null;
+        }
         if (electric != null) {
             electric.close();
             electric = null;
