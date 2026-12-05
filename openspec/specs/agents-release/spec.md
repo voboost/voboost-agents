@@ -45,12 +45,12 @@ Gate contract: Maps: Requirement `OEM binary identity is not applicability autho
 
 ### Requirement: The release closure is shared per logical module and versionless
 
-The component SHALL produce `agent-common.dex`, one canonical `agent-<id>.dex` for each selected logical agent or executor, `agents.json`, and `agents.json.sig`. Every Android target process of a logical module SHALL reference the same exact DEX file, size, SHA-256, and entry class. Process, boot policy, and applicability SHALL remain target semantics rather than shared binary identity. Schema 2 SHALL retain all Android target rows and add target-scoped `platform`, `domain`, and `entryAbi`. The tuple SHALL be `android/android/android-java-v1` or `qnx/cluster/voboost-agent3-v1`. Native targets SHALL omit `entryClass`; a catalog containing native targets SHALL include `clusterRuntime` identity. Shared filenames SHALL be accepted only within one logical module with identical identity; conflicting identity, cross-module reuse, and case-folded filename collisions SHALL be rejected. A logical agent row SHALL NOT contain `file` or `entryClass`; each Android target row SHALL contain its exact `process`, `file`, `size`, `sha256`, `entryClass`, and `boot` values. Every declared DEX SHALL exist exactly once in the generated closure, and no additional DEX SHALL be accepted.
+The component SHALL produce `agent-common.dex`, one canonical `agent-<id>.dex` for each selected logical module with Android targets, `agents.json`, and `agents.json.sig`. Every Android target process of a logical module SHALL reference the same exact DEX file, size, SHA-256, and entry class. Process, boot policy, and applicability SHALL remain target semantics rather than shared binary identity. Schema 2 SHALL retain all Android target rows and add target-scoped `platform`, `domain`, and `entryAbi`. The tuple SHALL be `android/android/android-java-v1` or `qnx/cluster/voboost-agent3-v1`. Native targets SHALL omit `entryClass`; a catalog containing native targets SHALL include `clusterRuntime` identity. A QNX-only logical agent SHALL carry a native module target and its Settings metadata, with no Android target, Android registry entry, or DEX. Shared filenames SHALL be accepted only within one logical module with identical identity; conflicting identity, cross-module reuse, and case-folded filename collisions SHALL be rejected. A logical agent row SHALL NOT contain `file` or `entryClass`; each Android target row SHALL contain its exact `process`, `file`, `size`, `sha256`, `entryClass`, and `boot` values. Every declared DEX SHALL exist exactly once in the generated closure, and no additional DEX SHALL be accepted.
 
 #### Scenario: A multi-target catalog is generated
 
 - **WHEN** the default component catalog is generated from current metadata
-- **THEN** every logical target retains one target row, all rows of one logical module share one versionless DEX, and the common runtime is `agent-common.dex`
+- **THEN** every logical target retains one target row, all Android rows of one logical module share one versionless DEX, and the common runtime is `agent-common.dex`
 
 # Gate: ./gradlew :test --tests 'ru.voboost.agents.AgentManifestSchemaTest.manifestUsesVersionlessCoreAndTargetLevelModuleIdentity'
 
@@ -71,7 +71,7 @@ Gate contract: Maps: Requirement `The release closure is shared per logical modu
 
 ### Requirement: Beta1 release payload contains only stable agents
 
-The source baseline SHALL contain the `stableAgents` from `release-profile.json` and the Settings-only `ui-qinggan` executor. Nonstable feature metadata, implementations, helper packages, and their tests MAY be present only for explicitly declared `developmentCandidates`; those candidates SHALL retain nonstable status until accepted. The default generated registry, `agents.json`, and DEX inventory SHALL contain exactly the stable selected closure. The explicit `development` agent set MAY include declared unstable candidates for verification, but `buildRelease` SHALL reject that set.
+The source baseline SHALL contain the `stableAgents` from `release-profile.json` and the Settings-only `ui-qinggan` executor. Nonstable feature metadata, implementations, helper packages, and their tests MAY be present only for explicitly declared `developmentCandidates`; those candidates SHALL retain nonstable status until accepted. The default `agents.json` SHALL contain exactly the stable selected closure. The default generated Android registry and DEX inventory SHALL contain only the stable modules with Android targets. The explicit `development` agent set MAY include declared unstable candidates for verification, but `buildRelease` SHALL reject that set.
 
 #### Scenario: The beta1 baseline is built
 

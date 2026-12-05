@@ -27,6 +27,8 @@ class AgentMetadataSelectedBuildSetTest {
         Set<String> stable = new LinkedHashSet<>();
         Set<String> nonstable = new LinkedHashSet<>();
         collect(sourceRoot().toFile(), executable, stable, nonstable);
+        Set<String> stableAndroid = new LinkedHashSet<>(stable);
+        collect(Paths.get("src/main/cpp/agents").toFile(), executable, stable, nonstable);
         GeneratedAgentRegistry.registerAll();
         Set<String> generated = AgentRegistry.ids();
 
@@ -52,9 +54,9 @@ class AgentMetadataSelectedBuildSetTest {
                 profileResident.containsAll(executable),
                 "metadata executable roster contains undeclared agents");
         assertEquals(
-                profileStable,
+                stableAndroid,
                 generated,
-                "default release build ships only the stable profile agents");
+                "default Android registry contains only the stable Java agents");
     }
 
     private static void collect(
