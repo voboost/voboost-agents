@@ -22,8 +22,14 @@ final class VehicleDriveOutingOemCorpusTest {
                         Files.readAllBytes(root.resolve("VehicleDriveOutingAgent.ru.md")),
                         StandardCharsets.UTF_8);
         assertTrue(english.contains("next upward speed-limit crossing"));
-        assertTrue(english.contains("immediate Comfort request performed when the service starts"));
+        assertTrue(
+                english.contains(
+                        "immediate automatic Comfort request when that service starts above the"
+                                + " threshold while the live mode is Outing"));
         assertTrue(russian.contains("следующем пересечении ограничения скорости снизу вверх"));
-        assertTrue(russian.contains("Немедленный переход в Comfort при запуске сервиса"));
+        assertTrue(
+                russian.contains(
+                        "немедленный автоматический Comfort при запуске этого сервиса выше"
+                                + " порога, пока фактически включён Outing"));
     }
 }
