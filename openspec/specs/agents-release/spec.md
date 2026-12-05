@@ -3,9 +3,7 @@
 ## Purpose
 
 Define the independently built Voboost agent component closure.
-
 ## Requirements
-
 ### Requirement: Production source uses the root Java layout
 
 Production Java SHALL live only below `src/main/java/ru/voboost/agents` and `src/main/java/ru/voboost/reflect`. Production tests SHALL live below `src/test/java`. The repository SHALL NOT contain top-level `agents`, `reflect`, `ui`, or `ui-res`, `src/main/oem`, `package.json`, or `package-lock.json`.
@@ -211,6 +209,19 @@ Each beta1 agent and executor description SHALL declare startupPriority as vehic
 # Gate: ./gradlew verifyStartupPriorityMetadata
 
 Gate contract: Maps: Requirement `Startup priority is explicit signed agent metadata`; Scenario `Beta1 metadata declares the startup stages`. Preconditions: Eight authored descriptions and malformed missing, unknown, uppercase and numeric variants. Observable result: Production metadata validator accepts assigned stages and rejects malformed variants. Evidence boundary: Host authored metadata; signed catalog projection and runtime restoration remain separate validation.
+
+### Requirement: Every user-facing agent starts disabled
+
+The generated agent catalog SHALL set `activation.default` to `false` for every checkbox agent.
+
+#### Scenario: The release catalog is generated
+
+- **WHEN** the release catalog is generated from current agent metadata
+- **THEN** every checkbox agent has the boolean activation default `false`, including `vehicle-drive-pedestrian-warning` and `vehicle-drive-forced-ev`
+
+# Gate: ./gradlew :test --tests 'ru.voboost.agents.AgentManifestSchemaTest.allCheckboxAgentsAreDisabledByDefault'
+
+Gate contract: Maps: Requirement `Every user-facing agent starts disabled`; Scenario `The release catalog is generated`. Preconditions: The production catalog generator runs against the selected release agents. Observable result: The test verifies the boolean default of every generated checkbox agent and requires both vehicle agents in the tested inventory. Evidence boundary: Host-generated catalog defaults only. First installation and the native Settings widget require target evidence.
 
 ## Unverified
 

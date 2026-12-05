@@ -24,6 +24,23 @@ class AgentManifestSchemaTest {
     }
 
     @Test
+    void allCheckboxAgentsAreDisabledByDefault() throws Exception {
+        Set<String> checked = new HashSet<>();
+        JSONArray agents = manifest().getJSONArray("agents");
+        for (int index = 0; index < agents.length(); index++) {
+            JSONObject agent = agents.getJSONObject(index);
+            JSONObject activation = agent.optJSONObject("activation");
+            if (activation == null || !"checkbox".equals(activation.getString("type"))) continue;
+
+            String id = agent.getString("id");
+            assertEquals(Boolean.FALSE, activation.get("default"), id);
+            checked.add(id);
+        }
+        assertTrue(checked.contains("vehicle-drive-pedestrian-warning"));
+        assertTrue(checked.contains("vehicle-drive-forced-ev"));
+    }
+
+    @Test
     void manifestUsesVersionlessCoreAndTargetLevelModuleIdentity() throws Exception {
         JSONObject document = manifest();
         assertEquals(2, document.getInt("schemaVersion"));
