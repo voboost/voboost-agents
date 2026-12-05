@@ -18,7 +18,7 @@ class QnxProductExportsTest {
     }
     @Test void exactSdkAndMangledOemAbiSurvives(){
         QnxProductExports.validate(inspection(QnxProductExports.names()));
-        yes(QnxProductExports.OEM.size()==4&&QnxProductExports.SDK.size()==9,"reviewed ABI");
+        yes(QnxProductExports.OEM.size()==5&&QnxProductExports.SDK.size()==9,"reviewed ABI");
         yes(!QnxProductExports.versionScript().contains("vbc_*"),"no broad daemon entry wildcard");
     }
     @Test void rejectsServerEntryRustInternalsAndMissingOemSymbols(){

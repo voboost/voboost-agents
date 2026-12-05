@@ -62,8 +62,8 @@ public class SettingsPanelGeometryTest {
                         if (!"idle".equals(status)) uninstall.onResult(status);
                         Panel panel = SettingsPanelSpec.panelFor(model(locale), uninstall);
                         assertEquals(java.util.Arrays.asList("startup", "english-localization",
-                                        "russian-localization", "vehicle", "interface", "media",
-                                        "system", "uninstall"),
+                                        "russian-localization", "vehicle", "interface", "cluster",
+                                        "media", "system", "uninstall"),
                                 panel.sections().stream().map(ru.voboost.ui.SectionSpec::key).collect(java.util.stream.Collectors.toList()));
                         assertNull(panel.sections().get(panel.sections().size() - 1).description());
                         assertNotNull(((ButtonSpec) panel.sections().get(panel.sections().size() - 1).fields().get(0)).description());

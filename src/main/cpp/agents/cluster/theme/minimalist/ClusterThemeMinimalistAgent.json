@@ -1,0 +1,29 @@
+{
+    "id": "cluster-theme-minimalist",
+    "platform": "qnx",
+    "startupPriority": "applications",
+    "category": "interface",
+    "status": "stable",
+    "order": 34,
+    "activation": {
+        "type": "checkbox",
+        "default": false
+    },
+    "title": {
+        "en": "Compact Minimalist",
+        "ru": "Компактная тема Minimalist",
+        "zh": "紧凑极简主题"
+    },
+    "description": {
+        "en": "Shows the stock compact power and drive-mode block of the lowered layout on the right of the raised Minimalist theme.",
+        "ru": "Показывает справа поднятой темы Minimalist штатный компактный блок мощности и режима из опущенной раскладки.",
+        "zh": "极简主题升起时，在右侧以降下布局的紧凑样式显示原厂功率和模式区域。"
+    },
+    "applicability": {
+        "chip": ["8155"],
+        "vehicle": ["free"],
+        "android": [9],
+        "powertrain": ["ev", "hybrid"],
+        "market": ["china"]
+    }
+}
