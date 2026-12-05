@@ -300,9 +300,12 @@ class VehicleDriveOutingStopAuthorityTest {
                 VehicleDriveOutingPolicyRuntime.class.getDeclaredMethod(
                         "bootstrapOnMain",
                         long.class,
-                        VehicleDriveOutingPolicyProfile.Capabilities.class);
+                        VehicleDriveOutingPolicyProfile.Capabilities.class,
+                        VehicleDriveOutingRuntimeProbe.Resolver.class);
         bootstrap.setAccessible(true);
-        bootstrap.invoke(target, Long.valueOf(generation), capabilities);
+        VehicleDriveOutingRuntimeProbe.Resolver<Map<String, Object>> startedServices =
+                VehicleDriveOutingPolicyRuntimeSubjectTest::startedUi97;
+        bootstrap.invoke(target, Long.valueOf(generation), capabilities, startedServices);
     }
 
     /** Capabilities whose drive-manager write parks until released. */

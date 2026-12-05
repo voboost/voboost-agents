@@ -39,12 +39,14 @@ public final class VehicleDriveOutingPolicyState {
     private int currentMode = MODE_UNKNOWN;
     private int previousMode = MODE_UNKNOWN;
     private boolean running;
+    private boolean suspended;
     private boolean accOn;
     private boolean outingConfirmed;
 
     public synchronized void start(long generation, boolean initialAccOn) {
         lifecycleGeneration = generation;
         running = true;
+        suspended = false;
         accGeneration++;
         accOn = initialAccOn;
         invalidateModes();
@@ -52,10 +54,30 @@ public final class VehicleDriveOutingPolicyState {
 
     public synchronized void stop() {
         running = false;
+        suspended = false;
         lifecycleGeneration = -1;
         accGeneration++;
         accOn = false;
         invalidateModes();
+    }
+
+    /** Revoke mode authority without discarding history or stopping ACC observation. */
+    synchronized void suspend() {
+        suspended = true;
+        onModeReadUnavailable();
+    }
+
+    synchronized long accGeneration() {
+        return accGeneration;
+    }
+
+    /** Apply fresh readback only if an ACC event did not supersede it. */
+    synchronized void resume(long sampledGeneration, boolean liveAccOn, Integer liveMode) {
+        if (!running || !suspended) return;
+        suspended = false;
+        if (sampledGeneration != accGeneration) return;
+        onAccState(liveAccOn ? 1 : 0);
+        if (liveAccOn && liveMode != null) onConfirmedMode(liveMode.intValue());
     }
 
     public synchronized long onAccState(int state) {
@@ -65,12 +87,13 @@ public final class VehicleDriveOutingPolicyState {
         accOn = nextOn;
         accGeneration++;
         invalidateModes();
-        return nextOn ? observationGeneration : -1;
+        return nextOn && !suspended ? observationGeneration : -1;
     }
 
     /** Accept an ACC-on snapshot only if no newer feedback or ACC transition won. */
     public synchronized void onAccSnapshot(long generation, int mode) {
         if (!running
+                || suspended
                 || !accOn
                 || generation != observationGeneration
                 || currentMode != MODE_UNKNOWN) {
@@ -81,24 +104,26 @@ public final class VehicleDriveOutingPolicyState {
 
     /** Reserve ownership before reading CAN; later observations supersede this read. */
     public synchronized long beginModeRead() {
-        if (!running || !accOn) return -1;
+        if (!running || suspended || !accOn) return -1;
         return ++observationGeneration;
     }
 
     public synchronized boolean completeModeRead(long token, int mode) {
-        if (!running || !accOn || token < 0 || token != observationGeneration) return false;
+        if (!running || suspended || !accOn || token < 0 || token != observationGeneration)
+            return false;
         onConfirmedMode(mode);
         return true;
     }
 
     public synchronized boolean failModeRead(long token) {
-        if (!running || !accOn || token < 0 || token != observationGeneration) return false;
+        if (!running || suspended || !accOn || token < 0 || token != observationGeneration)
+            return false;
         onModeReadUnavailable();
         return true;
     }
 
     public synchronized void onConfirmedMode(int mode) {
-        if (!running || !accOn) return;
+        if (!running || suspended || !accOn) return;
         observationGeneration++;
         if (!isSupported(mode)) {
             invalidateModes();
@@ -122,7 +147,7 @@ public final class VehicleDriveOutingPolicyState {
     }
 
     public synchronized Decision decide(VehicleDriveOutingPolicyConfig config, int liveMode) {
-        if (!running || !accOn || config == null) return Decision.oem();
+        if (!running || suspended || !accOn || config == null) return Decision.oem();
         if (liveMode != MODE_OUTING || currentMode != MODE_OUTING || !outingConfirmed) {
             return Decision.oem();
         }

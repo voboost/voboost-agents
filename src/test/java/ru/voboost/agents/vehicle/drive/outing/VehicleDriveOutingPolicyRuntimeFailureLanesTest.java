@@ -7,16 +7,28 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
 import org.json.JSONObject;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
+import ru.voboost.agents.AgentAsync;
+import ru.voboost.agents.AgentConfig;
+import ru.voboost.agents.AgentContext;
 import ru.voboost.agents.AgentHookTestFixtures;
+import ru.voboost.agents.AgentPlanUpdate;
 import ru.voboost.agents.AgentReadinessCallback;
+import ru.voboost.agents.AgentRuntimeController;
+import ru.voboost.agents.AgentRuntimeFacts;
+import ru.voboost.agents.AgentStartHandle;
 import ru.voboost.agents.HookCallback;
 import ru.voboost.agents.HookEngine;
 
@@ -38,9 +50,6 @@ class VehicleDriveOutingPolicyRuntimeFailureLanesTest {
         if (runtime != null) runtime.stop();
         runtime = null;
         recorder = null;
-        runtimeRef = null;
-        stopOnThirdInstall = false;
-        staleEpochOnThirdInstall = false;
         installed.clear();
         FakeCanBusManager.modeToReturn = 4;
     }
@@ -57,7 +66,7 @@ class VehicleDriveOutingPolicyRuntimeFailureLanesTest {
     @Test
     void configChangeCancelsQueuedToast() throws Throwable {
         QueuedNotifications queue = prepareQueuedNotification();
-        runtime.onConfigChanged(new ru.voboost.agents.AgentConfig(new JSONObject(), true));
+        runtime.onConfigChanged(new AgentConfig(new JSONObject(), true));
         queue.tasks.remove(0).run();
         assertEquals(0, queue.surface.shownMode);
     }
@@ -231,39 +240,116 @@ class VehicleDriveOutingPolicyRuntimeFailureLanesTest {
     }
 
     @Test
-    void aBootstrapAfterStopDiscardsTheInstalledTransaction() throws Throwable {
+    void controllerRetriesCleanupWhenCancelledDuringLateInstall() throws Exception {
         runtime = new VehicleDriveOutingPolicyRuntime();
-        final AtomicReference<String> failure = new AtomicReference<>();
-        prepare(runtime, callbackFailure(failure));
-        // stop() races the installation: the third install sets stopped, so
-        // the completed transaction is discarded and every hook unhooked.
-        stopOnThirdInstall = true;
-        try {
-            invokeBootstrap(runtime, 1L, capabilities());
-        } finally {
-            stopOnThirdInstall = false;
-        }
-        assertEquals(5, recorder.installCount);
-        assertEquals(5, recorder.uninstallLog.size(), "the discarded transaction must unhook");
-        assertTrue(!runningOf(runtime), "a stopped runtime never runs");
-    }
+        CountDownLatch installing = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        CountDownLatch cleaned = new CountDownLatch(1);
+        AtomicBoolean ready = new AtomicBoolean();
+        AgentAsync adapter =
+                new AgentAsync() {
+                    @Override
+                    public AgentStartHandle startAsync(
+                            AgentContext context, long generation, AgentReadinessCallback readiness)
+                            throws Exception {
+                        prepare(
+                                runtime,
+                                new AgentReadinessCallback() {
+                                    @Override
+                                    public void ready(JSONObject details) {
+                                        ready.set(true);
+                                        readiness.ready(details);
+                                    }
 
-    @Test
-    void staleBootstrapRetainsFailedUnhookUntilTheNextStop() throws Throwable {
-        runtime = new VehicleDriveOutingPolicyRuntime();
-        final AtomicReference<String> failure = new AtomicReference<>();
-        prepare(runtime, callbackFailure(failure));
-        staleEpochOnThirdInstall = true;
-        recorder.failOnUninstall = true;
-        invokeBootstrap(runtime, 1L, capabilities());
-        assertNotNull(fieldOf(runtime, "hooks"), "stale rollback keeps its cleanup owner");
-        assertEquals(5, installed.size());
-        assertTrue(!runningOf(runtime));
-        recorder.failOnUninstall = false;
-        runtime.stop();
+                                    @Override
+                                    public void failed(String reason, JSONObject details) {
+                                        readiness.failed(reason, details);
+                                    }
+                                });
+                        recorder.thirdInstall =
+                                () -> {
+                                    installing.countDown();
+                                    try {
+                                        assertTrue(release.await(5, TimeUnit.SECONDS));
+                                    } catch (InterruptedException interrupted) {
+                                        throw new AssertionError(interrupted);
+                                    }
+                                };
+                        recorder.rejectFirstUnhook = true;
+                        // Run the exact pending bootstrap first. The test releases ui97 later.
+                        invokeBootstrap(runtime, generation, capabilities(), Collections::emptyMap);
+                        Method cancel = runtime.getClass().getDeclaredMethod("cancellation");
+                        cancel.setAccessible(true);
+                        return (AgentStartHandle) cancel.invoke(runtime);
+                    }
+
+                    @Override
+                    public void onConfigChanged(AgentConfig config) {}
+
+                    @Override
+                    public void stop() {
+                        runtime.stop();
+                    }
+                };
+        AgentRuntimeController controller =
+                new AgentRuntimeController(
+                        VehicleDriveOutingPolicyProfile.PROCESS,
+                        id -> adapter,
+                        ignored -> {},
+                        "generation",
+                        "catalog");
+        Constructor<AgentPlanUpdate.ValidDesiredAgents> plan =
+                AgentPlanUpdate.ValidDesiredAgents.class.getDeclaredConstructor(
+                        long.class,
+                        String.class,
+                        String.class,
+                        String.class,
+                        Map.class,
+                        AgentRuntimeFacts.class);
+        plan.setAccessible(true);
+        assertTrue(
+                controller.reconcile(
+                        plan.newInstance(
+                                1L,
+                                "generation",
+                                "catalog",
+                                "hash",
+                                Collections.singletonMap(
+                                        VehicleDriveOutingAgent.AGENT_ID,
+                                        new AgentConfig(new JSONObject(), true)),
+                                AgentRuntimeFacts.known("8155", "free", 9, "hybrid", "china"))));
+        FutureTask<Void> admission =
+                new FutureTask<>(
+                        () -> {
+                            invokeBootstrap(runtime, 1L, capabilities());
+                            return null;
+                        });
+        Thread bootstrap = new Thread(admission, "outing-test-bootstrap");
+        bootstrap.start();
+        boolean closed;
+        try {
+            assertTrue(installing.await(5, TimeUnit.SECONDS));
+            closed =
+                    controller.close(
+                            new AgentRuntimeController.CloseListener() {
+                                @Override
+                                public void cleanupComplete() {
+                                    cleaned.countDown();
+                                }
+
+                                @Override
+                                public void cleanupFailed() {}
+                            });
+        } finally {
+            release.countDown();
+        }
+        admission.get(5, TimeUnit.SECONDS);
+        assertTrue(!closed, "the controller must own cleanup while installation is in flight");
+        assertTrue(cleaned.await(5, TimeUnit.SECONDS));
+        assertEquals(1, recorder.rejectedUnhooks);
         assertEquals(0, installed.size());
+        assertTrue(!ready.get(), "cancelled admission must never publish ready");
         assertEquals(null, fieldOf(runtime, "hooks"));
-        assertEquals(5, recorder.uninstallLog.size());
     }
 
     @Test
@@ -355,7 +441,6 @@ class VehicleDriveOutingPolicyRuntimeFailureLanesTest {
             throws Exception {
         recorder = new RecordingRecorder();
         HookEngine engine = AgentHookTestFixtures.hookEngine(recorder);
-        runtimeRef = target;
         setField(target, "context", AgentHookTestFixtures.context("outing-policy", engine));
         setField(target, "readiness", callback);
         Field generationField =
@@ -375,13 +460,27 @@ class VehicleDriveOutingPolicyRuntimeFailureLanesTest {
     private static void invokeBootstrap(
             VehicleDriveOutingPolicyRuntime target, long generation, Object capabilities)
             throws Exception {
+        invokeBootstrap(
+                target,
+                generation,
+                capabilities,
+                VehicleDriveOutingPolicyRuntimeSubjectTest::startedUi97);
+    }
+
+    private static void invokeBootstrap(
+            VehicleDriveOutingPolicyRuntime target,
+            long generation,
+            Object capabilities,
+            VehicleDriveOutingRuntimeProbe.Resolver<Map<String, Object>> services)
+            throws Exception {
         Method bootstrap =
                 VehicleDriveOutingPolicyRuntime.class.getDeclaredMethod(
                         "bootstrapOnMain",
                         long.class,
-                        VehicleDriveOutingPolicyProfile.Capabilities.class);
+                        VehicleDriveOutingPolicyProfile.Capabilities.class,
+                        VehicleDriveOutingRuntimeProbe.Resolver.class);
         bootstrap.setAccessible(true);
-        bootstrap.invoke(target, Long.valueOf(generation), capabilities);
+        bootstrap.invoke(target, Long.valueOf(generation), capabilities, services);
     }
 
     private static VehicleDriveOutingPolicyProfile.Capabilities capabilities() throws Exception {
@@ -620,50 +719,30 @@ class VehicleDriveOutingPolicyRuntimeFailureLanesTest {
         }
     }
 
-    static volatile VehicleDriveOutingPolicyRuntime runtimeRef;
-
-    static boolean stopOnThirdInstall;
-    static boolean staleEpochOnThirdInstall;
-
     /** Records installed/uninstalled hooks; can fail the third install. */
     static final class RecordingRecorder implements AgentHookTestFixtures.Recorder {
         int installCount;
         final java.util.List<String> uninstallLog = new java.util.ArrayList<>();
         boolean failOnThirdHook;
         boolean failOnUninstall;
+        Runnable thirdInstall = () -> {};
+        boolean rejectFirstUnhook;
+        int rejectedUnhooks;
 
         @Override
         public void installed(Method target, HookCallback callback) {
             installCount++;
+            if (installCount == 3) thirdInstall.run();
             if (failOnThirdHook && installCount == 3) {
                 throw new IllegalStateException("hook-third-forbidden");
-            }
-            if (stopOnThirdInstall && installCount == 3 && runtimeRef != null) {
-                try {
-                    Field field = VehicleDriveOutingPolicyRuntime.class.getDeclaredField("stopped");
-                    field.setAccessible(true);
-                    field.setBoolean(runtimeRef, true);
-                } catch (Exception unavailable) {
-                    throw new IllegalStateException(unavailable);
-                }
-            }
-            if (staleEpochOnThirdInstall && installCount == 3 && runtimeRef != null) {
-                try {
-                    Field field =
-                            VehicleDriveOutingPolicyRuntime.class.getDeclaredField(
-                                    "lifecycleGeneration");
-                    field.setAccessible(true);
-                    field.setLong(runtimeRef, 2L);
-                } catch (Exception unavailable) {
-                    throw new IllegalStateException(unavailable);
-                }
             }
             VehicleDriveOutingPolicyRuntimeFailureLanesTest.installed.put(target, callback);
         }
 
         @Override
         public void uninstalled(java.lang.reflect.Member target) {
-            if (failOnUninstall) {
+            if (failOnUninstall || (rejectFirstUnhook && rejectedUnhooks == 0)) {
+                rejectedUnhooks++;
                 throw new IllegalStateException("hook-cleanup-rejected");
             }
             uninstallLog.add(String.valueOf(target));

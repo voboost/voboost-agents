@@ -1,5 +1,6 @@
 package ru.voboost.agents.vehicle.drive.outing;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -7,8 +8,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.ArrayDeque;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Queue;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -27,11 +31,17 @@ import ru.voboost.agents.HookEngine;
  * test-recorded engine, readiness is reported with the profile identity, and
  * the captured LSPlant callbacks reproduce the real semantics feedback (ACC
  * state, confirmed mode change, delayed fallback suppression) without any
- * native layer.
+ * native layer. Passive Android lifecycle callbacks can admit the policy after an empty
+ * bootstrap but must never admit another or ambiguous service. An observed loss closes
+ * policy admission immediately, then revokes readiness and removes both hook sets.
  */
 class VehicleDriveOutingPolicyRuntimeSubjectTest {
 
+    private static final String UI_SERVICE = "com.qinggan.app.vehiclebase.ui.VoiceListenerService";
+    private static final String UI97_SERVICE =
+            "com.qinggan.app.vehiclebase.ui97.VoiceListenerService";
     private final Map<Method, HookCallback> installed = new LinkedHashMap<>();
+    private int hookAttempts;
     private VehicleDriveOutingPolicyRuntime runtime;
 
     @AfterEach
@@ -42,6 +52,317 @@ class VehicleDriveOutingPolicyRuntimeSubjectTest {
         FakeDriveManager.failReadAfterSet = false;
         FakeDriveManager.failSet = false;
         installed.clear();
+    }
+
+    @Test
+    void completeUi97ContractDoesNotInstallHooksWhenOemStartsUi() throws Exception {
+        assertServiceWaiting(() -> Collections.singletonMap(UI_SERVICE, new Object()));
+    }
+
+    @Test
+    void noRunningVoiceServiceDoesNotInstallHooks() throws Exception {
+        assertServiceWaiting(Collections::emptyMap);
+    }
+
+    @Test
+    void unavailableRunningServicesQueryDoesNotInstallHooks() throws Exception {
+        assertServiceWaiting(
+                () -> {
+                    throw new SecurityException("running services unavailable");
+                });
+    }
+
+    @Test
+    void bothRunningVoiceServicesDoNotInstallHooks() throws Exception {
+        assertServiceWaiting(
+                () -> {
+                    Map<String, Object> services = new LinkedHashMap<>(startedUi97());
+                    services.put(UI_SERVICE, new Object());
+                    return services;
+                });
+    }
+
+    @Test
+    void lateUi97StartsPolicyOnTheSameRuntimeAndStopRevokesReady() throws Throwable {
+        ServiceLifecycleFixture services = observeServices();
+        services.assertWaiting();
+        assertTrue(services.main.isEmpty(), "waiting must not poll");
+
+        services.create(UI97_SERVICE);
+        assertEquals(1, services.main.size());
+        services.drainMain();
+        assertEquals("ready", services.status.get());
+        assertEquals(1, services.readyCalls);
+        assertEquals(7, installed.size(), "two observers plus five policy hooks");
+
+        services.stop(UI97_SERVICE);
+        assertTrue(!running(), "policy must be disabled before deferred cleanup");
+        services.create(UI_SERVICE);
+        services.drainMain();
+        assertEquals("oem-service-unconfirmed", services.status.get());
+        assertEquals(1, services.readyCalls);
+        assertEquals(0, installed.size());
+    }
+
+    @Test
+    void lifecycleEventsForUiAndBothServicesNeverAdmitPolicy() throws Throwable {
+        ServiceLifecycleFixture services = observeServices();
+        services.create(UI_SERVICE);
+        services.drainMain();
+        services.assertWaiting();
+        services.create(UI97_SERVICE);
+        services.drainMain();
+        services.assertWaiting();
+
+        services.stop(UI_SERVICE);
+        services.drainMain();
+        assertEquals("ready", services.status.get());
+
+        services.create(UI_SERVICE);
+        assertTrue(!running());
+        services.drainMain();
+        assertEquals("oem-service-unsupported", services.status.get());
+        assertEquals(0, installed.size());
+    }
+
+    @Test
+    void fallbackInsideUiCreateRunsStockBeforeAfterHook() throws Throwable {
+        ServiceLifecycleFixture services = activeKeepPolicy();
+        services.thread.insideTransition = () -> assertTrue(fireFallback(new FakeFallback()));
+        services.create(UI_SERVICE);
+        services.drainMain();
+        assertEquals("oem-service-unsupported", services.status.get());
+    }
+
+    @Test
+    void fallbackInsideUi97StopRunsStockBeforeAfterHook() throws Throwable {
+        ServiceLifecycleFixture services = activeKeepPolicy();
+        services.thread.insideTransition = () -> assertTrue(fireFallback(new FakeFallback()));
+        services.stop(UI97_SERVICE);
+        services.drainMain();
+        assertEquals("oem-service-unconfirmed", services.status.get());
+    }
+
+    @Test
+    void nestedAndQueuedServiceTransitionsOnlyResumeFromTheLatestStableSnapshot() throws Throwable {
+        ServiceLifecycleFixture services = activeKeepPolicy();
+        services.create("unrelated.first");
+        services.thread.insideTransition =
+                () -> {
+                    services.thread.insideTransition = () -> {};
+                    services.create("unrelated.nested");
+                    services.drainMain(); // Stale resume queued by the first transition.
+                    assertTrue(
+                            fireFallback(new FakeFallback()),
+                            "the outer OEM method is still running");
+                };
+        services.create("unrelated.outer");
+        assertTrue(fireFallback(new FakeFallback()), "no resume before a fresh snapshot");
+        services.drainMain();
+        assertTrue(!fireFallback(new FakeFallback()), "the stable ui97 may resume policy");
+        assertEquals(1, services.readyCalls);
+        assertEquals(7, hookAttempts, "resume must reuse the same transaction");
+    }
+
+    @Test
+    void unrelatedServiceTransitionPreservesConfirmedPreviousModeInSameAccSession()
+            throws Throwable {
+        ServiceLifecycleFixture services = activePreviousPolicy();
+        services.thread.insideTransition =
+                () ->
+                        assertTrue(
+                                fireFallback(new FakeFallback()),
+                                "fallback must remain stock during the transition");
+        services.create("unrelated.service");
+        services.drainMain();
+
+        FakeDriveManager.lastMode = -1;
+        assertTrue(
+                !fireFallback(new FakeFallback()), "same-session previous mode must be restored");
+        assertEquals(VehicleDriveOutingPolicyState.MODE_ECO, FakeDriveManager.lastMode);
+        assertEquals(1, services.readyCalls);
+    }
+
+    @Test
+    void accCycleInsideAnUnrelatedServiceTransitionDiscardsPreviousMode() throws Throwable {
+        ServiceLifecycleFixture services = activePreviousPolicy();
+        services.thread.insideTransition =
+                () -> {
+                    fireAcc(0);
+                    fireAcc(1);
+                };
+        services.create("unrelated.service");
+        services.drainMain();
+
+        FakeDriveManager.lastMode = -1;
+        assertTrue(fireFallback(new FakeFallback()), "ACC is ON again but the old session is gone");
+        assertEquals(-1, FakeDriveManager.lastMode, "no stale mode restoration");
+        assertEquals("ready", services.status.get());
+    }
+
+    @Test
+    void lossOfUi97DoesNotUseThePreviousMode() throws Throwable {
+        ServiceLifecycleFixture services = activePreviousPolicy();
+        FakeDriveManager.lastMode = -1;
+        services.thread.insideTransition = () -> assertTrue(fireFallback(new FakeFallback()));
+        services.stop(UI97_SERVICE);
+        assertTrue(fireFallback(new FakeFallback()), "no restoration while revocation is queued");
+        services.drainMain();
+        assertEquals("oem-service-unconfirmed", services.status.get());
+        assertEquals(-1, FakeDriveManager.lastMode);
+        assertEquals(0, installed.size());
+    }
+
+    @Test
+    void replacingUi97InsideOneTransitionCannotReuseItsHistory() throws Throwable {
+        ServiceLifecycleFixture services = activePreviousPolicy();
+        FakeDriveManager.lastMode = -1;
+        services.thread.insideTransition =
+                () -> {
+                    services.thread.insideTransition = () -> {};
+                    services.stop(UI97_SERVICE);
+                    services.create(UI97_SERVICE);
+                };
+        services.create("unrelated.outer");
+        assertTrue(fireFallback(new FakeFallback()), "no restoration before stable confirmation");
+        services.drainMain();
+        assertEquals("oem-service-unconfirmed", services.status.get());
+        assertEquals(-1, FakeDriveManager.lastMode);
+        assertEquals(0, installed.size());
+    }
+
+    private ServiceLifecycleFixture activePreviousPolicy() throws Throwable {
+        ServiceLifecycleFixture services = observeServices();
+        FakeCanBusManager.mode = VehicleDriveOutingPolicyState.MODE_ECO;
+        setPolicy(VehicleDriveOutingPolicyConfig.original().withExitTarget("previous"));
+        services.create(UI97_SERVICE);
+        services.drainMain();
+        assertEquals("ready", services.status.get());
+        FakeCanBusManager.mode = VehicleDriveOutingPolicyState.MODE_OUTING;
+        fireFeedback(FakeStates.BCM_DRIVEMODE_CHANGE, 1);
+        assertEquals(VehicleDriveOutingPolicyState.MODE_ECO, stateOf(runtime).previousMode());
+        return services;
+    }
+
+    private ServiceLifecycleFixture activeKeepPolicy() throws Throwable {
+        ServiceLifecycleFixture services = observeServices();
+        FakeCanBusManager.mode = VehicleDriveOutingPolicyState.MODE_OUTING;
+        setPolicy(VehicleDriveOutingPolicyConfig.original().withAboveSpeed("keep"));
+        services.create(UI97_SERVICE);
+        services.drainMain();
+        assertEquals("ready", services.status.get());
+        assertTrue(!fireFallback(new FakeFallback()), "positive control: policy owns the fallback");
+        return services;
+    }
+
+    @Test
+    void aServiceThatStopsBeforeDeferredAdmissionCannotReportReady() throws Throwable {
+        ServiceLifecycleFixture services = observeServices();
+        services.create(UI97_SERVICE);
+        services.stop(UI97_SERVICE);
+        services.drainMain();
+        services.assertWaiting();
+    }
+
+    @Test
+    void stoppingWhileWaitingCancelsDeferredAdmission() throws Throwable {
+        ServiceLifecycleFixture services = observeServices();
+        services.create(UI97_SERVICE);
+        runtime.stop();
+        services.drainMain();
+        assertEquals("waiting", services.status.get());
+        assertEquals(2, hookAttempts, "only the passive observers were installed");
+        assertEquals(0, installed.size());
+    }
+
+    private void assertServiceWaiting(
+            VehicleDriveOutingRuntimeProbe.Resolver<Map<String, Object>> services)
+            throws Exception {
+        runtime = new VehicleDriveOutingPolicyRuntime();
+        ServiceLifecycleFixture fixture = new ServiceLifecycleFixture();
+        prepare(runtime, 1L, fixture);
+        // Provide a complete ui97 structural contract regardless of which OEM service is running.
+        invokeBootstrap(runtime, 1L, capabilities(), services);
+        assertAll(
+                () -> assertEquals(0, hookAttempts, "no policy hooks may be installed"),
+                () -> assertEquals("waiting", fixture.status.get()));
+    }
+
+    private ServiceLifecycleFixture observeServices() throws Exception {
+        runtime = new VehicleDriveOutingPolicyRuntime();
+        ServiceLifecycleFixture fixture = new ServiceLifecycleFixture();
+        prepare(runtime, 1L, fixture);
+        runtime.observeServicesOnMain(
+                1L,
+                capabilities(),
+                new VehicleDriveOutingRuntimeProbe.ServiceLifecycle(
+                        fixture.create, fixture.stop, () -> fixture.thread.registered),
+                fixture.main::add);
+        return fixture;
+    }
+
+    private boolean running() throws Exception {
+        Field field = VehicleDriveOutingPolicyRuntime.class.getDeclaredField("running");
+        field.setAccessible(true);
+        return field.getBoolean(runtime);
+    }
+
+    private final class ServiceLifecycleFixture implements AgentReadinessCallback {
+        final Method create = FakeActivityThread.class.getMethod("create", String.class);
+        final Method stop = FakeActivityThread.class.getMethod("stop", String.class);
+        final FakeActivityThread thread = new FakeActivityThread();
+        final Queue<Runnable> main = new ArrayDeque<>();
+        final AtomicReference<String> status = new AtomicReference<>("waiting");
+        int readyCalls;
+
+        ServiceLifecycleFixture() throws Exception {}
+
+        @Override
+        public void ready(JSONObject details) {
+            readyCalls++;
+            status.set("ready");
+        }
+
+        @Override
+        public void failed(String reason, JSONObject details) {
+            status.set(reason);
+            // Like the shared controller, stop on terminal readiness failure.
+            runtime.stop();
+        }
+
+        void create(String name) throws Throwable {
+            installed.get(create).invoke(new Object[] {thread, name});
+        }
+
+        void stop(String name) throws Throwable {
+            installed.get(stop).invoke(new Object[] {thread, name});
+        }
+
+        void drainMain() {
+            while (!main.isEmpty()) main.remove().run();
+        }
+
+        void assertWaiting() {
+            assertEquals("waiting", status.get());
+            assertEquals(0, readyCalls);
+            assertEquals(2, hookAttempts, "only passive observation is permitted");
+            assertEquals(2, installed.size());
+        }
+    }
+
+    public static final class FakeActivityThread {
+        final Map<String, Object> registered = new LinkedHashMap<>();
+        org.junit.jupiter.api.function.Executable insideTransition = () -> {};
+
+        public void create(String name) throws Throwable {
+            registered.put(name, new Object());
+            insideTransition.execute();
+        }
+
+        public void stop(String name) throws Throwable {
+            registered.remove(name);
+            insideTransition.execute();
+        }
     }
 
     @Test
@@ -177,7 +498,7 @@ class VehicleDriveOutingPolicyRuntimeSubjectTest {
     }
 
     @Test
-    void aFullBootstrapInstallsFiveHooksAndReportsReady() throws Exception {
+    void runningUi97WithCompleteContractInstallsHooksAndReportsReady() throws Exception {
         runtime = new VehicleDriveOutingPolicyRuntime();
         final AtomicReference<JSONObject> ready = new AtomicReference<>();
         prepare(runtime, 1L, callbackReady(ready));
@@ -466,6 +787,7 @@ class VehicleDriveOutingPolicyRuntimeSubjectTest {
                         new AgentHookTestFixtures.Recorder() {
                             @Override
                             public void installed(Method target, HookCallback hook) {
+                                hookAttempts++;
                                 installed.put(target, hook);
                             }
 
@@ -482,16 +804,34 @@ class VehicleDriveOutingPolicyRuntimeSubjectTest {
         generationField.setLong(target, generation);
     }
 
+    static Map<String, Object> startedUi97() {
+        return Collections.singletonMap(UI97_SERVICE, new Object());
+    }
+
     private static void invokeBootstrap(
             VehicleDriveOutingPolicyRuntime target, long generation, Object capabilities)
+            throws Exception {
+        invokeBootstrap(
+                target,
+                generation,
+                capabilities,
+                VehicleDriveOutingPolicyRuntimeSubjectTest::startedUi97);
+    }
+
+    private static void invokeBootstrap(
+            VehicleDriveOutingPolicyRuntime target,
+            long generation,
+            Object capabilities,
+            VehicleDriveOutingRuntimeProbe.Resolver<Map<String, Object>> startedServices)
             throws Exception {
         Method bootstrap =
                 VehicleDriveOutingPolicyRuntime.class.getDeclaredMethod(
                         "bootstrapOnMain",
                         long.class,
-                        VehicleDriveOutingPolicyProfile.Capabilities.class);
+                        VehicleDriveOutingPolicyProfile.Capabilities.class,
+                        VehicleDriveOutingRuntimeProbe.Resolver.class);
         bootstrap.setAccessible(true);
-        bootstrap.invoke(target, Long.valueOf(generation), capabilities);
+        bootstrap.invoke(target, Long.valueOf(generation), capabilities, startedServices);
     }
 
     private static VehicleDriveOutingPolicyProfile.Capabilities capabilities() throws Exception {

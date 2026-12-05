@@ -2,7 +2,10 @@ package ru.voboost.agents.vehicle.drive.outing;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.Executor;
 
 import android.content.Context;
 import android.os.Handler;
@@ -27,6 +30,7 @@ import ru.voboost.agents.HookParam;
 public final class VehicleDriveOutingPolicyRuntime implements AgentAsync {
     private static final String AGENT_ID = VehicleDriveOutingAgent.AGENT_ID;
     private static final int HOOK_COUNT = 8;
+    private static final String SERVICE_FAULT = "outing-service-transition";
 
     private final VehicleDriveOutingNotifications notifications =
             new VehicleDriveOutingNotifications();
@@ -45,6 +49,13 @@ public final class VehicleDriveOutingPolicyRuntime implements AgentAsync {
     private AgentScheduler.Task preflightTask;
     private AgentReadinessCallback readiness;
     private VehicleDriveOutingPolicyHookTransaction hooks;
+    private VehicleDriveOutingPolicyHookTransaction serviceHooks;
+    private boolean installingPolicy;
+    private boolean serviceLossPending;
+    private Object confirmedService;
+    private int serviceTransitions;
+    private long serviceEpoch;
+    private String serviceWaitReason;
     private long lifecycleGeneration;
     private volatile VehicleDriveOutingPolicyConfig policy =
             VehicleDriveOutingPolicyConfig.original();
@@ -120,16 +131,22 @@ public final class VehicleDriveOutingPolicyRuntime implements AgentAsync {
     public void stop() {
         final AgentScheduler.Task task;
         final VehicleDriveOutingPolicyHookTransaction transaction;
+        final VehicleDriveOutingPolicyHookTransaction observer;
         synchronized (lifecycleLock) {
-            if (stopped && context == null && hooks == null) {
+            if (stopped && context == null && hooks == null && serviceHooks == null) {
                 AgentDiagnostics.debug(AGENT_ID, "agent.stop", "already-stopped");
                 return;
             }
             stopped = true;
             running = false;
+            callbackFence.close();
+            // Return cleanup debt to the lifecycle controller, not a successful stop with
+            // a transaction still in flight. The installer publishes any retained handles.
+            if (installingPolicy) throw new IllegalStateException("outing-policy-install-pending");
             task = preflightTask;
             preflightTask = null;
             transaction = hooks;
+            observer = serviceHooks;
         }
         // Admission closes first, then the accepted in-flight callbacks
         // drain bounded: a stop never claims completion while a CAN read
@@ -140,9 +157,12 @@ public final class VehicleDriveOutingPolicyRuntime implements AgentAsync {
         state.stop();
         notifications.clear();
         if (task != null) task.cancel();
+        if (observer != null) observer.close();
         if (transaction != null) transaction.close();
         synchronized (lifecycleLock) {
             if (hooks == transaction) hooks = null;
+            if (serviceHooks == observer) serviceHooks = null;
+            confirmedService = null;
             context = null;
             hostContext = null;
             mainHandler = null;
@@ -164,7 +184,7 @@ public final class VehicleDriveOutingPolicyRuntime implements AgentAsync {
     private void preflight(final long expectedGeneration) {
         try {
             String process = VehicleDriveOutingPolicyIdentity.readProcessCmdline();
-            Context host = hostContext;
+            final Context host = hostContext;
             if (host == null) throw new PreflightFailure("unsupported-process");
             final VehicleDriveOutingPolicyProfile.Capabilities resolved;
             try {
@@ -176,21 +196,23 @@ public final class VehicleDriveOutingPolicyRuntime implements AgentAsync {
             }
             notificationSurface =
                     VehicleDriveOutingNotifications.Surface.resolve(context.targetClassLoader());
-            AgentDiagnostics.debug(
-                    AGENT_ID,
-                    "profile.gate",
-                    "accepted",
-                    "process",
-                    process,
-                    "profile",
-                    VehicleDriveOutingPolicyProfile.PROFILE_ID);
+            final VehicleDriveOutingRuntimeProbe.ServiceLifecycle services;
+            try {
+                services =
+                        VehicleDriveOutingRuntimeProbe.ServiceLifecycle.resolve(
+                                context.targetClassLoader());
+            } catch (Throwable failure) {
+                throw new PreflightFailure("oem-service-observer-unavailable", failure);
+            }
+            final Executor dispatch = notificationExecutor;
             Handler handler = mainHandler;
             if (handler == null
                     || !handler.post(
                             new Runnable() {
                                 @Override
                                 public void run() {
-                                    bootstrapOnMain(expectedGeneration, resolved);
+                                    observeServicesOnMain(
+                                            expectedGeneration, resolved, services, dispatch);
                                 }
                             })) {
                 throw new PreflightFailure("main-bootstrap-dispatch-failed");
@@ -202,10 +224,211 @@ public final class VehicleDriveOutingPolicyRuntime implements AgentAsync {
         }
     }
 
-    private void bootstrapOnMain(
-            long expectedGeneration, final VehicleDriveOutingPolicyProfile.Capabilities resolved) {
+    void observeServicesOnMain(
+            final long generation,
+            final VehicleDriveOutingPolicyProfile.Capabilities resolved,
+            final VehicleDriveOutingRuntimeProbe.ServiceLifecycle lifecycle,
+            final Executor dispatch) {
+        final HookMethod observer =
+                new HookMethod() {
+                    @Override
+                    protected void before(HookParam param) {
+                        suspendForServiceTransition(generation);
+                    }
+
+                    @Override
+                    protected void after(HookParam param) {
+                        onServiceChanged(generation, resolved, lifecycle.services, dispatch);
+                    }
+                };
         try {
-            bootstrapTransactionOnMain(expectedGeneration, resolved);
+            synchronized (lifecycleLock) {
+                if (!isCurrent(generation) || serviceHooks != null) return;
+                try {
+                    final AgentContext installingContext = context;
+                    serviceHooks =
+                            VehicleDriveOutingPolicyHookTransaction.install(
+                                    installer(installingContext),
+                                    Arrays.asList(
+                                            new VehicleDriveOutingPolicyHookTransaction.Request(
+                                                    lifecycle.create, observer),
+                                            new VehicleDriveOutingPolicyHookTransaction.Request(
+                                                    lifecycle.stop, observer)));
+                } catch (VehicleDriveOutingPolicyHookTransaction.InstallFailure failure) {
+                    serviceHooks = failure.pendingCleanup();
+                    throw failure;
+                }
+            }
+        } catch (Exception failure) {
+            reportFailure("oem-service-observer-install-failed", failure);
+            return;
+        }
+        // Observe first, then take the initial snapshot on the same looper.
+        bootstrapOnMain(generation, resolved, lifecycle.services);
+    }
+
+    private static VehicleDriveOutingPolicyHookTransaction.Installer installer(
+            final AgentContext context) {
+        return new VehicleDriveOutingPolicyHookTransaction.Installer() {
+            @Override
+            public HookHandle install(java.lang.reflect.Member member, HookMethod callback) {
+                return context.hooker().hook(member, callback);
+            }
+        };
+    }
+
+    // Called with lifecycleLock held.
+    private boolean isCurrent(long generation) {
+        return !stopped && !failureReported && context != null && generation == lifecycleGeneration;
+    }
+
+    private void suspendForServiceTransition(long generation) {
+        final AgentContext suspended;
+        synchronized (lifecycleLock) {
+            if (!isCurrent(generation)) return;
+            serviceTransitions++;
+            serviceEpoch++;
+            if (!running) return;
+            running = false;
+            callbackFence.close();
+            state.suspend();
+            notifications.clear();
+            suspended = context;
+        }
+        try {
+            suspended.reportRetryableFault(
+                    SERVICE_FAULT, "oem-service-transition", new JSONObject());
+        } catch (Throwable failure) {
+            logServiceFailure("transition-status-failed", failure);
+        }
+    }
+
+    private void onServiceChanged(
+            final long generation,
+            final VehicleDriveOutingPolicyProfile.Capabilities resolved,
+            final VehicleDriveOutingRuntimeProbe.Resolver<Map<String, Object>> services,
+            Executor dispatch) {
+        try {
+            final long epoch;
+            final boolean wasReady;
+            final Object expectedService;
+            synchronized (lifecycleLock) {
+                if (!isCurrent(generation) || serviceTransitions == 0) return;
+                if (--serviceTransitions != 0 || serviceLossPending) return;
+                epoch = serviceEpoch;
+                wasReady = ready;
+                expectedService = confirmedService;
+            }
+            // Record a completed loss now; a later service start must not hide it.
+            PreflightFailure rejection = null;
+            if (wasReady) {
+                try {
+                    requireActiveService(services, expectedService);
+                } catch (PreflightFailure failure) {
+                    rejection = failure;
+                }
+            }
+            final PreflightFailure loss = rejection;
+            synchronized (lifecycleLock) {
+                if (!stableServiceEpoch(generation, epoch)) return;
+                if (loss != null) serviceLossPending = true;
+            }
+            // The terminal callback can remove the observer; leave the OEM stack first.
+            dispatch.execute(
+                    new Runnable() {
+                        @Override
+                        public void run() {
+                            if (loss != null) reportFailure(loss.reason, loss.getCause());
+                            else if (wasReady)
+                                resumeServicePolicy(generation, epoch, resolved, services);
+                            else bootstrapOnMain(generation, resolved, services);
+                        }
+                    });
+        } catch (final Throwable failure) {
+            final AgentContext activeContext;
+            synchronized (lifecycleLock) {
+                if (!isCurrent(generation)) return;
+                serviceLossPending = true;
+                activeContext = context;
+            }
+            // If the main looper rejects dispatch, report via the existing worker scheduler.
+            try {
+                activeContext
+                        .scheduler()
+                        .submit(
+                                new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        reportFailure("oem-service-dispatch-failed", failure);
+                                    }
+                                });
+            } catch (Throwable dispatchFailure) {
+                logServiceFailure("fault-report-failed", dispatchFailure);
+            }
+        }
+    }
+
+    // Called with lifecycleLock held.
+    private boolean stableServiceEpoch(long generation, long epoch) {
+        return isCurrent(generation)
+                && serviceTransitions == 0
+                && !serviceLossPending
+                && serviceEpoch == epoch;
+    }
+
+    private void resumeServicePolicy(
+            long generation,
+            long epoch,
+            VehicleDriveOutingPolicyProfile.Capabilities resolved,
+            VehicleDriveOutingRuntimeProbe.Resolver<Map<String, Object>> services) {
+        try {
+            final Object expectedService;
+            synchronized (lifecycleLock) {
+                if (!stableServiceEpoch(generation, epoch) || running) return;
+                expectedService = confirmedService;
+            }
+            callbackFence.drain();
+            requireActiveService(services, expectedService);
+            long sampledAccGeneration = state.accGeneration();
+            boolean liveAccOn = false;
+            Integer liveMode = null;
+            try {
+                liveAccOn = readAccOn(resolved);
+                if (liveAccOn) liveMode = Integer.valueOf(readMode(resolved));
+            } catch (Throwable failure) {
+                logServiceFailure("resume-readback-unavailable", failure);
+            }
+            final AgentContext resumed;
+            synchronized (lifecycleLock) {
+                if (!stableServiceEpoch(generation, epoch)) return;
+                state.resume(sampledAccGeneration, liveAccOn, liveMode);
+                callbackFence.open();
+                running = true;
+                resumed = context;
+            }
+            resumed.clearFault(SERVICE_FAULT);
+        } catch (PreflightFailure failure) {
+            reportFailure(failure.reason, failure.getCause());
+        } catch (Throwable failure) {
+            reportFailure("oem-service-revalidation-failed", failure);
+        }
+    }
+
+    private static void logServiceFailure(String reason, Throwable failure) {
+        AgentDiagnostics.error(
+                AGENT_ID,
+                "outing.service",
+                reason,
+                "exception",
+                AgentDiagnostics.failureClass(failure));
+    }
+
+    private void bootstrapOnMain(
+            long expectedGeneration,
+            VehicleDriveOutingPolicyProfile.Capabilities resolved,
+            VehicleDriveOutingRuntimeProbe.Resolver<Map<String, Object>> startedServices) {
+        try {
+            bootstrapTransactionOnMain(expectedGeneration, resolved, startedServices);
         } catch (Throwable failure) {
             state.stop();
             synchronized (lifecycleLock) {
@@ -231,40 +454,40 @@ public final class VehicleDriveOutingPolicyRuntime implements AgentAsync {
     }
 
     private void bootstrapTransactionOnMain(
-            long expectedGeneration, final VehicleDriveOutingPolicyProfile.Capabilities resolved)
+            long expectedGeneration,
+            final VehicleDriveOutingPolicyProfile.Capabilities resolved,
+            VehicleDriveOutingRuntimeProbe.Resolver<Map<String, Object>> startedServices)
             throws Exception {
-        final AgentContext installingContext;
+        final long epoch;
         synchronized (lifecycleLock) {
-            if (stopped
-                    || failureReported
-                    || expectedGeneration != lifecycleGeneration
-                    || context == null) return;
-            installingContext = context;
+            if (!isCurrent(expectedGeneration)
+                    || serviceTransitions != 0
+                    || serviceLossPending
+                    || ready
+                    || hooks != null
+                    || installingPolicy) return;
+            epoch = serviceEpoch;
         }
-        boolean initialAccOn = false;
+        final Object service;
         try {
-            initialAccOn = readAccOn(resolved);
-        } catch (Throwable failure) {
-            AgentDiagnostics.error(
-                    AGENT_ID,
-                    "outing.bootstrap",
-                    "acc-unavailable",
-                    "exception",
-                    AgentDiagnostics.failureClass(failure));
-        }
-        state.start(expectedGeneration, initialAccOn);
-        if (initialAccOn) {
-            try {
-                state.onConfirmedMode(readMode(resolved));
-            } catch (Throwable failure) {
-                AgentDiagnostics.error(
-                        AGENT_ID,
-                        "outing.bootstrap",
-                        "mode-unavailable",
-                        "exception",
-                        AgentDiagnostics.failureClass(failure));
+            service = requireActiveService(startedServices, null);
+        } catch (PreflightFailure rejection) {
+            if (!rejection.reason.equals(serviceWaitReason)) {
+                serviceWaitReason = rejection.reason;
+                AgentDiagnostics.debug(
+                        AGENT_ID, "outing.service", "waiting", "reason", rejection.reason);
             }
+            return;
         }
+        AgentDiagnostics.debug(
+                AGENT_ID,
+                "profile.gate",
+                "accepted",
+                "process",
+                VehicleDriveOutingPolicyProfile.PROCESS,
+                "profile",
+                VehicleDriveOutingPolicyProfile.PROFILE_ID);
+        refreshPolicyState(expectedGeneration, resolved);
 
         List<VehicleDriveOutingPolicyHookTransaction.Request> requests = new ArrayList<>();
         requests.add(
@@ -282,32 +505,7 @@ public final class VehicleDriveOutingPolicyRuntime implements AgentAsync {
                         new HookMethod() {
                             @Override
                             protected void after(HookParam param) {
-                                AgentCallbackFence.Ticket ticket = callbackFence.enter();
-                                if (ticket == null) return;
-                                try {
-                                    if (resolved.listenerClass.isInstance(param.thiz())) {
-                                        Integer value = param.arg(0);
-                                        if (value != null) {
-                                            long snapshotToken = state.onAccState(value.intValue());
-                                            if (value.intValue() <= 0) notifications.clear();
-                                            if (snapshotToken >= 0) {
-                                                try {
-                                                    state.onAccSnapshot(
-                                                            snapshotToken, readMode(resolved));
-                                                } catch (Throwable failure) {
-                                                    AgentDiagnostics.error(
-                                                            AGENT_ID,
-                                                            "outing.acc",
-                                                            "mode-unavailable",
-                                                            "exception",
-                                                            AgentDiagnostics.failureClass(failure));
-                                                }
-                                            }
-                                        }
-                                    }
-                                } finally {
-                                    ticket.close();
-                                }
+                                observeAcc(param, resolved, expectedGeneration);
                             }
                         }));
         requests.add(
@@ -534,42 +732,49 @@ public final class VehicleDriveOutingPolicyRuntime implements AgentAsync {
                             }));
         }
 
-        final VehicleDriveOutingPolicyHookTransaction installed;
+        final AgentContext installingContext;
+        synchronized (lifecycleLock) {
+            if (!stableServiceEpoch(expectedGeneration, epoch)
+                    || hooks != null
+                    || installingPolicy) {
+                state.stop();
+                return;
+            }
+            installingPolicy = true;
+            installingContext = context;
+        }
+        VehicleDriveOutingPolicyHookTransaction installed = null;
+        VehicleDriveOutingPolicyHookTransaction.InstallFailure installFailure = null;
         try {
             installed =
                     VehicleDriveOutingPolicyHookTransaction.install(
-                            new VehicleDriveOutingPolicyHookTransaction.Installer() {
-                                @Override
-                                public HookHandle install(
-                                        java.lang.reflect.Member member, HookMethod callback) {
-                                    return installingContext.hooker().hook(member, callback);
-                                }
-                            },
-                            requests);
+                            installer(installingContext), requests);
         } catch (VehicleDriveOutingPolicyHookTransaction.InstallFailure failure) {
+            installFailure = failure;
+        } finally {
             synchronized (lifecycleLock) {
-                if (failure.pendingCleanup() != null) hooks = failure.pendingCleanup();
+                hooks = installFailure == null ? installed : installFailure.pendingCleanup();
+                installingPolicy = false;
             }
-            state.stop();
-            reportFailure("hook-install-failed", failure);
+        }
+        if (installFailure != null) {
+            reportFailure("hook-install-failed", installFailure);
             return;
         }
-        final boolean stale;
+        final boolean invalidated;
         synchronized (lifecycleLock) {
-            // Retain ownership before any rollback: native unhook may need a retry.
-            hooks = installed;
-            stale = stopped || failureReported || expectedGeneration != lifecycleGeneration;
-            if (!stale) running = true;
-        }
-        if (stale) {
-            state.stop();
-            installed.close();
-            synchronized (lifecycleLock) {
-                if (hooks == installed) hooks = null;
+            if (stopped) return; // The controller owns cleanup, including late handles.
+            invalidated = !stableServiceEpoch(expectedGeneration, epoch);
+            if (!invalidated) {
+                confirmedService = service;
+                callbackFence.open();
+                running = true;
             }
+        }
+        if (invalidated) {
+            reportFailure("oem-service-changed-during-install", null);
             return;
         }
-        callbackFence.open();
         AgentDiagnostics.info(
                 AGENT_ID,
                 "outing.hook",
@@ -579,6 +784,95 @@ public final class VehicleDriveOutingPolicyRuntime implements AgentAsync {
                 "hook_count",
                 HOOK_COUNT);
         reportReady();
+    }
+
+    private void refreshPolicyState(
+            long expectedGeneration, VehicleDriveOutingPolicyProfile.Capabilities resolved) {
+        boolean initialAccOn = false;
+        try {
+            initialAccOn = readAccOn(resolved);
+        } catch (Throwable failure) {
+            AgentDiagnostics.error(
+                    AGENT_ID,
+                    "outing.bootstrap",
+                    "acc-unavailable",
+                    "exception",
+                    AgentDiagnostics.failureClass(failure));
+        }
+        state.start(expectedGeneration, initialAccOn);
+        if (initialAccOn) {
+            try {
+                state.onConfirmedMode(readMode(resolved));
+            } catch (Throwable failure) {
+                AgentDiagnostics.error(
+                        AGENT_ID,
+                        "outing.bootstrap",
+                        "mode-unavailable",
+                        "exception",
+                        AgentDiagnostics.failureClass(failure));
+            }
+        }
+    }
+
+    private static Object requireActiveService(
+            VehicleDriveOutingRuntimeProbe.Resolver<Map<String, Object>> activeServices,
+            Object expected)
+            throws PreflightFailure {
+        final Map<String, Object> services;
+        try {
+            services = activeServices.resolve();
+        } catch (Throwable failure) {
+            throw new PreflightFailure("oem-service-unconfirmed", failure);
+        }
+        if (services != null
+                && services.containsKey(VehicleDriveOutingPolicyProfile.ALTERNATE_SERVICE_CLASS)) {
+            throw new PreflightFailure("oem-service-unsupported");
+        }
+        Object service =
+                services == null
+                        ? null
+                        : services.get(VehicleDriveOutingPolicyProfile.SERVICE_CLASS);
+        if (service == null || (expected != null && service != expected)) {
+            throw new PreflightFailure("oem-service-unconfirmed");
+        }
+        return service;
+    }
+
+    private void observeAcc(
+            HookParam param,
+            VehicleDriveOutingPolicyProfile.Capabilities resolved,
+            long generation) {
+        if (!resolved.listenerClass.isInstance(param.thiz())) return;
+        Integer value = param.arg(0);
+        if (value == null) return;
+        final AgentCallbackFence.Ticket ticket;
+        final long snapshotToken;
+        synchronized (lifecycleLock) {
+            if (!isCurrent(generation) || serviceLossPending) return;
+            if (!running) {
+                // Retain continuity evidence only. Never read CAN or act while suspended.
+                if (ready) state.onAccState(value.intValue());
+                return;
+            }
+            ticket = callbackFence.enter();
+            if (ticket == null) return;
+            snapshotToken = state.onAccState(value.intValue());
+            if (value.intValue() <= 0) notifications.clear();
+        }
+        try {
+            if (snapshotToken >= 0) {
+                state.onAccSnapshot(snapshotToken, readMode(resolved));
+            }
+        } catch (Throwable failure) {
+            AgentDiagnostics.error(
+                    AGENT_ID,
+                    "outing.acc",
+                    "mode-unavailable",
+                    "exception",
+                    AgentDiagnostics.failureClass(failure));
+        } finally {
+            ticket.close();
+        }
     }
 
     private void observeFeedback(
@@ -798,6 +1092,9 @@ public final class VehicleDriveOutingPolicyRuntime implements AgentAsync {
             if (stopped || failureReported) return;
             failureReported = true;
             running = false;
+            callbackFence.close();
+            ready = false;
+            confirmedService = null;
             callback = readiness;
         }
         state.stop();
