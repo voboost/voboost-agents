@@ -494,9 +494,8 @@ public final class LauncherAppsMetalLightTest {
         paint.setStyle(Paint.Style.FILL);
         canvas.drawCircle(48, 48, 11, paint);
         apply(source, capturedStock(false, 0));
-        assertTrue(
-                "the selected detail's centre is a light material",
-                luminance(source.getPixel(48, 48)) > 2100000);
+        assertEquals("the selected detail is shaded across its centre",
+                0xffb1bec8, source.getPixel(48, 48));
         assertTrue(
                 "the unselected outer body retains a darker material",
                 luminance(source.getPixel(48, 48)) > luminance(source.getPixel(86, 48)) + 500000);
@@ -703,9 +702,10 @@ public final class LauncherAppsMetalLightTest {
         for (int y = 18; y < 46; y++)
             for (int x = 22; x < 22 + (y - 18) / 2 + 1; x++) source.setPixel(x, y, Color.WHITE);
         apply(source, material(false));
-        assertCoolLight(source.getPixel(23, 24));
-        assertCoolLight(source.getPixel(25, 36));
-        assertCoolLight(source.getPixel(30, 44));
+        // The measured OEM-based gradient runs from #e8eef2 to #8195a3 over rows 18–45.
+        assertEquals("top of embedded artwork", 0xffdbe3e8, source.getPixel(23, 24));
+        assertEquals("middle of embedded artwork", 0xff9cacb7, source.getPixel(25, 36));
+        assertEquals("bottom of embedded artwork", 0xff8195a3, source.getPixel(30, 44));
         assertTrue(
                 luminance(source.getPixel(23, 24)) > luminance(source.getPixel(30, 44)) + 150000);
         assertTrue(
@@ -724,8 +724,8 @@ public final class LauncherAppsMetalLightTest {
             for (int x = 23; x < 41; x++)
                 if (x < 27 || x >= 37 || y < 27 || y >= 38) source.setPixel(x, y, Color.WHITE);
         apply(source, material(false));
-        assertCoolLight(source.getPixel(24, 24));
-        assertCoolLight(source.getPixel(24, 39));
+        assertEquals("upper edge of the inner line", 0xffe7edf1, source.getPixel(24, 24));
+        assertEquals("lower edge of the inner line", 0xff8598a6, source.getPixel(24, 39));
         assertEquals(source.getPixel(24, 39), source.getPixel(39, 39));
         assertTrue(
                 luminance(source.getPixel(24, 24)) > luminance(source.getPixel(24, 39)) + 150000);
@@ -791,14 +791,6 @@ public final class LauncherAppsMetalLightTest {
         bitmap.eraseColor(color);
         bitmap.setDensity(Bitmap.DENSITY_NONE);
         return bitmap;
-    }
-
-    private static void assertCoolLight(int pixel) {
-        assertEquals(255, Color.alpha(pixel));
-        assertTrue(Color.red(pixel) >= 200);
-        assertTrue(Color.red(pixel) < Color.green(pixel));
-        assertTrue(Color.green(pixel) < Color.blue(pixel));
-        assertTrue(Color.blue(pixel) < 255);
     }
 
     private static int luminance(int pixel) {
