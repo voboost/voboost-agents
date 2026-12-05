@@ -3,9 +3,22 @@ package com.pateo.voyah.mediaLand.isLand.view;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import android.app.Application;
+import android.content.ComponentName;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.media.AudioAttributes;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
+import android.media.session.MediaSessionManager;
+import android.media.session.PlaybackState;
+import android.os.Looper;
 
 import org.json.JSONObject;
 import org.junit.Before;
@@ -15,34 +28,40 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
+import org.robolectric.annotation.Implementation;
+import org.robolectric.annotation.Implements;
+import org.robolectric.shadows.ShadowMediaSessionManager;
+import org.robolectric.util.ReflectionHelpers;
+
+import com.qinggan.app.islandsdk.IslandClient;
+import com.qinggan.app.islandsdk.IslandItem;
 
 import ru.voboost.agents.AgentFixtureContexts;
 import ru.voboost.agents.HookCallback;
+import ru.voboost.agents.media.popupexternalapps.MediaPopupExternalAppsAgent;
 
 import java.lang.reflect.Member;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Set;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * media-popup-external-apps OEM chain (review-tail C) over the locked media-popup extract
- * (IsLandMediaClient.init / reqIsLand / onLandShow / hideView) and the media-enum extract
- * (WECAR_FLOW/DAB id-15 identity):
+ * Exercises external popup session selection, rendering and cleanup with the Free Android 9
+ * 6.0.3 Island fixture.
  *
- * <ul>
- *   <li>positive: the agent after-hooks init — the OEM original always runs and the stock client
- *       instance is captured; the agent then captures reqIsLand read-only: when the stock client
- *       shows its own media (the OEM callback), the external popup generation is cancelled — stock
- *       source precedence, the stock attach line is never touched;
- *   <li>stock: reqIsLand dedupes a same-enum/same-info repeat exactly once; onLandShow/hideView
- *       keep the OEM attach/detach cadence and stop() leaves the captured stock client's own
- *       lifecycle intact;
- *   <li>negative (behavioural): a host in a foreign package never installs the two hooks; the
- *       WECAR_FLOW and DAB id-15 enum entries stay distinct enum identities (never merged by the
- *       by-id lookup) and the stock sources keep their own names.
- * </ul>
+ * <p>The agent captures the stock client after init and yields ownership when stock attaches
+ * the media item or updates it while attached. Duplicate and empty stock requests preserve
+ * the external hide deadline. A foreign host is rejected before hook installation.
+ *
+ * <p>The fixture also checks stock request deduplication and the distinct WECAR_FLOW and DAB
+ * enum identities that share id 15.
  */
 @RunWith(RobolectricTestRunner.class)
 @Config(application = Application.class)
@@ -243,14 +262,292 @@ public final class MediaPopupOemChainTest {
         }
     }
 
+    @Test
+    @Config(shadows = RegistrationBlockingShadow.class)
+    public void stopRemovesListenerWhoseRegistrationWasInFlight() throws Throwable {
+        Application application = RuntimeEnvironment.getApplication();
+        RegistrationBlockingShadow manager =
+                (RegistrationBlockingShadow)
+                        Shadows.shadowOf(application.getSystemService(MediaSessionManager.class));
+        MediaPopupExternalAppsAgent agent = startAgent(application, TARGET, new RecordingHooks());
+        manager.running = ReflectionHelpers.getField(agent, "running");
+        FutureTask<Void> stop =
+                new FutureTask<>(
+                        () -> {
+                            assertTrue(manager.registered.await(3, TimeUnit.SECONDS));
+                            agent.stop();
+                            return null;
+                        });
+        Thread worker = new Thread(stop, "popup-fixture-stop");
+        worker.start();
+        try {
+            long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(3);
+            while (!stop.isDone() && System.nanoTime() < deadline) {
+                Shadows.shadowOf(Looper.getMainLooper()).idle();
+                Thread.yield();
+            }
+            stop.get(3, TimeUnit.SECONDS);
+            assertTrue(
+                    "stop must remove the listener registered before cleanup",
+                    manager.listeners().isEmpty());
+        } finally {
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            agent.stop();
+        }
+    }
+
+    @Implements(MediaSessionManager.class)
+    public static class RegistrationBlockingShadow extends ShadowMediaSessionManager {
+        final CountDownLatch registered = new CountDownLatch(1);
+        AtomicBoolean running;
+
+        @Implementation
+        @Override
+        protected void addOnActiveSessionsChangedListener(
+                MediaSessionManager.OnActiveSessionsChangedListener listener, ComponentName name) {
+            super.addOnActiveSessionsChangedListener(listener, name);
+            registered.countDown();
+            long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(3);
+            while (running.get() && System.nanoTime() < deadline) Thread.yield();
+            assertTrue("stop must enter while registration is in flight", !running.get());
+        }
+
+        Set<MediaSessionManager.OnActiveSessionsChangedListener> listeners() {
+            return ReflectionHelpers.getField(this, "listeners");
+        }
+    }
+
+    @Test
+    public void rejectedAttachRestoresStockTextAndArtwork() throws Throwable {
+        assertAttachFailureRestoresViews(false);
+    }
+
+    @Test
+    public void throwingAttachRestoresStockTextAndArtwork() throws Throwable {
+        assertAttachFailureRestoresViews(true);
+    }
+
+    private void assertAttachFailureRestoresViews(boolean throwsOnAttach) throws Throwable {
+        Application application = RuntimeEnvironment.getApplication();
+        RecordingHooks hooks = new RecordingHooks();
+        RejectingClient client = new RejectingClient();
+        MediaPopupExternalAppsAgent agent = startAgent(application, TARGET, hooks);
+        try {
+            hook(hooks, "init").invoke(new Object[] {client, application});
+            client.throwsOnAttach = throwsOnAttach;
+            client.getMediaName().setText("Stock title");
+            client.getMediaSinger().setText("Stock artist");
+            Drawable icon =
+                    new BitmapDrawable(
+                            application.getResources(),
+                            Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888));
+            client.getMediaIcon().setImageDrawable(icon);
+            render(agent, null, "rejected");
+            assertEquals(1, client.attempts);
+            assertEquals("Stock title", client.getMediaName().getText().toString());
+            assertEquals("Stock artist", client.getMediaSinger().getText().toString());
+            assertSame(icon, client.getMediaIcon().getDrawable());
+            assertTrue(IslandClient.ISLAND_REQUESTS.isEmpty());
+        } finally {
+            agent.stop();
+        }
+    }
+
+    @Test
+    public void emptySessionsDiscardQueuedPopupButKeepAnAcceptedPopupsHideDeadline()
+            throws Throwable {
+        Application application = RuntimeEnvironment.getApplication();
+        RecordingHooks hooks = new RecordingHooks();
+        IsLandMediaClient client = new IsLandMediaClient();
+        MediaPopupExternalAppsAgent agent = startAgent(application, TARGET, hooks);
+        MediaSession session = new MediaSession(application, "queued-popup");
+        try {
+            hook(hooks, "init").invoke(new Object[] {client, application});
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            MediaController controller =
+                    popupController(session, PlaybackState.STATE_PLAYING, "Track");
+            evaluate(agent, controller);
+            evaluate(agent);
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertTrue(IslandClient.ISLAND_REQUESTS.isEmpty());
+
+            evaluate(agent, controller);
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            evaluate(agent);
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(3, TimeUnit.SECONDS);
+            assertEquals(
+                    Arrays.asList("attach:MEDIA", "detach:MEDIA"), IslandClient.ISLAND_REQUESTS);
+        } finally {
+            agent.stop();
+            session.release();
+        }
+    }
+
+    @Test
+    public void rejectedReplacementKeepsPreviousAcceptedPopupHide() throws Throwable {
+        Application application = RuntimeEnvironment.getApplication();
+        RecordingHooks hooks = new RecordingHooks();
+        RejectingClient client = new RejectingClient();
+        MediaPopupExternalAppsAgent agent = startAgent(application, TARGET, hooks);
+        MediaSession session = new MediaSession(application, "replacement");
+        try {
+            client.accepted = true;
+            hook(hooks, "init").invoke(new Object[] {client, application});
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            MediaController controller =
+                    popupController(session, PlaybackState.STATE_PLAYING, "First");
+            evaluate(agent, controller);
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            client.accepted = false;
+            Shadows.shadowOf(controller).setMetadata(track("Second"));
+            evaluate(agent, controller);
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(3, TimeUnit.SECONDS);
+            assertEquals(
+                    Arrays.asList("attach:MEDIA", "detach:MEDIA"), IslandClient.ISLAND_REQUESTS);
+        } finally {
+            agent.stop();
+            session.release();
+        }
+    }
+
+    @Test
+    public void rejectedTimedDetachRemainsOwnedForStop() throws Throwable {
+        Application application = RuntimeEnvironment.getApplication();
+        RecordingHooks hooks = new RecordingHooks();
+        RejectingClient client = new RejectingClient();
+        MediaPopupExternalAppsAgent agent = startAgent(application, TARGET, hooks);
+        try {
+            client.accepted = true;
+            client.rejectDetach = true;
+            hook(hooks, "init").invoke(new Object[] {client, application});
+            render(agent, null, "external");
+            Shadows.shadowOf(Looper.getMainLooper()).idleFor(3, TimeUnit.SECONDS);
+            assertEquals(1, client.detachAttempts);
+            client.rejectDetach = false;
+            agent.stop();
+            agent.stop();
+            assertEquals(2, client.detachAttempts);
+            assertEquals(
+                    Arrays.asList("attach:MEDIA", "detach:MEDIA"), IslandClient.ISLAND_REQUESTS);
+        } finally {
+            agent.stop();
+        }
+    }
+
+    @Test
+    public void rejectedStopDetachAcceptsAnOemConfirmedAbsentItem() throws Throwable {
+        Application application = RuntimeEnvironment.getApplication();
+        RecordingHooks hooks = new RecordingHooks();
+        RejectingClient client = new RejectingClient();
+        MediaPopupExternalAppsAgent agent = startAgent(application, TARGET, hooks);
+        try {
+            client.accepted = true;
+            hook(hooks, "init").invoke(new Object[] {client, application});
+            render(agent, null, "external");
+            assertTrue(client.requestDetachIsland(client.getIslandItem()));
+            client.rejectDetach = true;
+            agent.stop();
+            agent.stop();
+            assertEquals(2, client.detachAttempts);
+        } finally {
+            agent.stop();
+        }
+    }
+
+    @Test
+    public void throwingStopDetachReportsPendingAndRetries() throws Throwable {
+        Application application = RuntimeEnvironment.getApplication();
+        RecordingHooks hooks = new RecordingHooks();
+        RejectingClient client = new RejectingClient();
+        MediaPopupExternalAppsAgent agent = startAgent(application, TARGET, hooks);
+        try {
+            client.accepted = true;
+            client.throwsOnDetach = true;
+            hook(hooks, "init").invoke(new Object[] {client, application});
+            render(agent, null, "external");
+            assertThrows(IllegalStateException.class, agent::stop);
+            client.throwsOnDetach = false;
+            agent.stop();
+            agent.stop();
+            assertEquals(2, client.detachAttempts);
+            assertEquals(
+                    Arrays.asList("attach:MEDIA", "detach:MEDIA"), IslandClient.ISLAND_REQUESTS);
+        } finally {
+            client.throwsOnDetach = false;
+            agent.stop();
+        }
+    }
+
+    @Test
+    public void sameTrackInPausedControllerDoesNotStealPlayingControllerWatch() throws Throwable {
+        Application application = RuntimeEnvironment.getApplication();
+        RecordingHooks hooks = new RecordingHooks();
+        MediaPopupExternalAppsAgent agent = startAgent(application, TARGET, hooks);
+        MediaSession first = new MediaSession(application, "first");
+        MediaSession second = new MediaSession(application, "second");
+        try {
+            IsLandMediaClient client = new IsLandMediaClient();
+            hook(hooks, "init").invoke(new Object[] {client, application});
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            MediaController paused = popupController(first, PlaybackState.STATE_PAUSED, "Shared");
+            MediaController playing =
+                    popupController(second, PlaybackState.STATE_PLAYING, "Shared");
+            evaluate(agent, paused, playing);
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            evaluate(agent, paused, playing);
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertTrue(Shadows.shadowOf(paused).getCallbacks().isEmpty());
+            assertEquals(1, Shadows.shadowOf(playing).getCallbacks().size());
+            assertEquals(
+                    java.util.Collections.singletonList("attach:MEDIA"),
+                    IslandClient.ISLAND_REQUESTS);
+        } finally {
+            agent.stop();
+            first.release();
+            second.release();
+        }
+    }
+
+    private static MediaController popupController(MediaSession session, int state, String title) {
+        MediaController controller = session.getController();
+        configureController(controller, AudioAttributes.USAGE_MEDIA, state);
+        Shadows.shadowOf(controller).setMetadata(track(title));
+        return controller;
+    }
+
+    private static MediaMetadata track(String title) {
+        return new MediaMetadata.Builder()
+                .putString(MediaMetadata.METADATA_KEY_TITLE, title)
+                .build();
+    }
+
+    private static void evaluate(MediaPopupExternalAppsAgent agent, MediaController... controllers)
+            throws ReflectiveOperationException {
+        Method method = agent.getClass().getDeclaredMethod("evaluateSessions", List.class);
+        method.setAccessible(true);
+        method.invoke(agent, Arrays.asList(controllers));
+    }
+
     public static class RejectingClient extends IsLandMediaClient {
         boolean accepted;
+        boolean throwsOnAttach;
+        boolean rejectDetach;
+        boolean throwsOnDetach;
         int attempts;
+        int detachAttempts;
 
         @Override
         public boolean requestAttachIsland(com.qinggan.app.islandsdk.IslandItem item) {
             attempts++;
+            if (throwsOnAttach) throw new IllegalStateException("attach transport failed");
             return accepted && super.requestAttachIsland(item);
+        }
+
+        @Override
+        public boolean requestDetachIsland(IslandItem item) {
+            detachAttempts++;
+            if (throwsOnDetach) throw new IllegalStateException("detach transport failed");
+            return !rejectDetach && super.requestDetachIsland(item);
         }
     }
 
@@ -333,15 +630,6 @@ public final class MediaPopupOemChainTest {
         } catch (Throwable ignored) {
         }
         return new JSONObject(config.toString());
-    }
-
-    /** Runs looper-posted agent work (listener registration etc.). */
-    private static void settleMainLooper() throws InterruptedException {
-        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
-        while (System.nanoTime() < deadline) {
-            Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
-            Thread.sleep(10L);
-        }
     }
 
     @Test

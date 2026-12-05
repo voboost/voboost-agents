@@ -12,16 +12,22 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
 import android.media.MediaMetadata;
 import android.media.session.MediaController;
 import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.TextUtils;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import ru.voboost.agents.*;
+import ru.voboost.agents.Agent;
+import ru.voboost.agents.AgentCleanup;
+import ru.voboost.agents.AgentConfig;
+import ru.voboost.agents.AgentContext;
+import ru.voboost.agents.AgentDiagnostics;
 import ru.voboost.agents.HookEngine;
 import ru.voboost.agents.HookHandle;
 import ru.voboost.agents.HookMethod;
@@ -29,34 +35,30 @@ import ru.voboost.agents.HookParam;
 import ru.voboost.reflect.Reflect;
 
 /**
- * media-popup-external-apps: shows the stock island media popup for any app
- * that is playing media — not only the OEM music applications.
+ * Shows the stock Island media popup for eligible Android media sessions.
  *
- * <h2>Design (blueprint doc 19 + user decision 2026-08-15)</h2> The agent runs
- * inside {@code com.qinggan.app.islandapp}. There is deliberately no package
- * allowlist: any active {@code STATE_PLAYING + USAGE_MEDIA} Android media
- * session with a title is eligible. The agent:
+ * <p>The agent runs inside {@code com.qinggan.app.islandapp} and selects the
+ * first active {@code STATE_PLAYING + USAGE_MEDIA} session with a title.
  *
  * <ul>
  *   <li>captures the existing singleton's initialized media client on the main
  *   thread and retains an {@code init(Context)} after-hook for early startup;
- *   <li>observes accepted stock attach and updates of the currently attached
- *   item: only an actual stock takeover cancels the external popup generation;
- *   <li>registers a {@link MediaSessionManager} active-sessions listener (the
- *   A11 host already uses this API in-process for Cloud Desk; A9 access is a
- *   device probe gate) plus a {@link MediaController.Callback} on the selected
- *   controller for metadata changes;
- *   <li>renders through the captured stock client only: sanitized title/artist
- *   into {@code mediaName}/{@code mediaSinger}, artwork into
- *   {@code mediaIcon}, then the inherited {@code requestAttachIsland/
- *   requestDetachIsland(islandItem)} — exactly the OEM 70px media item, fixed
- *   3000 ms lifecycle, no fabricated {@code QinMediaInfo}, no call to
- *   {@code attachIsland} or {@code toMediaHomePage()}.
+ *   <li>yields external popup ownership after an accepted stock attach or a
+ *   stock UI update for the currently attached media item;
+ *   <li>registers a {@link MediaSessionManager} active-sessions listener and
+ *   watches the selected controller's metadata through a
+ *   {@link MediaController.Callback};
+ *   <li>writes sanitized title and artist into {@code mediaName} and
+ *   {@code mediaSinger}, writes artwork or the stock placeholder into
+ *   {@code mediaIcon}, and submits the existing OEM item to
+ *   {@code requestAttachIsland}.
  * </ul>
  *
- * <p>The host is accepted only after its exact class, method and field contract
- * is detected. Duplicate track keys never re-show; a new generation cancels
- * the pending hide.
+ * <p>The host must expose the required classes, methods and fields and have
+ * access to active Android media sessions. The agent deduplicates against the
+ * last accepted track key and clears it on stock takeover or stop. Successful
+ * external attachment schedules a hide after 3000 ms. An accepted replacement
+ * or stock takeover supersedes the previous hide.
  *
  * <h2>AgentConfig</h2> Agent config slice: {@code {"enabled": true}} while
  * {@code agentIslandExternalMediaPopup} is on.
@@ -76,21 +78,23 @@ public final class MediaPopupExternalAppsAgent implements Agent {
 
     private AgentContext ctx;
     private HookHandle initHook;
-    private HookHandle reqIsLandHook;
+    private HookHandle requestAttachHook;
     private HookHandle updateUiHook;
     private Capabilities capabilities;
     private final ThreadLocal<Boolean> externalAttach = new ThreadLocal<>();
     private final AtomicBoolean running = new AtomicBoolean(false);
     private final AtomicLong generation = new AtomicLong(0);
     private final AtomicReference<Object> clientRef = new AtomicReference<>(null);
-    private final AtomicBoolean sessionsAccessible = new AtomicBoolean(false);
-    private final AtomicBoolean popupOwned = new AtomicBoolean(false);
+    private final Object popupLock = new Object();
+    private volatile OwnedPopup ownedPopup;
     private final Handler main = new Handler(Looper.getMainLooper());
     private String lastShownKey;
     private List<MediaController> latestControllers;
-    private volatile MediaSessionManager.OnActiveSessionsChangedListener sessionListener;
-    private volatile MediaController watchedController;
-    private volatile MediaController.Callback watchedCallback;
+    // These registrations and their removal are confined to the main looper.
+    private MediaSessionManager sessionManager;
+    private MediaSessionManager.OnActiveSessionsChangedListener sessionListener;
+    private MediaController watchedController;
+    private MediaController.Callback watchedCallback;
 
     @Override
     public void start(AgentContext ctx) {
@@ -133,7 +137,7 @@ public final class MediaPopupExternalAppsAgent implements Agent {
                                         AGENT_ID, "stock-client.capture", "complete");
                             }
                         });
-        reqIsLandHook =
+        requestAttachHook =
                 hooker.hook(
                         capabilities.requestAttach,
                         new HookMethod() {
@@ -167,9 +171,9 @@ public final class MediaPopupExternalAppsAgent implements Agent {
                                 if (item != null && current == item) yieldToStock();
                             }
                         });
-        if (!initHook.installed() || !reqIsLandHook.installed() || !updateUiHook.installed()) {
+        if (!initHook.installed() || !requestAttachHook.installed() || !updateUiHook.installed()) {
             initHook.unhook();
-            reqIsLandHook.unhook();
+            requestAttachHook.unhook();
             updateUiHook.unhook();
             AgentDiagnostics.error(AGENT_ID, "hook.install", "incomplete-rolled-back");
             throw new IllegalStateException("IsLandMediaClient hooks not installed");
@@ -198,53 +202,34 @@ public final class MediaPopupExternalAppsAgent implements Agent {
     public void stop() {
         AgentDiagnostics.debug(AGENT_ID, "agent.stop", "requested", "running", running.get());
         running.set(false);
-        latestControllers = null;
         generation.incrementAndGet();
-        main.removeCallbacksAndMessages(null);
-        unregisterSessionListener();
+        if (ctx == null) return;
+        ctx.scheduler()
+                .runOnMainThreadAndWait(
+                        new Runnable() {
+                            @Override
+                            public void run() {
+                                main.removeCallbacksAndMessages(null);
+                                latestControllers = null;
+                                try {
+                                    OwnedPopup popup = ownedPopup;
+                                    if (popup != null) detachPopup(popup);
+                                } finally {
+                                    unregisterSessionListener();
+                                }
+                            }
+                        });
         if (initHook != null) {
             AgentCleanup.unhook(initHook);
             initHook = null;
         }
-        if (reqIsLandHook != null) {
-            AgentCleanup.unhook(reqIsLandHook);
-            reqIsLandHook = null;
+        if (requestAttachHook != null) {
+            AgentCleanup.unhook(requestAttachHook);
+            requestAttachHook = null;
         }
         if (updateUiHook != null) {
             AgentCleanup.unhook(updateUiHook);
             updateUiHook = null;
-        }
-        final Object client = clientRef.get();
-        if (client != null && popupOwned.get()) {
-            final long current = generation.get();
-            ctx.scheduler()
-                    .runOnMainThreadAndWait(
-                            new Runnable() {
-                                @Override
-                                public void run() {
-                                    // Detach only a popup this generation still owns;
-                                    // never close one the stock client took over.
-                                    if (generation.get() != current
-                                            || !popupOwned.compareAndSet(true, false)) {
-                                        AgentDiagnostics.debug(
-                                                AGENT_ID,
-                                                "popup.detach",
-                                                "ignored-stale-generation");
-                                        return;
-                                    }
-                                    Object item = ctx.reflect().getField(client, FIELD_ISLAND_ITEM);
-                                    if (item != null) {
-                                        ctx.reflect().call(client, "requestDetachIsland", item);
-                                        AgentDiagnostics.debug(
-                                                AGENT_ID, "popup.detach", "requested-on-stop");
-                                    } else {
-                                        AgentDiagnostics.debug(
-                                                AGENT_ID,
-                                                "popup.detach",
-                                                "ignored-item-unavailable");
-                                    }
-                                }
-                            });
         }
         clientRef.set(null);
         lastShownKey = null;
@@ -274,24 +259,28 @@ public final class MediaPopupExternalAppsAgent implements Agent {
                     || !ImageView.class.isAssignableFrom(mediaIcon.getType())) {
                 throw new NoSuchFieldException("island-media-view-field-shape");
             }
-            Method requestAttach = null;
-            Method requestDetach = null;
             Class<?> mediaInfo =
                     Class.forName("com.qinggan.media.helper.base.bean.QinMediaInfo", false, target);
             Method updateUi = cls.getDeclaredMethod("updateUI", mediaInfo);
             Class<?> itemType = islandItem.getType();
-            requestAttach =
+            Method requestAttach =
                     MediaPopupExternalAppsHookLookup.uniquePublicHierarchyMethod(
                             cls, "requestAttachIsland", itemType);
-            requestDetach =
+            Method requestDetach =
                     MediaPopupExternalAppsHookLookup.uniquePublicHierarchyMethod(
                             cls, "requestDetachIsland", itemType);
+            Method isAttached =
+                    MediaPopupExternalAppsHookLookup.uniquePublicHierarchyMethod(
+                            cls, "isIslandItemAttach", itemType);
             if (updateUi == null
                     || updateUi.getParameterTypes().length != 1
                     || updateUi.getReturnType() != void.class
                     || requestAttach == null
                     || requestAttach.getReturnType() != boolean.class
-                    || requestDetach == null) {
+                    || requestDetach == null
+                    || requestDetach.getReturnType() != boolean.class
+                    || isAttached == null
+                    || isAttached.getReturnType() != boolean.class) {
                 throw new NoSuchMethodException("island-render-contract");
             }
             Class<?> center = Class.forName("com.qinggan.app.vehicle.IslandCenter", false, target);
@@ -360,11 +349,10 @@ public final class MediaPopupExternalAppsAgent implements Agent {
     }
 
     private void yieldToStock() {
-        popupOwned.set(false);
+        setOwnedPopup(null);
         generation.incrementAndGet();
         lastShownKey = null;
-        // Generation invalidation cancels only our queued render/hide work.
-        // Session registration and metadata observation must keep running.
+        // Leave the session registrations active so the next media track can be observed.
         AgentDiagnostics.info(AGENT_ID, "popup.priority", "yielded-to-stock");
     }
 
@@ -402,12 +390,14 @@ public final class MediaPopupExternalAppsAgent implements Agent {
                                         @Override
                                         public void onActiveSessionsChanged(
                                                 List<MediaController> controllers) {
-                                            postEvaluate(controllers);
+                                            if (running.get() && sessionListener == this)
+                                                postEvaluate(controllers);
                                         }
                                     };
                             manager.addOnActiveSessionsChangedListener(listener, null);
+                            sessionManager = manager;
                             sessionListener = listener;
-                            sessionsAccessible.set(true);
+                            if (!running.get()) return;
                             List<MediaController> active = manager.getActiveSessions(null);
                             AgentDiagnostics.info(
                                     AGENT_ID,
@@ -417,8 +407,6 @@ public final class MediaPopupExternalAppsAgent implements Agent {
                                     active == null ? 0 : active.size());
                             evaluateSessions(active);
                         } catch (Throwable t) {
-                            // A9 probe gate: without MediaSession access the
-                            // agent stays inert and the OEM popup is untouched.
                             AgentDiagnostics.error(
                                     AGENT_ID,
                                     "session.listener",
@@ -435,26 +423,16 @@ public final class MediaPopupExternalAppsAgent implements Agent {
     private void unregisterSessionListener() {
         AgentDiagnostics.debug(AGENT_ID, "session.listener", "removal-requested");
         try {
-            MediaController controller = watchedController;
-            MediaController.Callback callback = watchedCallback;
-            if (controller != null && callback != null) {
-                controller.unregisterCallback(callback);
-                watchedController = null;
-                watchedCallback = null;
+            try {
+                clearControllerWatch();
+            } finally {
+                if (sessionListener != null) {
+                    sessionManager.removeOnActiveSessionsChangedListener(sessionListener);
+                    sessionListener = null;
+                    sessionManager = null;
+                    AgentDiagnostics.debug(AGENT_ID, "session.listener", "removed");
+                }
             }
-            MediaSessionManager.OnActiveSessionsChangedListener listener = sessionListener;
-            if (listener == null || !sessionsAccessible.get()) {
-                AgentDiagnostics.debug(AGENT_ID, "session.listener", "ignored-not-registered");
-                return;
-            }
-            Object context = appContext();
-            Object service = ctx.reflect().call(context, "getSystemService", "media_session");
-            if (!(service instanceof MediaSessionManager)) {
-                throw new IllegalStateException("media-session-manager-unavailable-on-stop");
-            }
-            ((MediaSessionManager) service).removeOnActiveSessionsChangedListener(listener);
-            sessionListener = null;
-            AgentDiagnostics.debug(AGENT_ID, "session.listener", "removed");
         } catch (Throwable t) {
             AgentDiagnostics.error(
                     AGENT_ID,
@@ -495,11 +473,7 @@ public final class MediaPopupExternalAppsAgent implements Agent {
             return;
         }
         latestControllers = new ArrayList<>(controllers);
-        // Route the bounded decision through the pure policy: every callback
-        // marshals a snapshot and the policy owns eligibility, winner choice
-        // (first eligible in list order) and lastShownKey dedupe. The decision
-        // carries only the track key, so the winner controller is re-resolved
-        // from the same snapshot with the same key contract.
+        // Each policy entry shares its position with the corresponding controller.
         final List<MediaController> candidates = new ArrayList<>(controllers.size());
         final List<MediaPopupExternalAppsSessionPolicy.Session> sessions =
                 new ArrayList<>(controllers.size());
@@ -519,26 +493,14 @@ public final class MediaPopupExternalAppsAgent implements Agent {
                         lastShownKey);
         MediaController winner = null;
         if (decision != MediaPopupExternalAppsSessionPolicy.Decision.NONE) {
-            // Resolve the eligible winner for BOTH outcomes: on show it
-            // renders, on duplicate it is still the session under watch —
-            // the original inline loop kept watching before dedupe, and a
-            // same-session track change only arrives through the watched
-            // controller's metadata callback.
-            for (MediaController controller : candidates) {
-                if (trackKey(controller).equals(decision.trackKey())) {
-                    winner = controller;
-                    break;
-                }
-            }
+            winner = candidates.get(decision.winnerIndex());
         }
         watchController(winner);
         if (winner == null || !decision.show()) {
-            // None eligible, or the duplicate-track dedupe: keep the watch
-            // (winner still resolved above) but never re-render — the
-            // original loop returned before the render tail on dedupe, so
-            // repeat metadata callbacks must not re-pop or restart the
-            // 3s hide timer.
+            // A duplicate keeps its controller watch and the current hide deadline.
             if (decision == MediaPopupExternalAppsSessionPolicy.Decision.NONE) {
+                // Invalidate a render queued before the last eligible session disappeared.
+                generation.incrementAndGet();
                 AgentDiagnostics.debug(
                         AGENT_ID,
                         "session.evaluate",
@@ -580,54 +542,56 @@ public final class MediaPopupExternalAppsAgent implements Agent {
     }
 
     private void watchController(final MediaController winner) {
-        if (winner == null) {
-            if (watchedController != null && watchedCallback != null) {
-                watchedController.unregisterCallback(watchedCallback);
-            }
-            watchedController = null;
-            watchedCallback = null;
-            AgentDiagnostics.debug(AGENT_ID, "session.watch", "cleared");
-            return;
-        }
-        if (winner == watchedController) {
-            AgentDiagnostics.debug(
-                    AGENT_ID, "session.watch", "retained", "package", winner.getPackageName());
-            return;
-        }
-        if (watchedController != null && watchedCallback != null) {
-            watchedController.unregisterCallback(watchedCallback);
-        }
-        watchedController = winner;
-        watchedCallback =
-                new MediaController.Callback() {
-                    @Override
-                    public void onMetadataChanged(MediaMetadata metadata) {
-                        postEvaluate(sessionsOf(winner));
-                    }
-                };
+        if (!running.get() || winner == watchedController) return;
         try {
-            winner.registerCallback(watchedCallback, main);
+            clearControllerWatch();
+            if (winner == null) return;
+            MediaController.Callback callback =
+                    new MediaController.Callback() {
+                        @Override
+                        public void onMetadataChanged(MediaMetadata metadata) {
+                            if (running.get() && watchedCallback == this)
+                                postEvaluate(sessionsOf());
+                        }
+                    };
+            try {
+                winner.registerCallback(callback, main);
+            } catch (RuntimeException registrationFailure) {
+                // Registration can fail after taking effect. Keep the exact handle if cleanup
+                // also fails so stop can retry it.
+                try {
+                    winner.unregisterCallback(callback);
+                } catch (RuntimeException cleanupFailure) {
+                    registrationFailure.addSuppressed(cleanupFailure);
+                    watchedController = winner;
+                    watchedCallback = callback;
+                }
+                throw registrationFailure;
+            }
+            watchedController = winner;
+            watchedCallback = callback;
             AgentDiagnostics.debug(
                     AGENT_ID, "session.watch", "registered", "package", winner.getPackageName());
-        } catch (Throwable t) {
+        } catch (RuntimeException failure) {
             AgentDiagnostics.error(
                     AGENT_ID,
                     "session.watch",
-                    "registration-failed",
-                    "package",
-                    winner.getPackageName(),
+                    "update-failed",
                     "exception",
-                    AgentDiagnostics.failureClass(t));
+                    AgentDiagnostics.failureClass(failure));
         }
     }
 
-    private List<MediaController> sessionsOf(MediaController anchor) {
+    private void clearControllerWatch() {
+        if (watchedController == null) return;
+        watchedController.unregisterCallback(watchedCallback);
+        watchedController = null;
+        watchedCallback = null;
+    }
+
+    private List<MediaController> sessionsOf() {
         try {
-            Object context = appContext();
-            Object service = ctx.reflect().call(context, "getSystemService", "media_session");
-            if (service instanceof MediaSessionManager) {
-                return ((MediaSessionManager) service).getActiveSessions(null);
-            }
+            if (sessionManager != null) return sessionManager.getActiveSessions(null);
         } catch (Throwable t) {
             AgentDiagnostics.error(
                     AGENT_ID,
@@ -639,7 +603,7 @@ public final class MediaPopupExternalAppsAgent implements Agent {
         return null;
     }
 
-    /** Render through the stock client views and run the OEM 3 s lifecycle. */
+    /** Render through the stock client views and schedule a hide after an accepted attach. */
     private void render(
             String title, String artist, Bitmap artwork, long current, String shownKey) {
         Object client = clientRef.get();
@@ -653,15 +617,30 @@ public final class MediaPopupExternalAppsAgent implements Agent {
             AgentDiagnostics.debug(AGENT_ID, "popup.render", "ignored-island-item-unavailable");
             return;
         }
-        setText(r.getField(client, FIELD_MEDIA_NAME), title);
-        setText(r.getField(client, FIELD_MEDIA_SINGER), artist);
-        Object icon = r.getField(client, FIELD_MEDIA_ICON);
-        if (artwork != null) setBitmap(icon, artwork);
-        else if (icon instanceof ImageView)
-            ((ImageView) icon).setImageResource(capabilities.placeholder);
+        Object titleView = r.getField(client, FIELD_MEDIA_NAME);
+        Object artistView = r.getField(client, FIELD_MEDIA_SINGER);
+        Object iconView = r.getField(client, FIELD_MEDIA_ICON);
+        if (!(titleView instanceof TextView)
+                || !(artistView instanceof TextView)
+                || !(iconView instanceof ImageView)) {
+            AgentDiagnostics.debug(AGENT_ID, "popup.render", "ignored-stock-views-unavailable");
+            return;
+        }
+        TextView name = (TextView) titleView;
+        TextView singer = (TextView) artistView;
+        ImageView icon = (ImageView) iconView;
+        CharSequence previousTitle = TextUtils.stringOrSpannedString(name.getText());
+        CharSequence previousArtist = TextUtils.stringOrSpannedString(singer.getText());
+        Drawable previousArtwork = icon.getDrawable();
+        boolean attached = false;
         try {
+            // OEM attaches these same views and can consume their contents during this call.
+            name.setText(title);
+            singer.setText(artist);
+            if (artwork != null) icon.setImageBitmap(artwork);
+            else icon.setImageResource(capabilities.placeholder);
             externalAttach.set(Boolean.TRUE);
-            if (!Boolean.TRUE.equals(r.callRequired(client, "requestAttachIsland", item))) return;
+            attached = Boolean.TRUE.equals(r.callRequired(client, "requestAttachIsland", item));
         } catch (RuntimeException failure) {
             AgentDiagnostics.error(
                     AGENT_ID,
@@ -669,12 +648,18 @@ public final class MediaPopupExternalAppsAgent implements Agent {
                     "attach-failed",
                     "exception",
                     AgentDiagnostics.failureClass(failure));
-            return;
         } finally {
             externalAttach.remove();
+            if (!attached) {
+                name.setText(previousTitle);
+                singer.setText(previousArtist);
+                icon.setImageDrawable(previousArtwork);
+            }
         }
+        if (!attached) return;
         lastShownKey = shownKey;
-        popupOwned.set(true);
+        final OwnedPopup popup = new OwnedPopup(client, item, current);
+        setOwnedPopup(popup);
         AgentDiagnostics.info(
                 AGENT_ID,
                 "popup.render",
@@ -689,30 +674,40 @@ public final class MediaPopupExternalAppsAgent implements Agent {
                 new Runnable() {
                     @Override
                     public void run() {
-                        if (!running.get() || generation.get() != current) {
-                            AgentDiagnostics.debug(
-                                    AGENT_ID, "popup.detach", "ignored-stale-generation");
-                            return;
-                        }
-                        if (!popupOwned.compareAndSet(true, false)) return;
-                        Object stillClient = clientRef.get();
-                        if (stillClient == null) {
-                            AgentDiagnostics.debug(
-                                    AGENT_ID, "popup.detach", "ignored-stock-client-unavailable");
-                            return;
-                        }
-                        Object stillItem = ctx.reflect().getField(stillClient, FIELD_ISLAND_ITEM);
-                        if (stillItem != null) {
-                            ctx.reflect().call(stillClient, "requestDetachIsland", stillItem);
-                            AgentDiagnostics.info(
-                                    AGENT_ID, "popup.detach", "complete", "generation", current);
-                        } else {
-                            AgentDiagnostics.debug(
-                                    AGENT_ID, "popup.detach", "ignored-island-item-unavailable");
+                        if (!running.get()) return;
+                        try {
+                            detachPopup(popup);
+                        } catch (RuntimeException failure) {
+                            AgentDiagnostics.error(
+                                    AGENT_ID,
+                                    "popup.detach",
+                                    "cleanup-pending",
+                                    "exception",
+                                    AgentDiagnostics.failureClass(failure));
                         }
                     }
                 },
                 POPUP_DURATION_MS);
+    }
+
+    private void setOwnedPopup(OwnedPopup popup) {
+        synchronized (popupLock) {
+            ownedPopup = popup;
+        }
+    }
+
+    private void detachPopup(OwnedPopup popup) {
+        if (ownedPopup != popup) return;
+        Reflect r = ctx.reflect();
+        if (!Boolean.TRUE.equals(r.callRequired(popup.client, "requestDetachIsland", popup.item))
+                && !Boolean.FALSE.equals(
+                        r.callRequired(popup.client, "isIslandItemAttach", popup.item))) {
+            throw new IllegalStateException("island-popup-detach-pending");
+        }
+        synchronized (popupLock) {
+            if (ownedPopup == popup) ownedPopup = null;
+        }
+        AgentDiagnostics.info(AGENT_ID, "popup.detach", "complete", "generation", popup.generation);
     }
 
     /** Marshals one MediaController into the pure policy Session snapshot. */
@@ -800,25 +795,9 @@ public final class MediaPopupExternalAppsAgent implements Agent {
                 art, Math.round(width * scale), Math.round(height * scale), true);
     }
 
-    private static String trackKey(MediaController controller) {
-        MediaMetadata metadata = controller.getMetadata();
-        String mediaId =
-                metadata == null ? "" : stringOf(metadata, MediaMetadata.METADATA_KEY_MEDIA_ID);
-        return MediaPopupExternalAppsIslandMetadataPolicy.trackKey(
-                controller.getPackageName(), mediaId, titleOf(controller), artistOf(controller));
-    }
-
     private static String stringOf(MediaMetadata metadata, String key) {
         String value = metadata.getString(key);
         return value == null ? "" : value;
-    }
-
-    private static void setText(Object view, String text) {
-        if (view instanceof TextView) ((TextView) view).setText(text == null ? "" : text);
-    }
-
-    private static void setBitmap(Object view, Bitmap bitmap) {
-        if (view instanceof ImageView) ((ImageView) view).setImageBitmap(bitmap);
     }
 
     private String hostPackage() {
@@ -869,6 +848,18 @@ public final class MediaPopupExternalAppsAgent implements Agent {
                     "message",
                     AgentDiagnostics.failureMessage(t));
             return null;
+        }
+    }
+
+    private static final class OwnedPopup {
+        final Object client;
+        final Object item;
+        final long generation;
+
+        OwnedPopup(Object client, Object item, long generation) {
+            this.client = client;
+            this.item = item;
+            this.generation = generation;
         }
     }
 

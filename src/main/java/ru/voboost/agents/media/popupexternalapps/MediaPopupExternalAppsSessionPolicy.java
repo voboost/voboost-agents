@@ -1,6 +1,6 @@
 package ru.voboost.agents.media.popupexternalapps;
 
-import ru.voboost.agents.*;
+import java.util.List;
 
 /**
  * Pure selection/dedupe policy over an immutable external-media snapshot.
@@ -45,19 +45,26 @@ public final class MediaPopupExternalAppsSessionPolicy {
     /** Immutable ordered snapshot of all active sessions. */
     public interface Snapshot {
 
-        java.util.List<Session> sessions();
+        List<Session> sessions();
     }
 
     /** Bounded decision for one evaluate pass. */
     public static final class Decision {
-        public static final Decision NONE = new Decision(null, false);
+        public static final Decision NONE = new Decision(-1, null, false);
 
+        private final int winnerIndex;
         private final String trackKey;
         private final boolean show;
 
-        private Decision(String trackKey, boolean show) {
+        private Decision(int winnerIndex, String trackKey, boolean show) {
+            this.winnerIndex = winnerIndex;
             this.trackKey = trackKey;
             this.show = show;
+        }
+
+        /** The winner's position in this snapshot, or -1 when nothing is eligible. */
+        public int winnerIndex() {
+            return winnerIndex;
         }
 
         /** The winning session's dedupe key, or null when nothing is eligible. */
@@ -68,14 +75,6 @@ public final class MediaPopupExternalAppsSessionPolicy {
         /** True iff the popup must be (re)shown for the winner. */
         public boolean show() {
             return show;
-        }
-
-        static Decision deduplicated(String trackKey) {
-            return new Decision(trackKey, false);
-        }
-
-        static Decision show(String trackKey) {
-            return new Decision(trackKey, true);
         }
     }
 
@@ -89,21 +88,18 @@ public final class MediaPopupExternalAppsSessionPolicy {
      */
     public static Decision evaluate(Snapshot snapshot, String lastShownKey) {
         if (snapshot == null) return Decision.NONE;
-        java.util.List<Session> sessions = snapshot.sessions();
+        List<Session> sessions = snapshot.sessions();
         if (sessions == null) return Decision.NONE;
-        Session winner = null;
-        for (Session session : sessions) {
-            if (session == null) continue;
-            if (!session.isPlaying() || !session.isMediaUsage()) continue;
-            if (session.title() == null || session.title().trim().isEmpty()) continue;
-            winner = session;
-            break;
+        for (int index = 0; index < sessions.size(); index++) {
+            Session session = sessions.get(index);
+            if (session == null || !session.isPlaying() || !session.isMediaUsage()) continue;
+            String title = session.title();
+            if (title == null || title.trim().isEmpty()) continue;
+            String key =
+                    MediaPopupExternalAppsIslandMetadataPolicy.trackKey(
+                            session.packageName(), session.mediaId(), title, session.artist());
+            return new Decision(index, key, !key.equals(lastShownKey));
         }
-        if (winner == null) return Decision.NONE;
-        String key =
-                MediaPopupExternalAppsIslandMetadataPolicy.trackKey(
-                        winner.packageName(), winner.mediaId(), winner.title(), winner.artist());
-        if (key.equals(lastShownKey)) return Decision.deduplicated(key);
-        return Decision.show(key);
+        return Decision.NONE;
     }
 }

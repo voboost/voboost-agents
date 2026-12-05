@@ -59,6 +59,17 @@ public class IsLandMediaClient extends IslandClient {
         return accepted;
     }
 
+    public boolean isIslandItemAttach(IslandItem item) {
+        return currentIslandItem == item;
+    }
+
+    @Override
+    public boolean requestDetachIsland(IslandItem item) {
+        boolean accepted = super.requestDetachIsland(item);
+        if (accepted && currentIslandItem == item) currentIslandItem = null;
+        return accepted;
+    }
+
     /** VERBATIM shape (source line 133): public init, OEM body priority. */
     public void init(Context context) {
         super.init(context);
