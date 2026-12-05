@@ -2,9 +2,15 @@
 
 Агент: vehicle-display-auto-lift
 Статус: stable
-Процесс: com.qinggan.app.vehiclesetting
+Целевой процесс: com.qinggan.app.vehiclesetting
 
 ## Совместимость
+
+chip = 8155
+vehicle = free
+android = 9
+powertrain = ev | hybrid
+market = china | global
 
 Free, 8155, Android 9, EV или гибрид, Китай или глобальный рынок. Для работы нужны штатная строка в разделе «Настройки вождения», подходящая конфигурация Free A9, доступ к штатному CAN-сервису и известное состояние настройки.
 

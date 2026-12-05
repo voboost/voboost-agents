@@ -1,0 +1,3 @@
+# Guest Driving memory slot
+
+A supported Free guest can open the existing OEM Driving memory row and save slot 1. The OEM callback owns the save and retains control of its position and memory slots. The agent suppresses only the cloud upload inside a confirmed guest slot-1 save. Other OEM actions remain active. The agent changes no account identity, sends no motion command and writes no duplicate position. Disabling the agent restores the OEM panel. Host tests cover the three panel shapes, unchanged account and unsupported cases, and teardown. Cold vehicle acceptance must separately demonstrate that the seat controller recalls the OEM slot after power-down.

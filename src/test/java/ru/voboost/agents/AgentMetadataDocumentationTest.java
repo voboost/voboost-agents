@@ -39,7 +39,9 @@ class AgentMetadataDocumentationTest {
                     "vehicle-display-auto-lift",
                     "vehicle-drive-forced-ev",
                     "vehicle-drive-outing",
-                    "vehicle-drive-pedestrian-warning");
+                    "vehicle-drive-pedestrian-warning",
+                    "vehicle-restore-drive",
+                    "vehicle-restore-seats");
     private static final String[] AXES = {"chip", "vehicle", "android", "powertrain", "market"};
 
     @Test

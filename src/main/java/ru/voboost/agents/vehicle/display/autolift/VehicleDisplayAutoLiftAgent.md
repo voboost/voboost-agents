@@ -2,9 +2,15 @@
 
 Agent: vehicle-display-auto-lift
 Status: stable
-Process: com.qinggan.app.vehiclesetting
+Target process: com.qinggan.app.vehiclesetting
 
 ## Compatibility
+
+chip = 8155
+vehicle = free
+android = 9
+powertrain = ev | hybrid
+market = china | global
 
 Free, 8155, Android 9, EV or hybrid, China or global. The runtime requires the OEM Drive Preferences row, an eligible A9 Free configuration, access to the OEM CAN service and a valid auto-lift value.
 

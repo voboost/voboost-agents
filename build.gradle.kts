@@ -845,6 +845,7 @@ val rootClassOwnership: Map<String, Set<String>> =
         "ru/voboost/agents/i18n/ru/I18nRuAdmission" to setOf("i18n-ru", "i18n-en"),
         "ru/voboost/agents/i18n/ru/I18nRuResourceProbe" to setOf("i18n-ru", "i18n-en"),
         "ru/voboost/agents/AgentCanBus" to setOf("vehicle-drive-forced-ev", "vehicle-drive-pedestrian-warning"),
+        "ru/voboost/agents/AgentGuestAccount" to setOf("vehicle-restore-drive", "vehicle-restore-seats"),
         "ru/voboost/agents/AgentCanBusAcc" to setOf("vehicle-drive-forced-ev", "vehicle-drive-pedestrian-warning"),
         "ru/voboost/agents/AgentBinaryPatchPlan" to setOf("font-cyrillic"),
         "ru/voboost/agents/AgentEvents" to setOf("settings", "ui-qinggan", "vehicle-drive-forced-ev", "vehicle-drive-outing"),

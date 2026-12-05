@@ -20,5 +20,8 @@
         "i18n-ru",
         "i18n-en"
     ],
-    "developmentCandidates": []
+    "developmentCandidates": [
+        "vehicle-restore-drive",
+        "vehicle-restore-seats"
+    ]
 }
