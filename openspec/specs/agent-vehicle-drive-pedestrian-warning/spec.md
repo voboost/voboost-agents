@@ -2,9 +2,22 @@
 
 ## Purpose
 
-Define how `vehicle-drive-pedestrian-warning` preserves an explicit disabled choice across vehicle power cycles.
+Define how `vehicle-drive-pedestrian-warning` preserves an explicit disabled choice across vehicle power cycles and ships its cluster module.
 
 ## Requirements
+
+### Requirement: The release catalog carries the cluster module
+
+The stable `vehicle-drive-pedestrian-warning` agent ships its QNX `light` module with the release. When the build receives the compiled module directory through `pwNativeModuleDirectory`, `generateManifest` SHALL list the agent with exactly one QNX `light` target for `libagent-vehicle-drive-pedestrian-warning.so` (`qnx`/`cluster`/`voboost-agent3-v1`) beside its Android targets, and `verifyPwNativeModuleLayout` SHALL accept that module before the catalog is generated. The product release closure owns building the module with `runQnxPwModuleBuild` and passing the directory in every build; the product specification gates that step.
+
+#### Scenario: The release build receives the compiled cluster module
+
+- **WHEN** `buildRelease` runs with `pwNativeModuleDirectory` naming the compiled `libagent-vehicle-drive-pedestrian-warning.so`
+- **THEN** the generated `agents.json` lists exactly one Cluster target for the agent and its process is `light`
+
+# Gate: ./gradlew :test --tests 'ru.voboost.agents.AgentManifestSchemaTest.manifestUsesVersionlessCoreAndTargetLevelModuleIdentity'
+
+Gate contract: Maps: Requirement `The release catalog carries the cluster module`; Scenario `The release build receives the compiled cluster module`. Preconditions: `runQnxPwModuleBuild` produced `build/cluster/pw-inert/libagent-vehicle-drive-pedestrian-warning.so` and the Gradle build runs with `-PpwNativeModuleDirectory=build/cluster/pw-inert`, as the product release closure does. Observable result: The named test compares the generated catalog's Cluster process set of every agent and requires exactly `light` for `vehicle-drive-pedestrian-warning`; without the property the same test requires no Cluster target for that agent. Evidence boundary: Host catalog generation after the module layout check only; QNX loading, indicator masking and the product closure's own build steps remain separate.
 
 ### Requirement: Cluster PW visual authority is a transient disabled observation
 

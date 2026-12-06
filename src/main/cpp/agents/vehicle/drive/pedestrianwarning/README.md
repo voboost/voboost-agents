@@ -8,4 +8,6 @@ When the cached value is true, the agent probes the current Screen and indicator
 
 Production entry: `src/agent.cpp`. Backend and ownership probes: `src/backend.cpp`, `src/mask.cpp`, `src/ui_probe*.cpp`, `src/layout.cpp`. Tests are colocated in `tests/`; `tests/agent.cpp` explicitly provides no CAN/lease service. The product `testPwNative` task runs the saved-setting and mask checks. Host checks do not prove OEM rendering.
 
+The release package ships this module: `runQnxPwModuleBuild` compiles it with the QNX SDK, and `generateManifest` adds the agent's `light` target when `-PpwNativeModuleDirectory` names the compiled module. The product release closure performs both steps in every build.
+
 [Developer guide](../../../../../../../../voboost/docs-dev/cluster-pw-visual-observer.md) · [License](../../../../../../../LICENSE)

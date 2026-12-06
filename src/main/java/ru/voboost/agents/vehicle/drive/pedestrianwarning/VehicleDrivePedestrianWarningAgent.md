@@ -15,6 +15,8 @@ Remembers the driver's disabled pedestrian-warning sound and restores it when th
 
 The daemon discovers `VehicleDrivePedestrianWarningNative.rs` through `native.source` and the generated registry. The agent owns its native state machine; the daemon owns state, configuration, logs, transport and revocable execution authority. Java supplies structural OEM probes and explicit UI choices, not another CAN writer. The native transport requires the supported Qinggan/Dongfeng capabilities; logical Java applicability alone does not prove that transport support.
 
+The release also ships the agent's QNX module `libagent-vehicle-drive-pedestrian-warning.so` as the `light` target of the same catalog entry. It hides the OFF indicator on the cluster; see the [Cluster PW indicator guide](../../../../../../../../../../voboost/docs-dev/cluster-pw-visual-observer.md) and the [module README](../../../../../../../cpp/agents/vehicle/drive/pedestrianwarning/README.md).
+
 Logical and native applicability are restricted to the implemented Dongfeng/8155 Free backend on Android 9 and 11. Native execution on NXP or Dreamer remains unavailable. Exact runtime capability probes remain necessary; firmware identifiers and APK hashes do not select support. This restriction does not change Java targets, options or the saved driver choice.
 
 OEM `HUM_VSP_FUNCTION_SW` values are `1` for disabled sound and `2` for enabled sound. The current code probes UI endpoints symbolically and captures their explicit choice. CAN feedback alone is not user intent: OEM startup may also change vehicle state.
