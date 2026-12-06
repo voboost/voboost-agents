@@ -8,4 +8,6 @@
 
 Вход модуля: `src/agent.cpp`. Backend и пробы владения: `src/backend.cpp`, `src/mask.cpp`, `src/ui_probe*.cpp`, `src/layout.cpp`. Тесты находятся в `tests/`; `tests/agent.cpp` намеренно не предоставляет CAN/lease-сервис. Product-задача `testPwNative` проверяет сохранённую настройку и маску. Host-проверки не доказывают отрисовку OEM.
 
+Release-пакет поставляет этот модуль: `runQnxPwModuleBuild` собирает его с QNX SDK, а `generateManifest` добавляет цель `light` агента, когда `-PpwNativeModuleDirectory` указывает на собранный модуль. Product release closure выполняет оба шага в каждой сборке.
+
 [Руководство разработчика](../../../../../../../../voboost/docs-dev/cluster-pw-visual-observer.ru.md) · [Лицензия](../../../../../../../LICENSE)

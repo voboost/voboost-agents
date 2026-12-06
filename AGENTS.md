@@ -24,7 +24,8 @@
 # Catalog and signing
 
 - `agents.json` contains semantic agent data. `file` and `entryClass` belong to each target row, not to the logical agent row.
-- The release profile declares stable agents and explicit development candidates. Candidates retain nonstable metadata and may live with their tests and specs in this tree; the default release payload includes stable agents only. `-PvoboostAgentSet=development` includes executable candidates for development verification; `buildRelease` accepts only the stable release set.
+- The release profile declares stable agents and explicit development candidates. Every build is release-only: `voboostAgentSet` accepts `release` only, candidates retain nonstable metadata and may live with their tests and specs in this tree without entering the payload, and `buildRelease` builds the stable release set.
+- The stable `vehicle-drive-pedestrian-warning` agent ships its QNX `light` module in every release. `runQnxPwModuleBuild` compiles `libagent-vehicle-drive-pedestrian-warning.so` from `src/main/cpp/agents/vehicle/drive/pedestrianwarning`, and `generateManifest` catalogues the `light` target when `-PpwNativeModuleDirectory` names the compiled module; the product release closure passes that directory in every build.
 - `agents.json.sig` is a raw 64-byte Ed25519 signature over exact `agents.json` bytes. Signing keys come only from protected environment inputs.
 
 # Commands
