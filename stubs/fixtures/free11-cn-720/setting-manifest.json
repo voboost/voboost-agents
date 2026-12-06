@@ -11,8 +11,6 @@
   ],
   "apkSha256": "1eaea0295f7f610b2caffa78e3991e5dbebcd608740eced62c919625c5a35eb2",
   "decompiledProject": "Setting-1eaea0295f7f-free-11-chinese-20260530-7.2.0",
-  "originRecord": "/Users/vitaly/Yandex.Disk.localized/voyah-source/decompiled/Setting-1eaea0295f7f-free-11-chinese-20260530-7.2.0/APK_ORIGIN.md",
-  "retainedApkLocation": "voyah-source-images/voyah-free-11-chinese-20260530-7.2.0/extracted-system/system/priv-app/Setting-release-signed/Setting-release-signed.apk",
   "targetSdk": {
     "declared": 30,
     "effective": 30,

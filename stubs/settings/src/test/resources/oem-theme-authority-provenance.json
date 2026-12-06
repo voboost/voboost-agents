@@ -1,7 +1,5 @@
 {
-  "source": "/Users/vitaly/voyemu-new/.local/inputs/free-09-chinese-20260106-6.0.3/originals/theme/defaulttheme/simple/Setting-release-signed.apk",
   "apkSha256": "0100be25ea09fa2781447c95179c196e910a352b190af95bda31418594cbcb07",
-  "profile": "/Users/vitaly/voyemu-new/profiles/free-09-chinese-20260106-6.0.3/profile.json",
   "profileKey": "original.theme.sha256.simple/Setting-release-signed.apk",
   "files": [
     {
@@ -33,7 +31,6 @@
   "schemaVersion": 2,
   "firmware": "free-09-chinese-20260106-6.0.3",
   "defaultAuthority": {
-    "source": "/Users/vitaly/voyemu-new/.local/inputs/free-09-chinese-20260106-6.0.3/originals/Setting.apk",
     "apkSha256": "93ecb87389b62d8cdeb38c3ee19d41902addcbc36b79845c69981de26f6f30d3",
     "profileKey": "original.Setting.sha256",
     "decompilerOrigin": "Setting-93ecb87389b6-free-09-chinese-20260106-6.0.3/APK_ORIGIN.md",
@@ -42,35 +39,30 @@
         "path": "res/drawable/radio_button_text_color_selector.xml",
         "fixture": "oem-theme/default/res/drawable/radio_button_text_color_selector.xml",
         "decodedSha256": "d82be28384e6a5b9f4596a5f64ce7b765805b3c221282da05ccf027160112e72",
-        "decodedSource": "/Users/vitaly/Yandex.Disk.localized/voyah-source/qinggan/free-09-chinese-20260106-6.0.3/decompiled/Setting-release-signed/app/src/main/res/drawable/radio_button_text_color_selector.xml",
         "apkEntrySha256": "ad2b0075e428d70a3a1f0744503462302506d7217d97f4fa782a5384234196de"
       },
       {
         "path": "res/color/btn_text_common_selector.xml",
         "fixture": "oem-theme/default/res/color/btn_text_common_selector.xml",
         "decodedSha256": "af7c475e0976e12acc24b3d9bd830a4bfe21e219e670f634a7c893e526dc845c",
-        "decodedSource": "/Users/vitaly/Yandex.Disk.localized/voyah-source/qinggan/free-09-chinese-20260106-6.0.3/decompiled/Setting-release-signed/app/src/main/res/color/btn_text_common_selector.xml",
         "apkEntrySha256": "cfbd099e117102202c08e7dd6f493e3f9755ba529a97009486c6ee491c14bebd"
       },
       {
         "path": "res/drawable/btn_common_selector.xml",
         "fixture": "oem-theme/default/res/drawable/btn_common_selector.xml",
         "decodedSha256": "e3ca62a0caf0a34004556d094dad29d12ba01f6746eeba64c114a471d542fb00",
-        "decodedSource": "/Users/vitaly/Yandex.Disk.localized/voyah-source/qinggan/free-09-chinese-20260106-6.0.3/decompiled/Setting-release-signed/app/src/main/res/drawable/btn_common_selector.xml",
         "apkEntrySha256": "867de0bcabff52f7e500a86593738444b4084082fdcb591a374090449f1f672a"
       },
       {
         "path": "res/drawable/radio_group_height_70_bg.xml",
         "fixture": "oem-theme/default/res/drawable/radio_group_height_70_bg.xml",
         "decodedSha256": "99e87a5e1e8d0ac9af2f6aaf610e81a8420f3b71cdb96a5bd86233ed5389996a",
-        "decodedSource": "/Users/vitaly/Yandex.Disk.localized/voyah-source/qinggan/free-09-chinese-20260106-6.0.3/decompiled/Setting-release-signed/app/src/main/res/drawable/radio_group_height_70_bg.xml",
         "apkEntrySha256": "f682d6ea04cbb0e3ce9266c2da1da249ac4ba853a28417c336a949e9c8bf2213"
       },
       {
         "path": "res/values/colors.xml",
         "fixture": "oem-theme/default/res/values/colors.xml",
-        "decodedSha256": "d6fe617d99bc1ab5f2eac225b23b178ca21728ee53f1a7c3f2c3f438b595f20f",
-        "decodedSource": "/Users/vitaly/Yandex.Disk.localized/voyah-source/qinggan/free-09-chinese-20260106-6.0.3/decompiled/Setting-release-signed/app/src/main/res/values/colors.xml"
+        "decodedSha256": "d6fe617d99bc1ab5f2eac225b23b178ca21728ee53f1a7c3f2c3f438b595f20f"
       }
     ],
     "note": "Decoded fixtures are exact retained JADX XML bytes; apkEntrySha256 hashes original binary XML when same ZIP path exists. Distinct hashes are intentional."

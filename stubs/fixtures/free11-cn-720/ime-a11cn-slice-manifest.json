@@ -22,14 +22,6 @@
     "hostAndroidApi": 30,
     "hostAndroidApiNote": "the A11 CN head unit runs API30 (profile free11-cn-720 SDK30); the retained APKs target 28 — different axes, mirroring the stage-030 SystemService finding",
     "firmware": "voyah-free-11-chinese-20260731-7.3.1 binaries shared with voyah-free-11-chinese-20260530-7.2.0 per apk-index occurrences (7.2.0;7.3.1)",
-    "retainedApkLocations": [
-      "voyah-source-images/voyah-free-11-chinese-20260731-7.3.1/extracted-system/system/priv-app/QGIME-release-signed/QGIME-release-signed.apk",
-      "voyah-source-images/voyah-free-11-chinese-20260731-7.3.1/extracted-system/system/priv-app/QGIME-second-signed/QGIME-second-signed.apk"
-    ],
-    "originRecords": [
-      "voyah-source/decompiled/QGIME-b77b3bbb1926-free-11-chinese-20260731-7.3.1/APK_ORIGIN.md",
-      "voyah-source/decompiled/QGIME-second-signed-f64c1346884d-free-11-chinese-20260731-7.3.1/APK_ORIGIN.md"
-    ],
     "verifiedBy": "stage 054: rclone download from yd:voyah-images/qinggan/free-11-chinese-20260731-7.3.1/..., sha256 == pinned apk-index values for both, aapt2 xmltree manifest pair diff is exactly the package attribute"
   },
   "dexParity": {

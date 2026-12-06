@@ -17,8 +17,6 @@
     "compileSdkVersion": 28,
     "hostAndroidApi": 28,
     "firmware": "voyah-free-09-chinese-20260106-6.0.3",
-    "retainedApkLocation": "voyah-source-images/voyah-free-09-chinese-20260106-6.0.3/extracted-system/system/priv-app/QGIME-second-signed/QGIME-second-signed.apk",
-    "originRecord": "voyah-source/decompiled/QGIME-second-signed-cd7c1dd6ae6f-free-09-chinese-20260106-6.0.3/APK_ORIGIN.md",
     "verifiedBy": "stage 052: rclone download from yd:voyah-images/qinggan/free-09-chinese-20260106-6.0.3/extracted-system/system/priv-app/QGIME-second-signed/QGIME-second-signed.apk, sha256 == pinned apk-index value, aapt2 xmltree manifest diff vs primary is exactly the package attribute"
   },
   "dexParity": {
