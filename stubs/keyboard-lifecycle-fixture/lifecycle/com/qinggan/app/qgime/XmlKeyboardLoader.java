@@ -12,8 +12,8 @@ import java.io.IOException;
 /**
  * Stage-062 (059b) branch-limited Java port of the origin
  * {@code com.qinggan.app.qgime.XmlKeyboardLoader}
- * (raw oracle: stubs/oem-evidence/ime/task-062/
- * dexdump-d-XmlKeyboardLoader-a09.txt, 2031 lines; loadKeyboard = 678 insns
+ * (raw oracle: the stage-062 dexdump-d-XmlKeyboardLoader-a09.txt, 2031
+ * lines, not retained in this repository; loadKeyboard = 678 insns
  * at DEX 142088, loadSkbTemplate = 610 insns; helper/attribute-name
  * constants carried verbatim).
  *
