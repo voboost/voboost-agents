@@ -14,8 +14,6 @@
     "compileSdkVersion": 28,
     "hostAndroidApi": 28,
     "firmware": "voyah-free-09-chinese-20260106-6.0.3",
-    "retainedApkLocation": "extracted-system/system/priv-app/QGIME-release-signed/QGIME-release-signed.apk",
-    "originRecord": "decompiled/QGIME-b4ed93c09a9a-free-09-chinese-20260106-6.0.3/APK_ORIGIN.md",
     "verifiedBy": "stage 033 host re-hash (sha256 match of the retained original), zip integrity intact, aapt badging confirms package/sdkVersion26/targetSdkVersion28/compileSdkVersion28"
   },
   "slice": {

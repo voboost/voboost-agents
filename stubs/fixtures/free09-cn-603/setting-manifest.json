@@ -11,8 +11,6 @@
   ],
   "apkSha256": "93ecb87389b62d8cdeb38c3ee19d41902addcbc36b79845c69981de26f6f30d3",
   "decompiledProject": "Setting-93ecb87389b6-free-09-chinese-20260106-6.0.3",
-  "originRecord": "/decompiled/Setting-93ecb87389b6-free-09-chinese-20260106-6.0.3/APK_ORIGIN.md",
-  "retainedApkLocation": "extracted-system/system/priv-app/Setting-release-signed/Setting-release-signed.apk",
   "targetSdk": {
     "declared": 30,
     "effective": 30,

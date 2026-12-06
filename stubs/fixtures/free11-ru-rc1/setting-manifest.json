@@ -11,8 +11,6 @@
   ],
   "apkSha256": "3910f3f194802ad5f4660b812869e4627364c04e1aa6e49396c411db492e62af",
   "decompiledProject": "Setting-3910f3f19480-free-11-russian-20260318-rc1",
-  "originRecord": "/decompiled/Setting-3910f3f19480-free-11-russian-20260318-rc1/APK_ORIGIN.md",
-  "retainedApkLocation": "extracted-system/system/priv-app/Setting-release-signed/Setting-release-signed.apk",
   "targetSdk": {
     "declared": 30,
     "effective": 30,

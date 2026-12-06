@@ -14,8 +14,6 @@
     "targetSdkVersionNote": "absent in the release manifest (no android:targetSdkVersion attribute); platform default applies on the Android 9 / API28 head unit",
     "hostAndroidApi": 28,
     "firmware": "voyah-free-09-chinese-20260106-6.0.3",
-    "retainedApkLocation": "extracted-system/system/priv-app/SystemService-release/SystemService-release.apk",
-    "originRecord": "decompiled/SystemService-release-2a62d362cf27-free-09-chinese-20260106-6.0.3/APK_ORIGIN.md",
     "verifiedBy": "stage 028 OEM contract audit (bytecode) + stage 030 re-hash of the retained original on this host"
   },
   "provenContract": {

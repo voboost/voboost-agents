@@ -22,14 +22,6 @@
     "hostAndroidApi": 30,
     "hostAndroidApiNote": "the A11 RU head unit runs API30 (profile SDK30); the retained APKs target 28 — different axes, mirroring the stage-030 SystemService finding",
     "firmware": "voyah-free-11-russian-20250510-rc7.1",
-    "retainedApkLocations": [
-      "extracted-system/system/priv-app/QGIME-release-signed/QGIME-release-signed.apk",
-      "extracted-system/system/priv-app/QGIME-second-signed/QGIME-second-signed.apk"
-    ],
-    "originRecords": [
-      "decompiled/QGIME-b2082d9909af-free-11-russian-20250510-rc7.1/APK_ORIGIN.md",
-      "decompiled/QGIME-second-signed-f55a9b107827-free-11-russian-20250510-rc7.1/APK_ORIGIN.md"
-    ],
     "verifiedBy": "stage 055: rclone download from qinggan/<fw>/extracted-system/system/priv-app/..., sha256 == pinned apk-index values for both, aapt2 xmltree manifest pair diff is exactly the package attribute"
   },
   "dexParity": {

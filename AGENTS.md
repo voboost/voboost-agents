@@ -16,10 +16,7 @@
 
 # OEM evidence
 
-- Use the retained corpus `` for OEM research; do not pull and decompile device APKs again. Start with `docs/00-index.md`; retrieval uses `tools/rag/voyah_rag.py`, with generated indexes in `rag/`.
-- For Free Android 9 6.0.3 CN Settings, the primary source is `decompiled/Setting-93ecb87389b6-free-09-chinese-20260106-6.0.3` under that corpus. Verify artifact identity through `APK_ORIGIN.md`; critical decompiled control flow requires retained bytecode evidence.
-- `decompiled/Setting-0845f65e4b03-free-09-chinese-20230712-evr8155` is an older 8155 EV reference, not hybrid evidence. Prefer the 6.0.3 baseline when they differ, record the difference, and do not infer cross-firmware compatibility.
-- The shared UI ABI lives in `src/main/java/ru/voboost/ui`; the Qinggan OEM implementation lives in its `qinggan/` package. Verify geometry against the target OEM layouts and `docs/07-ui` in the corpus; preserve the existing prohibition on Voboost-owned geometry and fallback UI.
+- The shared UI ABI lives in `src/main/java/ru/voboost/ui`; the Qinggan OEM implementation lives in its `qinggan/` package. Verify geometry against the target OEM layouts; preserve the existing prohibition on Voboost-owned geometry and fallback UI.
 
 # Catalog and signing
 
