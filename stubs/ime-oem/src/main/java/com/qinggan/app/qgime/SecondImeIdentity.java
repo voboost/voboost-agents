@@ -15,9 +15,9 @@ package com.qinggan.app.qgime;
  * {@link ImeHookAdapter} — a carrier for DEX-evidenced constants and the
  * ONLY code difference between the primary and second APK builds, per the
  * stage-052/054 airtight normalized {@code dexdump -d} diffs over all
- * classes (stubs/oem-evidence/ime/task-052/dexdump-d-normalized.diff,
- * stubs/oem-evidence/ime/task-054/dexdump-d-normalized.diff,
- * artifacts-task-055/dexdump-d-normalized-{rc71,rc1}.diff): the two
+ * classes (the stage-052/054 dexdump-d-normalized.diff and the stage-055
+ * dexdump-d-normalized-{rc71,rc1}.diff; the raw diffs are not retained in
+ * this repository): the two
  * BuildConfig string constants below and the QingganIME.getCurrentDisplayId
  * fallback branch. Everything else — all classes, all members, all
  * resources, all skb layouts — is byte-identical (CRC32) within each

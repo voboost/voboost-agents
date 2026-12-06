@@ -9,7 +9,8 @@ package com.qinggan.app.qgime;
  * {@link #getInstance()} (Holder idiom), {@link #getToggleStates()},
  * {@link #getTooggleStateForCnCand()}, {@link #isQwertyFirstMode()} and the
  * origin fields {@code mInputMode}/{@code mInputIcon}/{@code mToggleStateCnCand}
- * (raw oracle: stubs/oem-evidence/ime/task-061/dexdump-d-InputModeSwitcher-a09.txt).
+ * (raw oracle: the stage-061 dexdump-d-InputModeSwitcher-a09.txt, not
+ * retained in this repository).
  *
  * <p>The English-mode predicates mirror the origin semantics
  * (isEnglishWithSkb/isEnglishUpperCaseWithSkb) for the dispatch frame.</p>
@@ -149,7 +150,7 @@ public class InputModeSwitcher {
     /**
      * Branch-limited DEX translation of the origin member
      * {@code com.qinggan.app.qgime.InputModeSwitcher.switchModeForUserKey:(IZ)I}
-     * (DEX 131b6c; raw dump in stubs/oem-evidence/ime/task-045).
+     * (DEX 131b6c; the stage-045 raw dump is not retained in this repository).
      *
      * <p><b>NOT the full origin body.</b> Only the two review-verifiable
      * {@code onlyPassword == false && userKey == -2} branches are carried:
