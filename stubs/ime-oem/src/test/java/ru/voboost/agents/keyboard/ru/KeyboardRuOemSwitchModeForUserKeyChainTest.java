@@ -29,8 +29,9 @@ import ru.voboost.agents.HookEngine;
  * Stage-048: ONE connected mode observable on the A09 OEM slice instance
  * entry — {@code switcher.switchModeForUserKey(-2,false)} on the exact JVM
  * member {@code com.qinggan.app.qgime.InputModeSwitcher.switchModeForUserKey:(IZ)I}
- * (branch-limited DEX translation of the pinned origin DEX 131b6c recorded in
- * stubs/oem-evidence/ime/task-045) -> selected requested mode -> test-only
+ * (branch-limited DEX translation of the pinned origin DEX 131b6c; the
+ * stage-045 raw dump is not retained in this repository) -> selected
+ * requested mode -> test-only
  * native-save boundary in stub main ({@link InputModeSaveHookAdapter}) ->
  * production {@code KeyboardRuAgent.installSaveInputModeHook}/{@code HookCallback}
  * -> test-owned backup probe -> observed final mode.

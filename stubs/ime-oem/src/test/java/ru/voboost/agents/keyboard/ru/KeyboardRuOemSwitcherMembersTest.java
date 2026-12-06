@@ -16,8 +16,8 @@ import com.qinggan.app.qgime.InputModeSwitcher;
 /**
  * Stage-061 (report-059 step 059a): the InputModeSwitcher members the
  * production selector MATCH probes and the keyboard-ru bindings require,
- * translated from the A09 raw DEX oracle
- * (stubs/oem-evidence/ime/task-061/dexdump-d-InputModeSwitcher-a09.txt):
+ * translated from the A09 raw DEX oracle (the stage-061
+ * dexdump-d-InputModeSwitcher-a09.txt, not retained in this repository):
  *
  *  - {@code getInstance:()...} PUBLIC STATIC via the Holder idiom (DEX
  *    131590/131308) — lazily ONE instance;

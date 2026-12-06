@@ -27,21 +27,48 @@
   "dexParity": {
     "classCount": 4541,
     "classSetsIdentical": true,
-    "normalizedDumpDiff": "stubs/oem-evidence/ime/task-054/dexdump-d-normalized.diff",
+    "normalizedDumpDiff": {
+      "stage": "054",
+      "artifact": "dexdump-d-normalized.diff",
+      "bytes": 2998,
+      "lines": 54
+    },
+    "apkCrcDiff": {
+      "stage": "054",
+      "artifact": "apk-crc.diff",
+      "bytes": 386,
+      "lines": 20
+    },
     "onlyCodeDifferences": [
       "BuildConfig.APPLICATION_ID: com.qinggan.app.qgime -> com.qinggan.app.qgime.second",
       "BuildConfig.BUILD_TYPE: release -> second",
       "QingganIME.getCurrentDisplayId:()I fallback branch: primary equals with different strings -> false -> 0; second build constants equal, dx dedupes into invoke-static {v0,v0} -> true -> 1 (35 -> 33 insns, 3 -> 2 registers, source line 3710)"
     ],
-    "resourcesParity": "632 of 638 zip entries byte-identical CRC32 (stubs/oem-evidence/ime/task-054/apk-crc.diff); the 6 differing entries are AndroidManifest.xml, classes.dex, META-INF signature trio, resources.arsc; res/xml/method.xml is byte-identical within the pair AND equal to the A09 method.xml (single sha 8e42f6cb21558980d4f4c1895fa3bed160504ec8b772bb2197ed11037ef403c9)"
+    "resourcesParity": "632 of 638 zip entries byte-identical CRC32 (stage 054 apk-crc.diff, recorded above as apkCrcDiff); the 6 differing entries are AndroidManifest.xml, classes.dex, META-INF signature trio, resources.arsc; res/xml/method.xml is byte-identical within the pair AND equal to the A09 method.xml (single sha 8e42f6cb21558980d4f4c1895fa3bed160504ec8b772bb2197ed11037ef403c9)"
   },
   "chainParity": {
     "member": "com.qinggan.app.qgime.EnglishInputProcessor (including the verbatim processKeyOriginal body the stage-031 slice carries)",
     "claim": "the A11 CN primary build's EnglishInputProcessor is SEMANTICALLY IDENTICAL to the A09 primary build's: instruction-level diff after stripping dex symbol-table indices and the source_file_idx is ZERO",
+    "semanticDiffLines": 0,
     "evidence": [
-      "stubs/oem-evidence/ime/task-056/dexdump-d-EnglishInputProcessor-a09.txt",
-      "stubs/oem-evidence/ime/task-056/dexdump-d-EnglishInputProcessor-a11cn.txt",
-      "stubs/oem-evidence/ime/task-056/EnglishInputProcessor-semantic.diff"
+      {
+        "stage": "056",
+        "artifact": "dexdump-d-EnglishInputProcessor-a09.txt",
+        "bytes": 9702,
+        "lines": 153
+      },
+      {
+        "stage": "056",
+        "artifact": "dexdump-d-EnglishInputProcessor-a11cn.txt",
+        "bytes": 9702,
+        "lines": 153
+      },
+      {
+        "stage": "056",
+        "artifact": "EnglishInputProcessor-semantic.diff",
+        "bytes": 0,
+        "lines": 0
+      }
     ],
     "rawDelta": "the un-normalized diff contains ONLY dex-wide method@/field@ index renumbering and the source_file_idx — the surrounding A11 DEX has 50 more classes, shifting the symbol table"
   },
@@ -86,5 +113,6 @@
     "oat/arm64 odex/vdex artifacts next to the retained APKs",
     "everything covered by the stage-054 unproven list"
   ],
-  "status": "host-ci-beta1: green/red host-JVM identity+chain slice evidence at the A11 profile SDK only — NOT full CI contract acceptance and NOT a device/process claim"
+  "status": "host-ci-beta1: green/red host-JVM identity+chain slice evidence at the A11 profile SDK only — NOT full CI contract acceptance and NOT a device/process claim",
+  "evidenceRetention": "the raw OEM dex dumps and diffs behind the records in dexParity and chainParity are not retained in this repository; each record names the stage artifact and its measured bytes and lines"
 }

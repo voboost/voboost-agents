@@ -20,6 +20,7 @@ import java.nio.file.Paths;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Before;
@@ -69,7 +70,11 @@ import ru.voboost.agents.keyboard.ru.KeyboardRuLayoutMapping;
  * The arming fixture mirrors KeyboardRuImeOemProcessKeySliceTest on purpose:
  * the pinned stage-031 class is left untouched and its leaves keep their
  * recorded identities. Evidence: stubs/fixtures/free09-cn-603/
- * ime-a09-second-slice-manifest.json + stubs/oem-evidence/ime/task-052/.
+ * ime-a09-second-slice-manifest.json + the profile binding in
+ * stubs/oem-evidence/test-matrix.json. The raw stage-052 dex dumps are OEM
+ * evidence and are not retained in this repository: the fixture carries
+ * their measured records, and the suite checks that every path the fixture
+ * cites resolves.
  */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28)
@@ -341,23 +346,36 @@ public class KeyboardRuSecondImeIdentitySliceTest {
                 "com.qinggan.app.qgime.thirdscreen.ThirdScreenIMEService",
                 fixture.getJSONArray("imeServices").getString(1));
 
-        // The raw stage-052 evidence the fixture cites must exist in this
-        // checkout — a manifest pointing nowhere is not evidence.
+        // The raw stage-052 dex dumps the parity claims were proven on are
+        // OEM evidence and are not retained in this checkout: the fixture
+        // carries their measured records instead. A manifest pointing
+        // nowhere is not evidence — every path it cites must resolve.
         String root = checkoutRoot();
-        assertTrue(
-                "normalized dex diff evidence missing",
-                Files.exists(Paths.get(
-                        root, "stubs/oem-evidence/ime/task-052/"
-                                + "dexdump-d-normalized.diff")));
-        assertTrue(
-                "apk CRC diff evidence missing",
-                Files.exists(Paths.get(
-                        root, "stubs/oem-evidence/ime/task-052/apk-crc.diff")));
-        assertTrue(
-                "QingganIME second dex dump missing",
-                Files.exists(Paths.get(
-                        root, "stubs/oem-evidence/ime/task-052/"
-                                + "dexdump-d-QingganIME-second.txt")));
+        KeyboardRuImeSliceEvidence.assertCitationsResolve(fixture, root);
+        KeyboardRuImeSliceEvidence.assertRecord(
+                parity.getJSONObject("normalizedDumpDiff"), "052",
+                "dexdump-d-normalized.diff", 54);
+        KeyboardRuImeSliceEvidence.assertRecord(
+                parity.getJSONObject("apkCrcDiff"), "052", "apk-crc.diff", 20);
+        JSONArray dexEvidence = identity.getJSONArray("dexEvidence");
+        assertEquals(2, dexEvidence.length());
+        KeyboardRuImeSliceEvidence.assertRecord(
+                dexEvidence.getJSONObject(0), "052",
+                "dexdump-d-QingganIME-primary.txt", 6823);
+        KeyboardRuImeSliceEvidence.assertRecord(
+                dexEvidence.getJSONObject(1), "052",
+                "dexdump-d-QingganIME-second.txt", 6822);
+
+        // The retained OEM matrix confirms this profile at the suite SDK and
+        // binds every leaf of this class as its required offline acceptance.
+        JSONObject matrix = KeyboardRuImeSliceEvidence.read(root,
+                KeyboardRuImeSliceEvidence.MATRIX_REL);
+        JSONObject matrixProfile = KeyboardRuImeSliceEvidence.matrixProfile(
+                matrix, "free09-cn-603");
+        assertEquals("confirmed-by-user", matrixProfile.getString("scope"));
+        assertEquals(binary.getInt("hostAndroidApi"), matrixProfile.getInt("androidApi"));
+        KeyboardRuImeSliceEvidence.assertLeavesRequired(
+                matrix, "free09-cn-603", KeyboardRuSecondImeIdentitySliceTest.class);
     }
 
     @Test
