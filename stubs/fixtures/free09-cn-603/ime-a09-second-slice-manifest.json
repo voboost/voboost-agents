@@ -24,13 +24,24 @@
     "primaryDexSha256": "e7ef2b90bf3530083ed9e39c5a7977c2ca00c2dd2d95544c9b81ec4bda4e0c02",
     "classCount": 4497,
     "classSetsIdentical": true,
-    "normalizedDumpDiff": "stubs/oem-evidence/ime/task-052/dexdump-d-normalized.diff",
+    "normalizedDumpDiff": {
+      "stage": "052",
+      "artifact": "dexdump-d-normalized.diff",
+      "bytes": 2998,
+      "lines": 54
+    },
+    "apkCrcDiff": {
+      "stage": "052",
+      "artifact": "apk-crc.diff",
+      "bytes": 386,
+      "lines": 20
+    },
     "onlyCodeDifferences": [
       "BuildConfig.APPLICATION_ID: com.qinggan.app.qgime -> com.qinggan.app.qgime.second",
       "BuildConfig.BUILD_TYPE: release -> second",
       "QingganIME.getCurrentDisplayId:()I fallback branch: primary TextUtils.equals(IME_SECOND_NAME, APPLICATION_ID) with different strings -> false -> 0; second build constants equal, dx dedupes into invoke-static {v0,v0} -> true -> 1 (35 -> 33 insns, 3 -> 2 registers)"
     ],
-    "resourcesParity": "618 of 624 zip entries byte-identical CRC32 (stubs/oem-evidence/ime/task-052/apk-crc.diff); the 6 differing entries are AndroidManifest.xml, classes.dex, META-INF signature trio, resources.arsc; resources.arsc differs only in the embedded package name; res/xml/method.xml is byte-identical, declares no <subtype> and a stale settingsActivity string com.android.inputmethod.pinyin.SettingsActivity"
+    "resourcesParity": "618 of 624 zip entries byte-identical CRC32 (stage 052 apk-crc.diff, recorded above as apkCrcDiff); the 6 differing entries are AndroidManifest.xml, classes.dex, META-INF signature trio, resources.arsc; resources.arsc differs only in the embedded package name; res/xml/method.xml is byte-identical, declares no <subtype> and a stale settingsActivity string com.android.inputmethod.pinyin.SettingsActivity"
   },
   "imeServices": [
     "com.qinggan.app.qgime.QingganIME",
@@ -41,8 +52,18 @@
     "mode": "branch-limited-dex-translation",
     "carrier": "test-owned com.qinggan.app.qgime.SecondImeIdentity in stubs/ime-oem/src/main (non-OEM FQCN, declared adaptation point like ImeHookAdapter; not present in either origin DEX)",
     "dexEvidence": [
-      "stubs/oem-evidence/ime/task-052/dexdump-d-QingganIME-primary.txt",
-      "stubs/oem-evidence/ime/task-052/dexdump-d-QingganIME-second.txt"
+      {
+        "stage": "052",
+        "artifact": "dexdump-d-QingganIME-primary.txt",
+        "bytes": 554219,
+        "lines": 6823
+      },
+      {
+        "stage": "052",
+        "artifact": "dexdump-d-QingganIME-second.txt",
+        "bytes": 554109,
+        "lines": 6822
+      }
     ],
     "constants": {
       "primaryApplicationId": "com.qinggan.app.qgime",
@@ -74,5 +95,6 @@
     "oat/arm64 odex/vdex artifacts next to the retained APK",
     "everything covered by the stage-052 unproven list"
   ],
-  "status": "host-ci-beta1: green/red host-JVM identity+chain slice evidence only — NOT full CI contract acceptance and NOT a device/process claim"
+  "status": "host-ci-beta1: green/red host-JVM identity+chain slice evidence only — NOT full CI contract acceptance and NOT a device/process claim",
+  "evidenceRetention": "the raw OEM dex dumps and diffs behind the records in dexParity and identitySlice are not retained in this repository; each record names the stage artifact and its measured bytes and lines"
 }

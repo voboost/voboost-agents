@@ -15,8 +15,8 @@ import com.qinggan.app.qgime.SkbPool;
 
 /**
  * Stage 043 host oracle for the source-derived A09 QGIME SkbPool slice
- * (singleton + resetCachedSkb only; origin DEX proof in
- * stubs/oem-evidence/ime/task-042/four-methods-dex-sections.txt, oracle
+ * (singleton + resetCachedSkb only; origin DEX proof in the stage-042
+ * four-methods-dex-sections dump, not retained in this repository, oracle
  * O1-O7 of four-methods-exact-oracle.md).
  *
  * The reflection reads of the two cache Vector fields follow the DEX field

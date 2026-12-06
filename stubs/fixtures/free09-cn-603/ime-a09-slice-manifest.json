@@ -53,7 +53,12 @@
       "dexSha256": "e7ef2b90bf3530083ed9e39c5a7977c2ca00c2dd2d95544c9b81ec4bda4e0c02"
     },
     "rawEvidence": {
-      "sectionsFile": "stubs/oem-evidence/ime/task-042/four-methods-dex-sections.txt",
+      "sectionsFile": {
+        "stage": "042",
+        "artifact": "four-methods-dex-sections.txt",
+        "bytes": 31127,
+        "lines": 673
+      },
       "sectionsFileSha256": "b2d90a0c1189a1aafa13685ba8f814abbf1326fb23095a1ccdae8d047ed0760a",
       "dexAddresses": {
         "SkbPool.<init>": "13daa4",
@@ -77,7 +82,12 @@
     "member": "com.qinggan.app.qgime.InputModeSwitcher.switchModeForUserKey(int,boolean):(IZ)I",
     "mode": "branch-limited-dex-translation",
     "dexEvidence": {
-      "dexDump": "stubs/oem-evidence/ime/task-045/dex-switchModeForUserKey-raw-full.txt",
+      "dexDump": {
+        "stage": "045",
+        "artifact": "dex-switchModeForUserKey-raw-full.txt",
+        "bytes": 30940,
+        "lines": 337
+      },
       "bodyAddress": "131b6c",
       "carriedBranches": {
         "MODE_SKB_CHINESE_16842752_onlyPasswordFalse_userKeyMinus2": "requested MODE_SKB_ENGLISH_LOWER 34668544 (origin 0041-0044)",
@@ -121,5 +131,6 @@
       "priorLeavesPreserved": "36 carried green without weakening; 38 total"
     },
     "status": "host-ci-beta1"
-  }
+  },
+  "evidenceRetention": "the raw OEM dex dumps behind the records in skPoolSlice.rawEvidence and stage048SwitchModeForUserKeyEntry.dexEvidence are not retained in this repository; each record names the stage artifact and its measured bytes and lines"
 }

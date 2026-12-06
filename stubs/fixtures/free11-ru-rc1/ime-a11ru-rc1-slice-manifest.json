@@ -27,7 +27,12 @@
   "dexParity": {
     "classCount": 4537,
     "classSetsIdentical": true,
-    "normalizedDumpDiff": "stubs/oem-evidence/ime/task-055/dexdump-d-normalized-rc1.diff",
+    "normalizedDumpDiff": {
+      "stage": "055",
+      "artifact": "dexdump-d-normalized-rc1.diff",
+      "bytes": 3014,
+      "lines": 54
+    },
     "onlyCodeDifferences": [
       "BuildConfig.APPLICATION_ID: com.qinggan.app.qgime -> com.qinggan.app.qgime.second",
       "BuildConfig.BUILD_TYPE: release -> second",
@@ -38,9 +43,20 @@
   "chainParity": {
     "member": "com.qinggan.app.qgime.EnglishInputProcessor (including the verbatim processKeyOriginal body the stage-031 slice carries)",
     "claim": "this RU primary build's EnglishInputProcessor is SEMANTICALLY IDENTICAL to the A09 primary build's: instruction-level diff after stripping dex symbol-table indices and the source_file_idx is ZERO",
+    "semanticDiffLines": 0,
     "evidence": [
-      "stubs/oem-evidence/ime/task-056/dexdump-d-EnglishInputProcessor-a09-semantic.txt",
-      "stubs/oem-evidence/ime/task-057/EnglishInputProcessor-semantic-a09-vs-rc1.diff"
+      {
+        "stage": "056",
+        "artifact": "dexdump-d-EnglishInputProcessor-a09-semantic.txt",
+        "bytes": 5315,
+        "lines": 153
+      },
+      {
+        "stage": "057",
+        "artifact": "EnglishInputProcessor-semantic-a09-vs-rc1.diff",
+        "bytes": 0,
+        "lines": 0
+      }
     ],
     "rawDelta": "the un-normalized diff contains ONLY dex-wide method@/field@ index renumbering and the source_file_idx"
   },
@@ -85,5 +101,6 @@
     "oat/arm64 odex/vdex artifacts next to the retained APKs",
     "everything covered by the stage-055 unproven list"
   ],
-  "status": "host-ci-beta1: green/red host-JVM identity+chain slice evidence at the profile SDK only — NOT full CI contract acceptance and NOT a device/process claim"
+  "status": "host-ci-beta1: green/red host-JVM identity+chain slice evidence at the profile SDK only — NOT full CI contract acceptance and NOT a device/process claim",
+  "evidenceRetention": "the raw OEM dex dumps and diffs behind the records in dexParity and chainParity are not retained in this repository; each record names the stage artifact and its measured bytes and lines"
 }

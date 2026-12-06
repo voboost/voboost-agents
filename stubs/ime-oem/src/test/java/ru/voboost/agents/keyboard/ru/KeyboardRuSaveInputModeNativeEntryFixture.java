@@ -29,8 +29,8 @@ import ru.voboost.agents.HookCallback;
  * caller chain, CORE11/12 or a public positive lifecycle. The slice
  * {@code InputModeSwitcher.saveInputMode} is the declared test adaptation of
  * the origin PRIVATE {@code saveInputMode} (origin field {@code mInputMode};
- * slice field {@code inputMode}; raw DEX evidence in
- * {@code stubs/oem-evidence/ime/task-045}).
+ * slice field {@code inputMode}; raw DEX evidence in the stage-045 dump,
+ * not retained in this repository).
  *
  * <p>Adapter semantics mirrored from the production native contract:
  * <ul>

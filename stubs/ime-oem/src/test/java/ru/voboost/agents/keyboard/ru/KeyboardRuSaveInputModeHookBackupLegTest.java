@@ -34,8 +34,8 @@ import ru.voboost.agents.HookEngine;
  * instance layout {@code [switcher, requestedMode]}. The backup is a
  * test-owned ProbeSwitcher {@code saveInputMode(I)V} member - a declared
  * test boundary, NOT the OEM original method (origin private
- * {@code saveInputMode}; raw DEX evidence in
- * stubs/oem-evidence/ime/task-045). This is NOT the OEM
+ * {@code saveInputMode}; raw DEX evidence in the stage-045 dump, not
+ * retained in this repository). This is NOT the OEM
  * {@code switchModeForUserKey(-2,false)} internal caller chain, NOT a
  * CORE11/12 claim and NOT a public positive: the real OEM entry does not
  * yet invoke this leg on the slice.

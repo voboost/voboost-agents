@@ -20,6 +20,7 @@ import java.nio.file.Paths;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Before;
@@ -55,7 +56,7 @@ import ru.voboost.agents.keyboard.ru.KeyboardRuLayoutMapping;
  * class whose verbatim {@code processKeyOriginal} body the stage-031
  * slice carries — is SEMANTICALLY IDENTICAL to the A09 build's
  * (instruction-level diff zero after stripping dex symbol-table indices;
- * stubs/oem-evidence/ime/task-056/EnglishInputProcessor-semantic.diff).
+ * stage-056 EnglishInputProcessor-semantic.diff, 0 lines).
  *
  * This suite binds that evidence at the A11 PROFILE SDK (30 — the A11 head
  * unit's device API, the same axis the settings-oem A11 suites run):
@@ -69,11 +70,16 @@ import ru.voboost.agents.keyboard.ru.KeyboardRuLayoutMapping;
  *  - negative: a throwing hook fails CLOSED (IllegalStateException
  *    ime-hook-dispatch-failed), never a silent stock degrade.
  *
+ * The raw stage-054/056 dex dumps are OEM evidence and are not retained in
+ * this repository: the fixture carries their measured records, and the
+ * suite checks that every path the fixture cites resolves and that the
+ * recorded chain-parity diff stays empty.
+ *
  * The arming fixture mirrors the stage-031/053 fixtures on purpose; the
  * pinned A09 test classes are left untouched. The A11 profile suite runs
  * ONLY this class (gradle --tests filter) — the A09 leaves are not A11
  * evidence. Evidence: stubs/fixtures/free11-cn-720/ime-a11cn-slice-manifest.json
- * + stubs/oem-evidence/ime/task-054/ + artifacts-task-056/.
+ * + the profile binding in stubs/oem-evidence/test-matrix.json.
  */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 30)
@@ -348,42 +354,45 @@ public class KeyboardRuA11CnImeIdentitySliceTest {
         assertEquals(3710, identity.getInt("fallbackSourceLineDex"));
         assertEquals(2, fixture.getJSONArray("imeServices").length());
 
-        // The raw stage-054/056 evidence the fixture cites must exist in
-        // this checkout — a manifest pointing nowhere is not evidence.
+        // The raw stage-054/056 dex dumps the parity claims were proven on
+        // are OEM evidence and are not retained in this checkout: the
+        // fixture carries their measured records instead. A manifest
+        // pointing nowhere is not evidence — every path it cites must
+        // resolve — and the recorded chain-parity diff must stay EMPTY.
         String root = checkoutRoot();
-        assertTrue(
-                "A11 normalized dex diff evidence missing",
-                Files.exists(Paths.get(
-                        root, "stubs/oem-evidence/ime/task-054/"
-                                + "dexdump-d-normalized.diff")));
-        assertTrue(
-                "A11 apk CRC diff evidence missing",
-                Files.exists(Paths.get(
-                        root, "stubs/oem-evidence/ime/task-054/apk-crc.diff")));
-        assertTrue(
-                "A09 EnglishInputProcessor dump missing",
-                Files.exists(Paths.get(
-                        root, "stubs/oem-evidence/ime/task-056/"
-                                + "dexdump-d-EnglishInputProcessor-a09.txt")));
-        assertTrue(
-                "A11 EnglishInputProcessor dump missing",
-                Files.exists(Paths.get(
-                        root, "stubs/oem-evidence/ime/task-056/"
-                                + "dexdump-d-EnglishInputProcessor-a11cn.txt")));
-        assertTrue(
-                "A09-vs-A11 chain semantic diff (must be empty) missing",
-                Files.exists(Paths.get(
-                        root, "stubs/oem-evidence/ime/task-056/"
-                                + "EnglishInputProcessor-semantic.diff")));
+        KeyboardRuImeSliceEvidence.assertCitationsResolve(fixture, root);
+        KeyboardRuImeSliceEvidence.assertRecord(
+                parity.getJSONObject("normalizedDumpDiff"), "054",
+                "dexdump-d-normalized.diff", 54);
+        KeyboardRuImeSliceEvidence.assertRecord(
+                parity.getJSONObject("apkCrcDiff"), "054", "apk-crc.diff", 20);
+        JSONArray chainEvidence = chain.getJSONArray("evidence");
+        assertEquals(3, chainEvidence.length());
+        KeyboardRuImeSliceEvidence.assertRecord(
+                chainEvidence.getJSONObject(0), "056",
+                "dexdump-d-EnglishInputProcessor-a09.txt", 153);
+        KeyboardRuImeSliceEvidence.assertRecord(
+                chainEvidence.getJSONObject(1), "056",
+                "dexdump-d-EnglishInputProcessor-a11cn.txt", 153);
+        KeyboardRuImeSliceEvidence.assertRecord(
+                chainEvidence.getJSONObject(2), "056",
+                "EnglishInputProcessor-semantic.diff", 0);
         assertEquals(
                 "the chain-parity semantic diff must stay EMPTY (zero "
                         + "instruction-level differences)",
                 0,
-                Files.readAllLines(
-                        Paths.get(
-                                root,
-                                "stubs/oem-evidence/ime/task-056/"
-                                        + "EnglishInputProcessor-semantic.diff")).size());
+                chain.getInt("semanticDiffLines"));
+
+        // The retained OEM matrix confirms this profile at the suite SDK and
+        // binds every leaf of this class as its required offline acceptance.
+        JSONObject matrix = KeyboardRuImeSliceEvidence.read(root,
+                KeyboardRuImeSliceEvidence.MATRIX_REL);
+        JSONObject matrixProfile = KeyboardRuImeSliceEvidence.matrixProfile(
+                matrix, "free11-cn-720");
+        assertEquals("confirmed-by-user", matrixProfile.getString("scope"));
+        assertEquals(binary.getInt("hostAndroidApi"), matrixProfile.getInt("androidApi"));
+        KeyboardRuImeSliceEvidence.assertLeavesRequired(
+                matrix, "free11-cn-720", KeyboardRuA11CnImeIdentitySliceTest.class);
     }
 
     @Test

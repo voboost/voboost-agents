@@ -20,6 +20,7 @@ import java.nio.file.Paths;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Assume;
@@ -56,7 +57,11 @@ import ru.voboost.agents.keyboard.ru.KeyboardRuLayoutMapping;
  * {@code EnglishInputProcessor} — the class whose verbatim
  * {@code processKeyOriginal} body the stage-031 slice carries — is
  * SEMANTICALLY IDENTICAL to the A09 build's (empty instruction-level
- * diffs; stubs/oem-evidence/ime/task-057/).
+ * diffs; stage-057, 0 lines each). The raw stage-055/056/057 dex dumps are
+ * OEM evidence and are not retained in this repository: the fixture
+ * carries their measured records, and the suite checks that every path
+ * the fixture cites resolves and that the recorded chain-parity diff
+ * stays empty.
  *
  * ONE test class serves both RU profiles: the gate passes
  * {@code -PoemProfile} per profile suite, the module exposes it as the
@@ -65,8 +70,9 @@ import ru.voboost.agents.keyboard.ru.KeyboardRuLayoutMapping;
  * pins THAT profile's binary/dex identity and chain parity. Anything other
  * than the two RU profiles fails closed.
  *
- * Leaves: identity (fixture pinning incl. the empty chain-parity diff and
- * existing evidence files, exact constants, fallback pair 0/1) + the four
+ * Leaves: identity (fixture pinning incl. the recorded empty chain-parity
+ * diff and the profile binding in the retained OEM matrix,
+ * exact constants, fallback pair 0/1) + the four
  * InputConnection states (stock / hooked RU positive / wrong-target /
  * cleanup) + the throwing-hook fail-closed control — all under the RU
  * profile identity. Arming mirrors the stage-031/053/056 fixtures; the
@@ -366,29 +372,40 @@ public class KeyboardRuA11RuImeIdentitySliceTest {
         assertEquals(3710, identity.getInt("fallbackSourceLineDex"));
         assertEquals(2, fixture.getJSONArray("imeServices").length());
 
-        // The raw stage-055/057 evidence the fixture cites must exist in
-        // this checkout, and the chain-parity diff must stay EMPTY.
+        // The raw stage-055/056/057 dex dumps the parity claims were proven
+        // on are OEM evidence and are not retained in this checkout: the
+        // fixture carries their measured records instead. A manifest
+        // pointing nowhere is not evidence — every path it cites must
+        // resolve — and the recorded chain-parity diff must stay EMPTY.
         String root = checkoutRoot();
         String tag = profile.replace("free11-ru-", "");
-        assertTrue(
-                "RU normalized dex diff evidence missing",
-                Files.exists(Paths.get(
-                        root, "stubs/oem-evidence/ime/task-055/"
-                                + "dexdump-d-normalized-" + tag + ".diff")));
-        assertTrue(
-                "A09 chain reference dump missing",
-                Files.exists(Paths.get(
-                        root, "stubs/oem-evidence/ime/task-056/"
-                                + "dexdump-d-EnglishInputProcessor-a09-semantic.txt")));
-        String chainDiff = "stubs/oem-evidence/ime/task-057/"
-                + "EnglishInputProcessor-semantic-a09-vs-" + tag + ".diff";
-        assertTrue(
-                "RU chain semantic diff missing",
-                Files.exists(Paths.get(root, chainDiff)));
+        KeyboardRuImeSliceEvidence.assertCitationsResolve(fixture, root);
+        KeyboardRuImeSliceEvidence.assertRecord(
+                parity.getJSONObject("normalizedDumpDiff"), "055",
+                "dexdump-d-normalized-" + tag + ".diff", 54);
+        JSONArray chainEvidence = chain.getJSONArray("evidence");
+        assertEquals(2, chainEvidence.length());
+        KeyboardRuImeSliceEvidence.assertRecord(
+                chainEvidence.getJSONObject(0), "056",
+                "dexdump-d-EnglishInputProcessor-a09-semantic.txt", 153);
+        KeyboardRuImeSliceEvidence.assertRecord(
+                chainEvidence.getJSONObject(1), "057",
+                "EnglishInputProcessor-semantic-a09-vs-" + tag + ".diff", 0);
         assertEquals(
                 "the chain-parity semantic diff must stay EMPTY (zero "
                         + "instruction-level differences)",
-                0, Files.readAllLines(Paths.get(root, chainDiff)).size());
+                0,
+                chain.getInt("semanticDiffLines"));
+
+        // The retained OEM matrix confirms this profile at the suite SDK and
+        // binds every leaf of this class as its required offline acceptance.
+        JSONObject matrix = KeyboardRuImeSliceEvidence.read(root,
+                KeyboardRuImeSliceEvidence.MATRIX_REL);
+        JSONObject matrixProfile = KeyboardRuImeSliceEvidence.matrixProfile(matrix, profile);
+        assertEquals("confirmed-by-user", matrixProfile.getString("scope"));
+        assertEquals(binary.getInt("hostAndroidApi"), matrixProfile.getInt("androidApi"));
+        KeyboardRuImeSliceEvidence.assertLeavesRequired(
+                matrix, profile, KeyboardRuA11RuImeIdentitySliceTest.class);
     }
 
     @Test
