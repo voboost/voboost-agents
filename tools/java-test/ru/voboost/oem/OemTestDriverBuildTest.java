@@ -18,9 +18,19 @@ import org.junit.jupiter.api.io.TempDir;
  * the accepted producer output.
  */
 class OemTestDriverBuildTest {
+    /** build/oem-driver-baseline below the Gradle test task's project directory, else the working directory. */
     static final Path BUILD_DIR =
-            Paths.get("../voboost-agents/build/oem-driver-baseline");
-    static final Path REAL_INJECT = Paths.get("../voboost-inject");
+            Paths.get(System.getProperty("i18n.projectDirectory", "."), "build", "oem-driver-baseline")
+                    .toAbsolutePath()
+                    .normalize();
+    /** Inject project resolution mirrors the QNX tool tests: system property first, then the workspace sibling. */
+    static final Path REAL_INJECT = injectProject();
+
+    static Path injectProject() {
+        String explicit = System.getProperty("voboost.inject.dir");
+        Path base = explicit != null ? Paths.get(explicit) : Paths.get("..", "voboost-inject");
+        return base.toAbsolutePath().normalize();
+    }
 
     @TempDir Path tempDir;
 
@@ -209,6 +219,7 @@ class OemTestDriverBuildTest {
         Map<String, String> environment = new HashMap<>(System.getenv());
         environment.remove("OEM_CARGO_OFFLINE");
         Path javaOut = BUILD_DIR.resolve("java-baseline.json");
+        Files.createDirectories(BUILD_DIR);
         assertEquals(
                 0, run(environment, new String[] {"--inject-project-dir", REAL_INJECT.toString()}));
         Files.writeString(javaOut, stdout());

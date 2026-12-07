@@ -12,7 +12,6 @@ class QnxLinkInterfacesTest {
     static void yes(boolean value,String label){if(!value)throw new AssertionError(label);}
     interface Checked{void run()throws Exception;}
     static void rejected(Checked code,String text)throws Exception{try{code.run();}catch(IllegalArgumentException ex){yes(ex.getMessage().contains(text),"wrong rejection: "+ex.getMessage());return;}throw new AssertionError("accepted "+text);}
-    static final String PINNED_NDK="$HOME/Library/Android/sdk/ndk/29.0.14206865";
     /** Inject project resolution: explicit system property first, then the workspace sibling default. */
     static Path inject(){return QnxLinkInjectTestRoot.root();}
     static Path inventory(){return inject().resolve("cluster/tools/qnx-link-interface.json");}
